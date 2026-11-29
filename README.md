@@ -39,8 +39,12 @@ To read in detail about this mod's contents and its justification you may follow
 
 Safe to add midgame, can't remove. Should be highly compatible with other mods.
 
-- **Reforged** - ok, but all new backgrounds will have simply random perk trees, not tailored to a background at hand.
-- **Legends** - untested.
+- **Reforged** - works, new backgrounds get random perk trees unless you add [Compatibility Mod for Reforged][xbe-reforged], which tailors them to each background.
+- **Legends** - starts and plays a campaign, not tested in depth.
+- **MSU** - optional, gives update notifications.
+- **Rosetta** - Russian translation of backgrounds, events and titles, needs the Russian translation of the game itself.
+- [Accessory Companions][ac] - druids from here tame beasts twice as easily.
+- [Proper Druid][druid] - turns the Druid from here into its beast-summoning one, no second Druid background.
 
 
 ## Install
@@ -53,6 +57,9 @@ Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks
 [hackperks]: https://www.nexusmods.com/battlebrothers/mods/673
 [elitefew]: https://www.nexusmods.com/battlebrothers/mods/665
 [camps]: https://www.nexusmods.com/battlebrothers/mods/678
+[xbe-reforged]: https://github.com/Sile735/mod_backgrounds_reforged_compatibility
+[ac]: https://www.nexusmods.com/battlebrothers/mods/1054
+[druid]: https://www.nexusmods.com/battlebrothers/mods/1061
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/769
 [modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
