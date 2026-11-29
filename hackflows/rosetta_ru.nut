@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 
 local rosetta = {
     version = "0.1.1"
-    mod = {id = "mod_backgrounds_and_events", version = 0.8}
+    mod = {id = "mod_backgrounds_and_events", version = 0.9}
     author = "hackflow"
     lang = "ru"
 }

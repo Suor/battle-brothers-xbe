@@ -1,3 +1,13 @@
+0.9
+- russian translation for events and Treasure Hunters titles
+- druids for hire at gatherer's huts and herbalist's groves, druid wage lowered from 15 to 10
+- herbalists for hire at gatherer's huts
+- rebalanced Folk Hero, Champion and Drifter: fewer excluded traits
+- cleaned up excluded traits of many backgrounds
+- fixed hangman vs criminal event (thanks to sryanr)
+- fixed narration shown as a bro's speech in 4 events
+- fixed MSU updater not set up, it looked for a wrong MSU id
+
 0.8
 - rebalance a few backgrounds
 - made Folk Hero less common and Falconer more common
