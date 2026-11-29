@@ -9,7 +9,7 @@ this.dissenter_challenges_player_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 50.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_26.png[/img][M] While joining the company at a campfire, %dissenter% leaps to his feet and speaks with a reddened face.%SPEECH_ON%I don\'t know how the rest of you sods feel, but I for one think that the leadership of this outfit has been particularly shoddy lately!%SPEECH_OFF%He points an accusing finger at you.%SPEECH_ON%We fight, bleed, and die for our coin, but what about him? He\'s no better than the nobles hiding behind their high towers and castle walls, fattening both his purse and belly alike on our hard work. We should rid ourselves of this leech and divide our rightful cut of the coin among us.\n\nYou take a seat. The men are staring at you, waiting for a response.",
+			Text = "[img]gfx/ui/events/event_26.png[/img][M] While joining the company at a campfire, %dissenter% leaps to his feet and speaks with a reddened face.%SPEECH_ON%I don\'t know how the rest of you sods feel, but I for one think that the leadership of this outfit has been particularly shoddy lately!%SPEECH_OFF%He points an accusing finger at you.%SPEECH_ON%We fight, bleed, and die for our coin, but what about him? He\'s no better than the nobles hiding behind their high towers and castle walls, fattening both his purse and belly alike on our hard work. We should rid ourselves of this leech and divide our rightful cut of the coin among us.%SPEECH_OFF%\n\nYou take a seat. The men are staring at you, waiting for a response.",
 			Image = "",
 			List = [],
 			Characters = [],
