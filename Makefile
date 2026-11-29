@@ -1,7 +1,7 @@
 MOD_NAME = backgrounds_and_events
 TAG_NAME =''
 URL = https://www.nexusmods.com/battlebrothers/mods/769
-DISCORD = 1284020353219432488
+DISCORD = 1284020353219432488 1299045289574928396
 SOURCES = hackflows scripts gfx brushes
 DATA_DIR = ~/.local/share/Steam/steamapps/common/Battle\ Brothers/data/
 
