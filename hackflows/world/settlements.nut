@@ -549,6 +549,17 @@ local towns = ::XBE.Data.SettlementDrafts <- {
 
 // We defined data on include so that any other mod might change/update this before we patch
 ::mods_queue(::XBE.ID, "mod_hooks(>=20)", function() {
+    // A random call while a campaign is generated changes the map its seed makes, so changes wait till after
+    local pending = [];
+    ::mods_hookExactClass("states/world_state", function (cls) {
+        local startNewCampaign = cls.startNewCampaign;
+        cls.startNewCampaign = function () {
+            startNewCampaign();
+            foreach (change in pending) change();
+            pending.clear();
+        }
+    })
+
     ::mods_hookDescendants("entity/world/settlement", function (cls) {
         // .ClassName is not yet set here on cls, so we set a flag and parse script name in inherit
         cls.hackflows_isSettlement <- true;
@@ -564,9 +575,13 @@ local towns = ::XBE.Data.SettlementDrafts <- {
         local create = cls.create;
         cls.create = function () {
             create();
-            this.m.DraftList.extend(backgrounds);
-            // This means smaller villages with shorter lists will have higher chance
-            if (Math.rand(1, 100) <= 35) this.m.DraftList.push("hackflows/folk_hero_background");
+            local change = function () {
+                this.m.DraftList.extend(backgrounds);
+                // This means smaller villages with shorter lists will have higher chance
+                if (Math.rand(1, 100) <= 35) this.m.DraftList.push("hackflows/folk_hero_background");
+            }.bindenv(this);
+            if (::World.State.m.CampaignSettings != null) pending.push(change);
+            else change();
         }
     })
 })
