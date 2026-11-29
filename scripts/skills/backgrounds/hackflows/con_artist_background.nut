@@ -99,5 +99,50 @@ this.con_artist_background <- this.inherit("scripts/skills/backgrounds/character
 		}
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_knave"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_leadership":
+				return 0;
+
+			case "pg.rf_agile":
+				return 1.33;
+
+			case "pg.rf_vicious":
+				return 1.5;
+
+			case "pg.rf_fast":
+			case "pg.rf_tactician":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

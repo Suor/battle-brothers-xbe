@@ -98,5 +98,49 @@ this.drifter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		}
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_pauper"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_tough":
+				return 0.75;
+
+			case "pg.rf_agile":
+				return 1.5;
+
+			case "pg.rf_fast":
+				return 2;
+
+			case "pg.rf_vigorous":
+				return 2.5;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

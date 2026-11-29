@@ -174,5 +174,55 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		}
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_raider"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() + 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_agile":
+				return 2;
+
+			case "pg.rf_fast":
+				return 2.5;
+
+			case "pg.rf_vigorous":
+				return 1.75;
+
+			case "pg.special.rf_back_to_basics":
+				return 2;
+
+			case "pg.special.rf_leadership":
+				return 0.75;
+
+			case "pg.rf_trained":
+				return 1.5;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

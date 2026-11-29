@@ -148,5 +148,54 @@ this.myrmidon_background <- this.inherit("scripts/skills/backgrounds/character_b
 		}
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_raider"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_weapon":
+				return _collection.getMin() + 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_leadership":
+				return 0.25;
+
+			case "pg.rf_agile":
+			case "pg.rf_trained":
+			case "pg.rf_vicious":
+				return 1.33;
+
+			case "pg.rf_fast":
+				return 1.5;
+
+			case "pg.rf_tough":
+			case "pg.rf_vigorous":
+			case "pg.rf_throwing":
+			case "pg.rf_tactician":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

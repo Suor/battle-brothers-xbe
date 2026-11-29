@@ -139,5 +139,51 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Tattoo = _in.readU8();
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_shared_1":
+				return _collection.getMin() + 1;
+
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_gifted":
+				return -1;
+
+			case "pg.rf_vigorous":
+				return 1.5;
+
+			case "pg.rf_tough":
+				return 2;
+
+			case "pg.special.rf_leadership":
+			case "pg.special.rf_student":
+				return 4;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

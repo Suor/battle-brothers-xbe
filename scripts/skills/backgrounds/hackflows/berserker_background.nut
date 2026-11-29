@@ -234,5 +234,46 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Tattoo = _in.readU8();
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_wildling"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": [
+					"pg.rf_power"
+				]
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		if (::Reforged.Skills.getPerkGroupMultiplier_MeleeOnly(_groupID, _perkTree) == 0)
+			return 0;
+
+		switch(_groupID)
+		{
+			case "pg.rf_agile":
+			case "pg.rf_fast":
+			case "pg.rf_tactician":
+			case "pg.rf_trained":
+			case "pg.rf_dagger":
+			case "pg.rf_spear":
+			case "pg.rf_polearm":
+			case "pg.special.rf_leadership":
+				return 0;
+
+			case "pg.rf_sword":
+				return 0;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

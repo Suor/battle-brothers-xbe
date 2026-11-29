@@ -127,5 +127,45 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		}
 	}
 
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_trapper"
+				],
+				"pgc.rf_shared_1": [
+					"pg.rf_fast"
+				],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": [
+					"pg.rf_ranged"
+				]
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_heavy_armor":
+			case "pg.rf_shield":
+				return 0;
+
+			case "pg.rf_trained":
+				return 0.5;
+
+			case "pg.rf_tough":
+				return 0.8;
+
+			case "pg.rf_agile":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 
