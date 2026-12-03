@@ -40,17 +40,8 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 	function getTooltip()
 	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			},
+		local ret = this.character_background.getTooltip();
+		ret.extend([
 			{
 				id = 14,
 				type = "text",
@@ -63,7 +54,8 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 				icon = "ui/icons/special.png",
 				text = "Falcons released by the falconer reveal 16 tiles distance instead of 12"
 			}
-		];
+		]);
+		return ret;
 	}
 
 	function onBuildDescription()

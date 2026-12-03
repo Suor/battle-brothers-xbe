@@ -51,18 +51,7 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 
 	function getTooltip()
 	{
-		local ret = [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		local ret = this.character_background.getTooltip();
 		if ("Reforged" in getroottable()) {
 			ret.push({
 				id = 10,

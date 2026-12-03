@@ -37,24 +37,16 @@ this.herbalist_background <- this.inherit("scripts/skills/backgrounds/character_
 
 	function getTooltip()
 	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			},
+		local ret = this.character_background.getTooltip();
+		ret.extend([
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/xp_received.png",
 				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] Experience Gain"
 			}
-		];
+		]);
+		return ret;
 	}
 
 	function onBuildDescription()
