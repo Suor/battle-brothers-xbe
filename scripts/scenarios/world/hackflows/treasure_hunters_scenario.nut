@@ -219,7 +219,7 @@ this.treasure_hunters_scenario <- this.inherit("scripts/scenarios/world/starting
 	function onInit()
 	{
 		this.starting_scenario.onInit();
-		this.World.Assets.m.BrothersMax = 12;
+		::XBE.setRosterSize(this, 12, 12);
 	}
 
 	function onCombatFinished()
