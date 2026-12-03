@@ -15,3 +15,16 @@
     if ("Legends" in getroottable()) _origin.m.StashModifier -= _n;
     else ::World.Assets.getStash().resize(::World.Assets.getStash().getCapacity() - _n);
 }
+
+// Background ids XBE events take for a role, other mods' alike backgrounds added
+::XBE.BackgroundIds <- {
+    berserker = ["background.hackflows_berserker"]
+    blacksmith = ["background.hackflows_blacksmith"]
+    fletcher = ["background.hackflows_fletcher"]
+    herbalist = ["background.hackflows_herbalist"]
+    master_archer = ["background.hackflows_master_archer"]
+    surgeon = ["background.hackflows_surgeon"]
+};
+::XBE.isBackground <- function (_bro, _key) {
+    return ::XBE.BackgroundIds[_key].find(_bro.getBackground().getID()) != null;
+}
