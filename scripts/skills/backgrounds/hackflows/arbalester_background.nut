@@ -65,30 +65,30 @@ this.arbalester_background <- this.inherit("scripts/skills/backgrounds/character
 
 		if (r > 90)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 		else if (r > 70)
 		{
-			items.equip(this.new("scripts/items/armor/gambeson"));
+			items.equip(::XBE.armor("gambeson"));
 		}
 		else if (r > 40)
 		{
-			items.equip(this.new("scripts/items/armor/ragged_surcoat"));
+			items.equip(::XBE.armor("ragged_surcoat"));
 		}
 		else
 		{
-			items.equip(this.new("scripts/items/armor/padded_surcoat"));
+			items.equip(::XBE.armor("padded_surcoat"));
 		}
 
 		r = this.Math.rand(1, 100);
 
 		if (r > 75)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 		else if (r > 50)
 		{
-			items.equip(this.new("scripts/items/helmets/aketon_cap"));
+			items.equip(::XBE.helmet("aketon_cap"));
 		}
 	}
 

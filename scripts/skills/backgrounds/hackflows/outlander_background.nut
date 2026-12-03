@@ -161,7 +161,7 @@ this.outlander_background <- this.inherit("scripts/skills/backgrounds/character_
 			items.equip(this.new("scripts/items/weapons/noble_sword"));
 		}
 
-		items.equip(this.new("scripts/items/armor/noble_mail_armor"));
+		items.equip(::XBE.armor("noble_mail_armor"));
 	}
 
 	function createPerkTreeBlueprint()

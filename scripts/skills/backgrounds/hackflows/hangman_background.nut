@@ -97,46 +97,46 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_tunic"));
+			items.equip(::XBE.armor("leather_tunic"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/padded_surcoat"));
+			items.equip(::XBE.armor("padded_surcoat"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/armor/gambeson"));
+			items.equip(::XBE.armor("gambeson"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/armor/linen_tunic"));
+			items.equip(::XBE.armor("linen_tunic"));
 		}
 
 		r = this.Math.rand(0, 6);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/aketon_cap"));
+			items.equip(::XBE.helmet("aketon_cap"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/full_aketon_cap"));
+			items.equip(::XBE.helmet("full_aketon_cap"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/open_leather_cap"));
+			items.equip(::XBE.helmet("open_leather_cap"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/helmets/full_leather_cap"));
+			items.equip(::XBE.helmet("full_leather_cap"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/helmets/straw_hat"));
+			items.equip(::XBE.helmet("straw_hat"));
 		}
 	}
 

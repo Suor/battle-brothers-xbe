@@ -158,16 +158,16 @@ this.folk_hero_background <- this.inherit("scripts/skills/backgrounds/character_
 			items.equip(this.new("scripts/items/weapons/named/named_greataxe"));
 		}
 
-		items.equip(this.new("scripts/items/armor/scale_armor"));
+		items.equip(::XBE.armor("scale_armor"));
 		r = this.Math.rand(1, 100);
 
 		if (r > 85)
 		{
-			items.equip(this.new("scripts/items/helmets/greatsword_hat"));
+			items.equip(::XBE.helmet("greatsword_hat"));
 		}
 		else if (r > 65)
 		{
-			items.equip(this.new("scripts/items/helmets/greatsword_faction_helm"));
+			items.equip(::XBE.helmet("greatsword_faction_helm"));
 		}
 	}
 

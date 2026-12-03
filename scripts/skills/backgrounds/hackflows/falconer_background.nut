@@ -104,26 +104,26 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/ragged_surcoat"));
+			items.equip(::XBE.armor("ragged_surcoat"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/thick_tunic"));
+			items.equip(::XBE.armor("thick_tunic"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/leather_tunic"));
+			items.equip(::XBE.armor("leather_tunic"));
 		}
 
 		r = this.Math.rand(0, 1);
 
 		if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/hood"));
+			items.equip(::XBE.helmet("hood"));
 		}
 		else if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/hunters_hat"));
+			items.equip(::XBE.helmet("hunters_hat"));
 		}
 	}
 

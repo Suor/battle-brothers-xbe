@@ -67,7 +67,7 @@ this.cobbler_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function onAddEquipment()
 	{
 		local items = this.getContainer().getActor().getItems();
-		items.equip(this.new("scripts/items/armor/linen_tunic"));
+		items.equip(::XBE.armor("linen_tunic"));
 	}
 
 	function createPerkTreeBlueprint()

@@ -87,12 +87,12 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/tattered_sackcloth"));
+			items.equip(::XBE.armor("tattered_sackcloth"));
 		}
 
 		if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_wraps"));
+			items.equip(::XBE.armor("leather_wraps"));
 		}
 
 		r = this.Math.rand(0, 4);

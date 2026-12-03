@@ -105,30 +105,30 @@ this.myrmidon_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/padded_leather"));
+			items.equip(::XBE.armor("padded_leather"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/patched_mail_shirt"));
+			items.equip(::XBE.armor("patched_mail_shirt"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/worn_mail_shirt"));
+			items.equip(::XBE.armor("worn_mail_shirt"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/dented_nasal_helmet"));
+			items.equip(::XBE.helmet("dented_nasal_helmet"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/nasal_helmet_with_rusty_mail"));
+			items.equip(::XBE.helmet("nasal_helmet_with_rusty_mail"));
 		}
 	}
 

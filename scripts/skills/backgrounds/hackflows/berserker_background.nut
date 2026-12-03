@@ -175,19 +175,19 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 
 			if (r == 0)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/thick_furs_armor"));
+				items.equip(::XBE.armor("barbarians/thick_furs_armor"));
 			}
 			else if (r == 1)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/reinforced_animal_hide_armor"));
+				items.equip(::XBE.armor("barbarians/reinforced_animal_hide_armor"));
 			}
 			else if (r == 2)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/hide_and_bone_armor"));
+				items.equip(::XBE.armor("barbarians/hide_and_bone_armor"));
 			}
 			else if (r == 3)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/scrap_metal_armor"));
+				items.equip(::XBE.armor("barbarians/scrap_metal_armor"));
 			}
 		}
 		else
@@ -196,7 +196,7 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 
 			if (r == 0)
 			{
-				items.equip(this.new("scripts/items/armor/leather_wraps"));
+				items.equip(::XBE.armor("leather_wraps"));
 			}
 		}
 	}

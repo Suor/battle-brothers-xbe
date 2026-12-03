@@ -99,26 +99,26 @@ this.bodyguard_background <- this.inherit("scripts/skills/backgrounds/character_
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/heraldic_mail"));
+			items.equip(::XBE.armor("heraldic_mail"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/reinforced_mail_hauberk"));
+			items.equip(::XBE.armor("reinforced_mail_hauberk"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/flat_top_with_mail"));
+			items.equip(::XBE.helmet("flat_top_with_mail"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/kettle_hat_with_mail"));
+			items.equip(::XBE.helmet("kettle_hat_with_mail"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/kettle_hat"));
+			items.equip(::XBE.helmet("kettle_hat"));
 		}
 
 		items.equip(this.new("scripts/items/weapons/winged_mace"));

@@ -78,30 +78,30 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_tunic"));
+			items.equip(::XBE.armor("leather_tunic"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/thick_tunic"));
+			items.equip(::XBE.armor("thick_tunic"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/padded_surcoat"));
+			items.equip(::XBE.armor("padded_surcoat"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/hood"));
+			items.equip(::XBE.helmet("hood"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/straw_hat"));
+			items.equip(::XBE.helmet("straw_hat"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/open_leather_cap"));
+			items.equip(::XBE.helmet("open_leather_cap"));
 		}
 	}
 

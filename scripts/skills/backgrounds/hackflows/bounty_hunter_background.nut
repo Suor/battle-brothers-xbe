@@ -104,12 +104,12 @@ this.bounty_hunter_background <- this.inherit("scripts/skills/backgrounds/charac
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/ragged_surcoat"));
+			items.equip(::XBE.armor("ragged_surcoat"));
 		}
 
 		if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/ragged_dark_surcoat"));
+			items.equip(::XBE.armor("ragged_dark_surcoat"));
 		}
 	}
 

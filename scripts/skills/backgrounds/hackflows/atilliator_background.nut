@@ -67,12 +67,12 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 		}
 
 		items.equip(this.new("scripts/items/ammo/quiver_of_bolts"));
-		items.equip(this.new("scripts/items/armor/apron"));
+		items.equip(::XBE.armor("apron"));
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 	}
 

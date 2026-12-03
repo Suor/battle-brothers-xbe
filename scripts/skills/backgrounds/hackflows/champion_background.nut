@@ -161,46 +161,46 @@ this.champion_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/mail_hauberk"));
+			items.equip(::XBE.armor("mail_hauberk"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/basic_mail_shirt"));
+			items.equip(::XBE.armor("basic_mail_shirt"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/scale_armor"));
+			items.equip(::XBE.armor("scale_armor"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/armor/reinforced_mail_hauberk"));
+			items.equip(::XBE.armor("reinforced_mail_hauberk"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/armor/worn_mail_shirt"));
+			items.equip(::XBE.armor("worn_mail_shirt"));
 		}
 
 		r = this.Math.rand(0, 4);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/nasal_helmet"));
+			items.equip(::XBE.helmet("nasal_helmet"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/nasal_helmet_with_mail"));
+			items.equip(::XBE.helmet("nasal_helmet_with_mail"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/mail_coif"));
+			items.equip(::XBE.helmet("mail_coif"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/helmets/bascinet_with_mail"));
+			items.equip(::XBE.helmet("bascinet_with_mail"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/helmets/closed_flat_top_helmet"));
+			items.equip(::XBE.helmet("closed_flat_top_helmet"));
 		}
 	}
 

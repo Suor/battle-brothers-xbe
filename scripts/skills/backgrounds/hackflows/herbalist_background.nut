@@ -85,15 +85,15 @@ this.herbalist_background <- this.inherit("scripts/skills/backgrounds/character_
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_tunic"));
+			items.equip(::XBE.armor("leather_tunic"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/linen_tunic"));
+			items.equip(::XBE.armor("linen_tunic"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/apron"));
+			items.equip(::XBE.armor("apron"));
 		}
 	}
 

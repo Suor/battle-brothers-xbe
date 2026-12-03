@@ -176,14 +176,14 @@ this.paladin_commander_background <- this.inherit("scripts/skills/backgrounds/ch
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/coat_of_plates"));
+			items.equip(::XBE.armor("coat_of_plates"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/coat_of_scales"));
+			items.equip(::XBE.armor("coat_of_scales"));
 		}
 
-		items.equip(this.new("scripts/items/helmets/full_helm"));
+		items.equip(::XBE.helmet("full_helm"));
 	}
 
 	function createPerkTreeBlueprint()

@@ -100,26 +100,26 @@ this.blacksmith_background <- this.inherit("scripts/skills/backgrounds/character
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/mail_hauberk"));
+			items.equip(::XBE.armor("mail_hauberk"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/mail_shirt"));
+			items.equip(::XBE.armor("mail_shirt"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/kettle_hat"));
+			items.equip(::XBE.helmet("kettle_hat"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/closed_flat_top_helmet"));
+			items.equip(::XBE.helmet("closed_flat_top_helmet"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/padded_kettle_hat"));
+			items.equip(::XBE.helmet("padded_kettle_hat"));
 		}
 	}
 

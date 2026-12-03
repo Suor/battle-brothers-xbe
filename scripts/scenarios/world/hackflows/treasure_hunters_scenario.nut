@@ -93,9 +93,9 @@ this.treasure_hunters_scenario <- this.inherit("scripts/scenarios/world/starting
 		historian_items.unequip(historian_items.getItemAtSlot(this.Const.ItemSlot.Head));
 		historian_items.unequip(historian_items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
 		historian_items.unequip(historian_items.getItemAtSlot(this.Const.ItemSlot.Offhand));
-		a = this.new("scripts/items/armor/oriental/linothorax");
+		a = ::XBE.armor("oriental/linothorax");
 		bros[0].getItems().equip(a);
-		a = this.new("scripts/items/helmets/greatsword_hat");
+		a = ::XBE.helmet("greatsword_hat");
 		bros[0].getItems().equip(a);
 		bros[0].getItems().equip(this.new("scripts/items/weapons/dagger"));
 		bros[0].improveMood(0.75, "Eager to begin an adventure as part of a mercenary band");
@@ -110,9 +110,9 @@ this.treasure_hunters_scenario <- this.inherit("scripts/scenarios/world/starting
 		cartographer_items.unequip(cartographer_items.getItemAtSlot(this.Const.ItemSlot.Head));
 		cartographer_items.unequip(cartographer_items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
 		cartographer_items.unequip(cartographer_items.getItemAtSlot(this.Const.ItemSlot.Offhand));
-		a = this.new("scripts/items/armor/oriental/linothorax");
+		a = ::XBE.armor("oriental/linothorax");
 		cartographer.getItems().equip(a);
-		a = this.new("scripts/items/helmets/greatsword_hat");
+		a = ::XBE.helmet("greatsword_hat");
 		bros[1].getItems().equip(a);
 		bros[1].getItems().equip(this.new("scripts/items/weapons/arming_sword"));
 		bros[1].getItems().equip(this.new("scripts/items/shields/oriental/metal_round_shield"));
@@ -128,9 +128,9 @@ this.treasure_hunters_scenario <- this.inherit("scripts/scenarios/world/starting
 		falconer_items.unequip(falconer_items.getItemAtSlot(this.Const.ItemSlot.Head));
 		falconer_items.unequip(falconer_items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
 		falconer_items.unequip(falconer_items.getItemAtSlot(this.Const.ItemSlot.Offhand));
-		a = this.new("scripts/items/armor/ragged_surcoat");
+		a = ::XBE.armor("ragged_surcoat");
 		bros[2].getItems().equip(a);
-		a = this.new("scripts/items/helmets/hunters_hat");
+		a = ::XBE.helmet("hunters_hat");
 		bros[2].getItems().equip(a);
 		bros[2].getItems().equip(this.new("scripts/items/weapons/hunting_bow"));
 		bros[2].improveMood(0.75, "Eager to begin an adventure as part of a mercenary band");

@@ -104,30 +104,30 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 
 		if (r > 95)
 		{
-			items.equip(this.new("scripts/items/helmets/sallet_helmet"));
+			items.equip(::XBE.helmet("sallet_helmet"));
 		}
 		else if (r > 70)
 		{
-			items.equip(this.new("scripts/items/helmets/closed_mail_coif"));
+			items.equip(::XBE.helmet("closed_mail_coif"));
 		}
 		else if (r > 30)
 		{
-			items.equip(this.new("scripts/items/helmets/rusty_mail_coif"));
+			items.equip(::XBE.helmet("rusty_mail_coif"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_scale_armor"));
+			items.equip(::XBE.armor("leather_scale_armor"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/gambeson"));
+			items.equip(::XBE.armor("gambeson"));
 		}
 	}
 

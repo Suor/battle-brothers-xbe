@@ -59,12 +59,12 @@ this.cartographer_background <- this.inherit("scripts/skills/backgrounds/charact
 	{
 		local items = this.getContainer().getActor().getItems();
 		local r;
-		items.equip(this.new("scripts/items/armor/linen_tunic"));
+		items.equip(::XBE.armor("linen_tunic"));
 		r = this.Math.rand(0, 3);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 	}
 

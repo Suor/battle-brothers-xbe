@@ -67,7 +67,7 @@ this.torturer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function onAddEquipment()
 	{
 		local items = this.getContainer().getActor().getItems();
-		items.equip(this.new("scripts/items/armor/butcher_apron"));
+		items.equip(::XBE.armor("butcher_apron"));
 	}
 
 	function createPerkTreeBlueprint()

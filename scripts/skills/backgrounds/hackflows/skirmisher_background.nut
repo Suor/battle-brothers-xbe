@@ -82,7 +82,7 @@ this.skirmisher_background <- this.inherit("scripts/skills/backgrounds/character
 		}
 
 		items.equip(this.new("scripts/items/shields/heater_shield"));
-		items.equip(this.new("scripts/items/armor/padded_surcoat"));
+		items.equip(::XBE.armor("padded_surcoat"));
 	}
 
 	function createPerkTreeBlueprint()

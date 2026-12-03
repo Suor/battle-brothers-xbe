@@ -11,6 +11,7 @@ if ("Hooks" in getroottable()) ::Hooks.getMod(mod.ID).conflictWith("mod_backgrou
 foreach (file in ::IO.enumerateFiles("hackflows/const/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("hackflows/hooks/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("hackflows/world/")) ::include(file);
+::include("hackflows/outfit");
 
 ::mods_queue(mod.ID, ">mod_background_perks", function () {
     ::include("hackflows/background_perks");
