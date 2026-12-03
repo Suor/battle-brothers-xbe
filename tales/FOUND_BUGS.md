@@ -23,6 +23,23 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - Broken since `cacb645` moved the quivers; every XBE release has it.
 - Fix: `scripts/items/ammo/hackflows/huge_quiver_of_…`.
 
+## XBE-3. The town watchman's scouting event breaks the world map — high, fixed
+
+- Tests: `drive::XBE-3: event: town_watchman_improves_scouting`, `…the watchman's scouting widens the company's vision
+  only, kept in a save` (vanilla, Reforged, Legends).
+- `town_watchman_improves_scouting_event.nut:42` replaces `::Const.World.TerrainTypeVisionRadiusMult` with a
+  17-entry array; vanilla has 19 terrain types, Legends 21. Any lookup of a higher type throws: loading a campaign
+  after it dies in `entity_manager.buildRoadAmbushSpots` (`the index '18' does not exist`, then "Corrupt data
+  before FoW"); `getVisionRadius` indexes the array by the tile's type too (vanilla `entity/world/player_party.nut:85`). The change is a global, not saved:
+  it is lost on reload and carries over into the next campaign of the session.
+- Fix: the event sets the `XBE_WatchmanScouting` world flag, saved with the campaign; a `player_party.getVisionRadius`
+  hook multiplies by 1.1 while it is set. Only the company's vision grows, and the terrain table is left alone. The bonus
+  multiplies with the game's own factors: `VisionRadiusMult` (the lookout sets 1.25,
+  vanilla `retinue/followers/lookout_follower.nut:25`), weather and night, terrain, camping (vanilla
+  `entity/world/player_party.nut:85`). With the lookout that is ×1.375. Not through `VisionRadiusMult`: the lookout
+  assigns it, and Legends' `setFollower` reruns followers without `resetToDefaults` (Legends 19.4.23
+  `mod_legends/hooks/retinue/retinue_manager.nut:45-53`), so a lookout hired after the event would wipe a bonus kept there.
+
 ## XBE-4. Herbalist cures sickness throws picking the sick bro — medium, fixed
 
 - Test: `drive::XBE-4: event: herbalist_cures_sickness` (vanilla and Legends).

@@ -171,7 +171,7 @@ local function added(_before, _after) {
         }
         if ("grumpy" in spec) foreach (i, bro in ::World.getPlayerRoster().getAll()) if (i < spec.grumpy) bro.worsenMood(5.0, "test");
         if ("ammo" in spec) ::World.Assets.m.Ammo = 0;
-        local errors = [], stop = ::Tales.catchErrors(errors);
+        local errors = [], stop = ::Tales.catchErrors(errors), vision = ::Const.World.TerrainTypeVisionRadiusMult;
         local id = "event.hackflows_" + _name, ev = ::World.Events.getEvent(id), screens = [], before = itemIds(), thrown = null;
         try {
             ev.update();
@@ -187,6 +187,9 @@ local function added(_before, _after) {
         } catch (e) { thrown = e; }
         ::Tales.Autoplay = true;
         stop();
+        local visionLen = ::Const.World.TerrainTypeVisionRadiusMult.len();
+        ::Const.World.TerrainTypeVisionRadiusMult = vision;  // a global: later tests' campaigns read it
+        t.eq(visionLen, vision.len(), "terrain types in TerrainTypeVisionRadiusMult");
         t.probe("screens", screens);
         t.probe("items added", added(before, itemIds()));
         t.eq([thrown, errors, ::World.Events.m.ActiveEvent == null], [null, [], true], "[thrown, errors, event over]");
@@ -200,7 +203,7 @@ local function added(_before, _after) {
 // Events with a bug open in FOUND_BUGS.md: their tests are named after it.
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
-    herbalist_cures_sickness = 4
+    town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4
 };
 ::XBED.eventTest <- function (_name) {
     return (_name in ::XBED.EventBugs ? "XBE-" + ::XBED.EventBugs[_name] + ": " : "") + "event: " + _name;
@@ -250,7 +253,37 @@ local m = "hackflows/";
     torturer_bestows_bloodthirsty = {bros = [[m + "torturer_background", 3]], pad = 7}
     torturer_removes_craven = {bros = [[m + "torturer_background", 5], ["farmhand_background", 1, ["trait.craven"]]]}
     torturer_removes_fainthearted = {bros = [[m + "torturer_background", 3], ["farmhand_background", 1, ["trait.fainthearted"]]]}
+    town_watchman_improves_scouting = {bros = [[m + "town_watchman_background", 10]]}
 };
+
+// The scouting bonus widens the company's vision on top of the game's multipliers, kept in a save, others' vision intact.
+::XBED.watchmanVision <- function (t) {
+    local errors = [], stop = ::Tales.catchErrors(errors), terrain = clone ::Const.World.TerrainTypeVisionRadiusMult;
+    // The company's vision over vanilla's player_party.getVisionRadius
+    local function ratio() {
+        local p = ::World.State.getPlayer();
+        local vanilla = p.m.VisionRadius * ::World.Assets.m.VisionRadiusMult * ::World.getGlobalVisibilityMult()
+            * ::Const.World.TerrainTypeVisionRadiusMult[p.getTile().Type] * (::World.Assets.isCamping() ? 0.75 : 1.0);
+        return ::Math.round(p.getVisionRadius() / vanilla * 1000) / 1000.0;
+    }
+    hire([m + "town_watchman_background", 10]);
+    local id = "event.hackflows_town_watchman_improves_scouting";
+    ::World.Events.getEvent(id).update();
+    ::Tales.Autoplay = false;
+    ::World.Events.fire(id);
+    while (::World.Events.m.ActiveEvent != null) ::World.Events.processInput(0);
+    ::Tales.Autoplay = true;
+    local got = [ratio(), ::Const.World.TerrainTypeVisionRadiusMult];
+    ::Const.World.TerrainTypeVisionRadiusMult = terrain;  // a global: later tests' campaigns read it
+    t.eq(got, [1.1, terrain], "[company's vision over vanilla's, terrain mults]");
+    t.save("xbe_watchman");
+    yield t.load("xbe_watchman");
+    t.eq(ratio(), 1.1, "company's vision over vanilla's after load");
+    ::World.Retinue.setFollower(0, ::World.Retinue.getFollower("follower.lookout"));
+    t.eq([::World.Assets.m.VisionRadiusMult, ratio()], [1.25, 1.1], "[vision mult, company's vision over vanilla's] with the lookout");
+    stop();
+    t.eq(errors, [], "errors");
+}
 
 // --- Items ---
 
