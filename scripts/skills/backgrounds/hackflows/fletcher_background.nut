@@ -35,6 +35,7 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -68,6 +69,21 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 		{
 			items.equip(::XBE.helmet("feathered_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.BowTree, ::Const.Perks.CrossbowTree, ::Const.Perks.ThrowingTree, ::Const.Perks.DaggerTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree, ::Const.Perks.FastTree, ::Const.Perks.AgileTree],
+			Enemy = [],
+			Class = [],
+			Profession = [::Const.Perks.WoodworkingProfessionTree],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

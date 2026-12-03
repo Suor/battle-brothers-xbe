@@ -42,6 +42,7 @@ this.torturer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.HairColors = this.Const.HairColors.All;
 		this.m.Beards = this.Const.Beards.Untidy;
 		this.m.Bodies = this.Const.Bodies.Thick;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -68,6 +69,23 @@ this.torturer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	{
 		local items = this.getContainer().getActor().getItems();
 		items.equip(::XBE.armor("butcher_apron"));
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[1];
+		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[2];
+		this.m.PerkTreeDynamicMins.Weapon = 9;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.CleaverTree, ::Const.Perks.DaggerTree, ::Const.Perks.FlailTree, ::Const.Perks.MaceTree],
+			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
+			Traits = [::Const.Perks.ViciousTree, ::Const.Perks.LargeTree, ::Const.Perks.CalmTree, ::Const.Perks.DeviousTree],
+			Enemy = [::Const.Perks.CivilizationTree, ::Const.Perks.OutlawTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

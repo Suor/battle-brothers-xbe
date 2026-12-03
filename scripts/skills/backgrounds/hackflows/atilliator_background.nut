@@ -29,6 +29,7 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.HairColors = this.Const.HairColors.All;
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -74,6 +75,25 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 		{
 			items.equip(::XBE.helmet("feathered_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Ranger;
+		this.m.Modifiers.Ammo = ::Const.LegendMod.ResourceModifiers.Ammo[2];
+		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
+		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
+		this.m.Modifiers.ToolConsumption = ::Const.LegendMod.ResourceModifiers.ToolConsumption[1];
+		this.m.Modifiers.Fletching = ::Const.LegendMod.ResourceModifiers.Fletching[2];
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.CrossbowTree, ::Const.Perks.BowTree, ::Const.Perks.DaggerTree, ::Const.Perks.HammerTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree, ::Const.Perks.IntelligentTree, ::Const.Perks.FastTree],
+			Enemy = [],
+			Class = [],
+			Profession = [::Const.Perks.RepairProfessionTree, ::Const.Perks.WoodworkingProfessionTree],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

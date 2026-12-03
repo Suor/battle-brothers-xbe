@@ -38,6 +38,7 @@ this.roofer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -71,6 +72,24 @@ this.roofer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 	{
 		local items = this.getContainer().getActor().getItems();
 		items.equip(::XBE.armor("linen_tunic"));
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
+		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
+		this.m.Modifiers.Salvage = ::Const.LegendMod.ResourceModifiers.Salvage[1];
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.HammerTree, ::Const.Perks.MaceTree, ::Const.Perks.PolearmTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.LightArmorTree],
+			Traits = [::Const.Perks.AgileTree, ::Const.Perks.FitTree, ::Const.Perks.SturdyTree, ::Const.Perks.CalmTree],
+			Enemy = [],
+			Class = [],
+			Profession = [::Const.Perks.RepairProfessionTree],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

@@ -32,6 +32,7 @@ this.dissenter_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsOffendedByViolence = true;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -69,6 +70,24 @@ this.dissenter_background <- this.inherit("scripts/skills/backgrounds/character_
 		{
 			items.equip(::XBE.armor("leather_wraps"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.PolearmTree, ::Const.Perks.SlingTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.MartyrTree, ::Const.Perks.SturdyTree, ::Const.Perks.IntelligentTree, ::Const.Perks.DeviousTree],
+			Enemy = [::Const.Perks.CivilizationTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

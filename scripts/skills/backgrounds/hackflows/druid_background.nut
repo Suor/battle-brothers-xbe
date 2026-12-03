@@ -44,6 +44,7 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.BeardChance = 100;
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(1, 2);
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -121,6 +122,25 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 	{
 		this.character_background.onDeserialize(_in);
 		this.m.Tattoo = _in.readU8();
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Druid | ::Const.BackgroundType.Ranger;
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[2];
+		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[2];
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[3];
+		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[3];
+		this.m.PerkTreeDynamicMins.Traits = 8;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.PolearmTree, ::Const.Perks.FistsTree, ::Const.Perks.SlingTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.LightArmorTree, ::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.IntelligentTree, ::Const.Perks.InspirationalTree, ::Const.Perks.SturdyTree, ::Const.Perks.CalmTree],
+			Enemy = [::Const.Perks.BeastTree],
+			Class = [::Const.Perks.HealerClassTree],
+			Profession = [::Const.Perks.HerbalistProfessionTree],
+			Magic = [::Const.Perks.DruidMagicTree, ::Const.Perks.StavesMagicTree]
+		};
 	}
 
 	function createPerkTreeBlueprint()

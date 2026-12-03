@@ -35,6 +35,7 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -138,6 +139,22 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		{
 			items.equip(::XBE.helmet("straw_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[1];
+		this.m.PerkTreeDynamicMins.Weapon = 9;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.AxeTree, ::Const.Perks.PolearmTree, ::Const.Perks.CleaverTree, ::Const.Perks.MaceTree],
+			Defense = [::Const.Perks.LightArmorTree],
+			Traits = [::Const.Perks.CalmTree, ::Const.Perks.LargeTree, ::Const.Perks.ViciousTree, ::Const.Perks.SturdyTree],
+			Enemy = [::Const.Perks.OutlawTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

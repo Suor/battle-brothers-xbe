@@ -36,6 +36,7 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -103,6 +104,22 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 		{
 			items.equip(::XBE.helmet("open_leather_cap"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[2];
+		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.SpearTree, ::Const.Perks.MaceTree, ::Const.Perks.CrossbowTree, ::Const.Perks.ShieldTree, ::Const.Perks.PolearmTree],
+			Defense = [::Const.Perks.MediumArmorTree],
+			Traits = [::Const.Perks.FitTree, ::Const.Perks.SturdyTree, ::Const.Perks.TrainedTree, ::Const.Perks.CalmTree],
+			Enemy = [::Const.Perks.OutlawTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

@@ -108,14 +108,15 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 ## XBE-9. XBE backgrounds have no Legends background types or camp modifiers — medium under Legends, fixed
 
 - Tests: `legends::XBE-9: XBE backgrounds' Legends types and camp modifiers`, `…an XBE carpenter repairs faster in
-  camp`.
+  camp`, `legends::guard: XBE backgrounds' Legends BackgroundType and Modifiers, whole`.
 - Legends turns the vanilla `Is*` flags into `m.BackgroundType` inside the base `create` (Legends 19.4.23 zip:
   `mod_legends/hooks/skills/backgrounds/character_background.nut:96-116`), before an XBE `create` sets them, so
   every XBE background had `BackgroundType.None`: Legends' checks of `isBackgroundType(Combat/Lowborn/…)` missed them.
   `m.Modifiers` stayed at level 0, so XBE bros added nothing to camp tents, stash, ammo or barter.
-- Fix: `hackflows/legends.nut`, included under Legends only: every XBE background calls `convertToBackgroundType()`
-  after its `create`; 31 of them get types and modifiers from one table. Berserker, blacksmith, fletcher,
-  herbalist and master archer are left out (Legends has its own, to be hidden).
+- Fix: under Legends an XBE background's `create` calls its `setupLegends()`, which assigns `m.BackgroundType` whole,
+  its `Is*` flags' types included, and sets `m.Modifiers` levels, as Legends' own backgrounds do in their `create`.
+  Berserker, fletcher, herbalist and master archer get only their flags' types, blacksmith nothing (Legends has its
+  own, to be hidden).
 
 ## XBE-10. XBE bros start in vanilla armor under Legends — low under Legends, fixed
 
@@ -222,6 +223,20 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   Heart became the heart".
 - Fix: `%name%`, which `buildDescription` fills with the name alone, as vanilla origins do
   (`scenarios/world/beast_hunters_scenario.nut:43`).
+
+## XBE-20. Under Legends XBE backgrounds get Legends' default perk tree — medium under Legends, fixed
+
+- Tests: `legends::XBE-20: XBE backgrounds' Legends perk trees`, `…XBE bros level up, pick perks of their trees and keep
+  them through save and load`.
+- Legends builds a bro's tree from `m.PerkTreeDynamic`, or from `m.PerkTreeDynamicBase` when that is null (Legends
+  19.4.23 zip: `mod_legends/hooks/skills/backgrounds/character_background.nut:1334`), then fills each category up to
+  `m.PerkTreeDynamicMins` (`:49`: 8 weapon, 2 defense, 7 trait trees) at random. XBE backgrounds set none, so every
+  XBE bro got the base Sword, Spear, Mace, Medium Armor, Fit, Fast and Agile (`:73`) plus random trees: a surgeon
+  without Healer, a crossbowman without Crossbow; class and profession trees only by Legends' small chance (`:1280`).
+- Fix: each of the 32 XBE backgrounds Legends doesn't replace sets a hand-made `m.PerkTreeDynamic` in
+  `setupLegends()`, next to its Reforged `createPerkTreeBlueprint()`, after the closest Legends backgrounds and its own
+  Reforged tree; its Reforged collection mins carry over to `m.PerkTreeDynamicMins` (no counterpart for fighting
+  styles). Legends' random fill stays.
 
 ## Fixed since 0.8 (fail on the 0.8 zip)
 

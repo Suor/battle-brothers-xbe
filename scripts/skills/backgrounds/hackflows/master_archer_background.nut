@@ -39,6 +39,7 @@ this.master_archer_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.Level = this.Math.rand(3, 5);
 		this.m.IsCombatBackground = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function getTooltip()
@@ -113,6 +114,12 @@ this.master_archer_background <- this.inherit("scripts/skills/backgrounds/charac
 		{
 			items.equip(::XBE.helmet("hunters_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		this.m.PerkTreeDynamicMins.Traits = 8;
 	}
 
 	function createPerkTreeBlueprint()

@@ -34,6 +34,7 @@ this.myrmidon_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(1, 3);
 		this.m.IsCombatBackground = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -130,6 +131,23 @@ this.myrmidon_background <- this.inherit("scripts/skills/backgrounds/character_b
 		{
 			items.equip(::XBE.helmet("nasal_helmet_with_rusty_mail"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
+		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
+		this.m.PerkTreeDynamicMins.Weapon = 9;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.AxeTree, ::Const.Perks.FlailTree, ::Const.Perks.SpearTree, ::Const.Perks.HammerTree, ::Const.Perks.SwordTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.MediumArmorTree],
+			Traits = [::Const.Perks.ViciousTree, ::Const.Perks.DeviousTree, ::Const.Perks.FitTree, ::Const.Perks.FastTree, ::Const.Perks.TrainedTree],
+			Enemy = [::Const.Perks.CivilizationTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

@@ -33,6 +33,7 @@ this.arbalester_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsCombatBackground = true;
 		this.m.Level = this.Math.rand(1, 3);
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -90,6 +91,23 @@ this.arbalester_background <- this.inherit("scripts/skills/backgrounds/character
 		{
 			items.equip(::XBE.helmet("aketon_cap"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		this.m.Modifiers.Ammo = ::Const.LegendMod.ResourceModifiers.Ammo[1];
+		this.m.Modifiers.Fletching = ::Const.LegendMod.ResourceModifiers.Fletching[1];
+		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.CrossbowTree, ::Const.Perks.PolearmTree, ::Const.Perks.DaggerTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.MediumArmorTree],
+			Traits = [::Const.Perks.CalmTree, ::Const.Perks.FitTree, ::Const.Perks.AgileTree, ::Const.Perks.TrainedTree],
+			Enemy = [::Const.Perks.OutlawTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

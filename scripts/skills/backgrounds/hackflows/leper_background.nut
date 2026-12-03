@@ -39,6 +39,7 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Beards = this.Const.Beards.Untidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -103,6 +104,24 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 			item.setVariant(38);
 			items.equip(item);
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[2];
+		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.MaceTree, ::Const.Perks.SlingTree, ::Const.Perks.PolearmTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.MartyrTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.CalmTree, ::Const.Perks.DeviousTree],
+			Enemy = [],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

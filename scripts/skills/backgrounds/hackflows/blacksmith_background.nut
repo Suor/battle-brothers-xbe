@@ -40,6 +40,7 @@ this.blacksmith_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.HairColors = this.Const.HairColors.All;
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Muscular;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -121,6 +122,11 @@ this.blacksmith_background <- this.inherit("scripts/skills/backgrounds/character
 		{
 			items.equip(::XBE.helmet("padded_kettle_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.PerkTreeDynamicMins.Traits = 8;
 	}
 
 	function createPerkTreeBlueprint()

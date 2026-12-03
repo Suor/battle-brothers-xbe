@@ -33,6 +33,7 @@ this.cartographer_background <- this.inherit("scripts/skills/backgrounds/charact
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsOffendedByViolence = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -66,6 +67,26 @@ this.cartographer_background <- this.inherit("scripts/skills/backgrounds/charact
 		{
 			items.equip(::XBE.helmet("feathered_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Educated;
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[3];
+		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamicMins.Traits = 8;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.PolearmTree, ::Const.Perks.SpearTree, ::Const.Perks.SlingTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.IntelligentTree, ::Const.Perks.OrganisedTree, ::Const.Perks.AgileTree, ::Const.Perks.CalmTree],
+			Enemy = [],
+			Class = [],
+			Profession = [::Const.Perks.CaravaneerProfessionTree],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

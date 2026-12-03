@@ -33,6 +33,7 @@ this.cook_background <- this.inherit("scripts/skills/backgrounds/character_backg
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Thick;
 		this.m.IsOffendedByViolence = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -59,6 +60,24 @@ this.cook_background <- this.inherit("scripts/skills/backgrounds/character_backg
 	{
 		local items = this.getContainer().getActor().getItems();
 		items.equip(::XBE.armor("apron"));
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence;
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
+		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[1];
+		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.CleaverTree, ::Const.Perks.DaggerTree, ::Const.Perks.MaceTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.LargeTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree],
+			Enemy = [],
+			Class = [],
+			Profession = [::Const.Perks.ChefProfessionTree],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

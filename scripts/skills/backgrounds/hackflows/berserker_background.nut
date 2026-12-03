@@ -48,6 +48,7 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(3, 5);
 		this.m.IsCombatBackground = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -216,6 +217,11 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 	{
 		this.character_background.onDeserialize(_in);
 		this.m.Tattoo = _in.readU8();
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
 	}
 
 	function createPerkTreeBlueprint()

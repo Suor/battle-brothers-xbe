@@ -49,6 +49,7 @@ this.bodyguard_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsCombatBackground = true;
 		this.m.Level = this.Math.rand(2, 5);
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -122,6 +123,24 @@ this.bodyguard_background <- this.inherit("scripts/skills/backgrounds/character_
 		}
 
 		items.equip(this.new("scripts/items/weapons/winged_mace"));
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		this.m.Modifiers.ArmorParts = ::Const.LegendMod.ResourceModifiers.ArmorParts[1];
+		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[2];
+		this.m.PerkTreeDynamicMins.Weapon = 9;
+		this.m.PerkTreeDynamicMins.Defense = 3;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.ShieldTree, ::Const.Perks.MaceTree, ::Const.Perks.SwordTree, ::Const.Perks.SpearTree],
+			Defense = [::Const.Perks.HeavyArmorTree, ::Const.Perks.MediumArmorTree],
+			Traits = [::Const.Perks.SturdyTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.LargeTree, ::Const.Perks.TrainedTree, ::Const.Perks.CalmTree],
+			Enemy = [::Const.Perks.CivilizationTree, ::Const.Perks.OutlawTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

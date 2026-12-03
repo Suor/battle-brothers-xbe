@@ -33,6 +33,7 @@ this.herbalist_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsOffendedByViolence = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function getTooltip()
@@ -87,6 +88,13 @@ this.herbalist_background <- this.inherit("scripts/skills/backgrounds/character_
 		{
 			items.equip(::XBE.armor("apron"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence;
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Traits = 8;
 	}
 
 	function createPerkTreeBlueprint()

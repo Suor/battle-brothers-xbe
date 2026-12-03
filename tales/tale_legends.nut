@@ -2,7 +2,8 @@
 // mods: mod_legends==19.4.23 mod_backgrounds_and_events@dev mod_hooks
 // include: lib/helpers.nut
 
-// Legends 19.4.23: what XBE backgrounds give its camp and background types, FOUND_BUGS.md XBE-9.
+// Legends 19.4.23: what XBE backgrounds give its camp and background types, FOUND_BUGS.md XBE-9, and their perk
+// trees, XBE-20.
 
 // [the background types set, {modifier = level}] for levels above Legends' default 0.
 local function legendsData(_bg) {
@@ -19,46 +20,47 @@ local function legendsData(_bg) {
     return [types, mods];
 }
 
-// The backgrounds Legends has its own of get only the types of their Is* flags.
+// Test data: each XBE background's Legends [background types, {camp modifier = level}]. The backgrounds Legends has its own of get only the types of their Is* flags.
+local expectedTypesAndMods = {
+    arbalester = [["Combat"], {Ammo = 1, Fletching = 1, Training = 1}]
+    atilliator = [["Ranger"], {Ammo = 2, Barter = 1, Fletching = 2, Repair = 1, ToolConsumption = 1}]
+    barkeep = [["Lowborn"], {Barter = 1, Stash = 1, Training = 1}]
+    berserker = [["Combat"], {}]
+    blacksmith = [[], {}]
+    bodyguard = [["Combat"], {ArmorParts = 1, Training = 2}]
+    bounty_hunter = [["Combat", "ExpertHunter"], {Barter = 1, Injury = 1, Stash = 1, Training = 1}]
+    carpenter = [["Lowborn"], {Repair = 2, Salvage = 1, Stash = 1, ToolConsumption = 1}]
+    cartographer = [["Educated", "OffendedByViolence"], {Gathering = 1, Scout = 3, Stash = 1}]
+    champion = [["Combat", "Crusader"], {ArmorParts = 2, Repair = 1, Training = 3}]
+    cobbler = [["Lowborn"], {ArmorParts = 1, Barter = 1, Crafting = 1, Repair = 1, ToolConsumption = 1}]
+    con_artist = [["Lowborn", "Outlaw", "Performing"], {Barter = 2, Scout = 1}]
+    cook = [["OffendedByViolence"], {Gathering = 1, Hunting = 1, Stash = 1}]
+    dissenter = [["Lowborn", "OffendedByViolence"], {Barter = 1, Scout = 1}]
+    drifter = [["Lowborn", "Outlaw"], {Gathering = 1, Scout = 1, Stash = 1}]
+    druid = [["Druid", "Ranger"], {Gathering = 3, Hunting = 2, Scout = 3, Stash = 2}]
+    falconer = [["ExpertHunter", "Ranger"], {Gathering = 1, Hunting = 2, Scout = 3}]
+    fletcher = [["Lowborn"], {}]
+    folk_hero = [["Combat", "Crusader", "Lowborn"], {Scout = 1, Stash = 1, Training = 2}]
+    gardener = [["Lowborn", "OffendedByViolence"], {Gathering = 2, Stash = 1}]
+    hangman = [["Lowborn"], {Injury = 1}]
+    herbalist = [["OffendedByViolence"], {}]
+    lancer = [["Combat"], {ArmorParts = 1, Stash = 1, Training = 2}]
+    leper = [["Lowborn"], {Gathering = 1, Injury = 2}]
+    locksmith = [["Lowborn"], {Crafting = 1, Repair = 1, Salvage = 1, ToolConsumption = 1}]
+    master_archer = [["Combat"], {}]
+    myrmidon = [["Combat", "Outlaw"], {Scout = 1, Training = 1}]
+    outlander = [["Combat", "Noble"], {Scout = 1, Training = 2}]
+    painter = [["Educated", "OffendedByViolence"], {Barter = 1, Crafting = 1}]
+    paladin_commander = [["Combat", "Crusader"], {ArmorParts = 2, Repair = 2, Salvage = 1, ToolConsumption = 1, Training = 3}]
+    pirate = [["Combat", "Outlaw"], {Hunting = 1, Stash = 1, Training = 1}]
+    roofer = [["Lowborn"], {Repair = 1, Salvage = 1, Stash = 1}]
+    skirmisher = [["Combat", "Lowborn", "Ranger"], {Ammo = 1, Hunting = 1, Scout = 2}]
+    surgeon = [["Educated"], {Healing = 3, Injury = 3, MedConsumption = 2, Meds = 3}]
+    torturer = [["Lowborn"], {Healing = 1, Injury = 2}]
+    town_watchman = [["Lowborn"], {Scout = 2, Training = 1}]
+};
+
 test("XBE-9: XBE backgrounds' Legends types and camp modifiers", function (t) {
-    local expected = {
-        arbalester = [["Combat"], {Ammo = 1, Fletching = 1, Training = 1}]
-        atilliator = [["Ranger"], {Ammo = 2, Barter = 1, Fletching = 2, Repair = 1, ToolConsumption = 1}]
-        barkeep = [["Lowborn"], {Barter = 1, Stash = 1, Training = 1}]
-        berserker = [["Combat"], {}]
-        blacksmith = [[], {}]
-        bodyguard = [["Combat"], {ArmorParts = 1, Training = 2}]
-        bounty_hunter = [["Combat", "ExpertHunter"], {Barter = 1, Injury = 1, Stash = 1, Training = 1}]
-        carpenter = [["Lowborn"], {Repair = 2, Salvage = 1, Stash = 1, ToolConsumption = 1}]
-        cartographer = [["Educated", "OffendedByViolence"], {Gathering = 1, Scout = 3, Stash = 1}]
-        champion = [["Combat", "Crusader"], {ArmorParts = 2, Repair = 1, Training = 3}]
-        cobbler = [["Lowborn"], {ArmorParts = 1, Barter = 1, Crafting = 1, Repair = 1, ToolConsumption = 1}]
-        con_artist = [["Lowborn", "Outlaw", "Performing"], {Barter = 2, Scout = 1}]
-        cook = [["OffendedByViolence"], {Gathering = 1, Hunting = 1, Stash = 1}]
-        dissenter = [["Lowborn", "OffendedByViolence"], {Barter = 1, Scout = 1}]
-        drifter = [["Lowborn", "Outlaw"], {Gathering = 1, Scout = 1, Stash = 1}]
-        druid = [["Druid", "Ranger"], {Gathering = 3, Hunting = 2, Scout = 3, Stash = 2}]
-        falconer = [["ExpertHunter", "Ranger"], {Gathering = 1, Hunting = 2, Scout = 3}]
-        fletcher = [["Lowborn"], {}]
-        folk_hero = [["Combat", "Crusader", "Lowborn"], {Scout = 1, Stash = 1, Training = 2}]
-        gardener = [["Lowborn", "OffendedByViolence"], {Gathering = 2, Stash = 1}]
-        hangman = [["Lowborn"], {Injury = 1}]
-        herbalist = [["OffendedByViolence"], {}]
-        lancer = [["Combat"], {ArmorParts = 1, Stash = 1, Training = 2}]
-        leper = [["Lowborn"], {Gathering = 1, Injury = 2}]
-        locksmith = [["Lowborn"], {Crafting = 1, Repair = 1, Salvage = 1, ToolConsumption = 1}]
-        master_archer = [["Combat"], {}]
-        myrmidon = [["Combat", "Outlaw"], {Scout = 1, Training = 1}]
-        outlander = [["Combat", "Noble"], {Scout = 1, Training = 2}]
-        painter = [["Educated", "OffendedByViolence"], {Barter = 1, Crafting = 1}]
-        paladin_commander = [["Combat", "Crusader"], {ArmorParts = 2, Repair = 2, Salvage = 1, ToolConsumption = 1, Training = 3}]
-        pirate = [["Combat", "Outlaw"], {Hunting = 1, Stash = 1, Training = 1}]
-        roofer = [["Lowborn"], {Repair = 1, Salvage = 1, Stash = 1}]
-        skirmisher = [["Combat", "Lowborn", "Ranger"], {Ammo = 1, Hunting = 1, Scout = 2}]
-        surgeon = [["Educated"], {Healing = 3, Injury = 3, MedConsumption = 2, Meds = 3}]
-        torturer = [["Lowborn"], {Healing = 1, Injury = 2}]
-        town_watchman = [["Lowborn"], {Scout = 2, Training = 1}]
-    };
     local farmhandMods = legendsData(::XBET.recruit("farmhand_background").getBackground())[1];
     local got = {};
     foreach (path in ::XBET.backgrounds()) {
@@ -67,8 +69,38 @@ test("XBE-9: XBE backgrounds' Legends types and camp modifiers", function (t) {
     }
     local farmhand = ::XBET.recruit("farmhand_background").getBackground();
     ::World.getTemporaryRoster().clear();
-    t.eq(got, expected, "[types, {modifier = level}]");
+    t.eq(got, expectedTypesAndMods, "[types, {modifier = level}]");
     t.eq(legendsData(farmhand)[1], farmhandMods, "a farmhand's modifiers made after them");
+});
+
+// expectedTypesAndMods, whole: BackgroundType has no other bits, Modifiers no other changes.
+test("guard: XBE backgrounds' Legends BackgroundType and Modifiers, whole", function (t) {
+    local defaults = ::new("scripts/skills/backgrounds/character_background").m.Modifiers;
+    local got = {}, expected = {};
+    foreach (path in ::XBET.backgrounds()) {
+        local bg = ::new("scripts/skills/backgrounds/" + path), name = bg.ClassName.slice(0, -11);
+        got[name] <- [bg.m.BackgroundType, bg.m.Modifiers];
+        local type = ::Const.BackgroundType.None, mods = clone defaults;
+        foreach (n in expectedTypesAndMods[name][0]) type = type | ::Const.BackgroundType[n];
+        foreach (mod, level in expectedTypesAndMods[name][1])
+            mods[mod] = ::Const.LegendMod.ResourceModifiers[mod == "Gathering" ? "Gather" : mod][level];
+        expected[name] <- [type, mods];
+    }
+    t.eq(got, expected, "{background = [BackgroundType, Modifiers]}");
+});
+
+// The game deep-copies m into each instance: a background writes its own Modifiers, not its class's or a sibling's.
+test("Legends: each background instance has its own m.Modifiers and m.PerkTreeDynamicMins", function (t) {
+    local path = "scripts/skills/backgrounds/hackflows/blacksmith_background";
+    local ammo = ::new("scripts/skills/backgrounds/character_background").m.Modifiers.Ammo;
+    local a = ::new(path), b = ::new(path), farmhand = ::new("scripts/skills/backgrounds/farmhand_background");
+    a.m.Modifiers.Ammo = 7.0;
+    a.m.PerkTreeDynamicMins.Weapon = 1;
+    local after = ::new(path);
+    t.eq([b.m.Modifiers.Ammo, farmhand.m.Modifiers.Ammo, after.m.Modifiers.Ammo], [ammo, ammo, ammo],
+        "Ammo of [another blacksmith, a farmhand, a blacksmith made after]");
+    t.eq([b.m.PerkTreeDynamicMins.Weapon, farmhand.m.PerkTreeDynamicMins.Weapon, after.m.PerkTreeDynamicMins.Weapon], [8, 8, 8],
+        "PerkTreeDynamicMins.Weapon of [another blacksmith, a farmhand, a blacksmith made after]");
 });
 
 test("XBE-9: an XBE carpenter repairs faster in camp", function (t) {
@@ -110,4 +142,195 @@ test("XBE's queued functions load after Legends", function (t) {
     local afters = ::Hooks.getMod(::XBE.ID).getQueuedFunctions().map(@(f) f.getLoadAfter());
     t.eq(afters, [["mod_hooks"], ["mod_hooks"], ["mod_hooks"], ["mod_background_perks", "mod_legends"], ["mod_msu"]],
         "load after, per queued function");
+});
+
+// --- XBE-20: Legends perk trees ---
+
+local categories = {Weapon = "WeaponTrees", Defense = "DefenseTrees", Traits = "TraitsTrees", Enemy = "EnemyTrees",
+                    Class = "ClassTrees", Profession = "ProfessionTrees", Magic = "MagicTrees"};
+local function short(_tree) { return _tree.ID.slice(0, -4); }  // "Tree"
+local function name(_bg) { return _bg.ClassName.slice(0, -11); }  // "_background"
+
+// The trees a background declares, {category = [names]}, or null.
+local function declared(_bg) {
+    local map = _bg.m.PerkTreeDynamic;
+    if (map == null) return null;
+    local out = {};
+    foreach (cat, _ in categories) if (cat in map && map[cat].len() > 0) out[cat] <- map[cat].map(short);
+    return out;
+}
+
+local function perkIds(_bg) {
+    local ids = [];
+    foreach (row in _bg.m.CustomPerkTree) ids.extend(row);
+    return ids;
+}
+
+// The perks of these trees the bro's built tree lacks.
+local function missing(_bg, _trees) {
+    local have = perkIds(_bg), out = [];
+    foreach (tree in _trees) foreach (row in tree.Tree) foreach (p in row) if (have.find(p) == null) out.push(p);
+    return out;
+}
+
+// Per category, the trees the bro's built tree holds whole: declared or drawn by Legends.
+local function held(_bg) {
+    local out = {};
+    foreach (cat, list in categories) {
+        local trees = ::Const.Perks[list].Tree.filter(@(_, tree) missing(_bg, [tree]).len() == 0).map(short);
+        if (trees.len() > 0) out[cat] <- trees;
+    }
+    return out;
+}
+
+// The backgrounds Legends has its own of and hides get no tree: Legends' default one.
+test("XBE-20: XBE backgrounds' Legends perk trees", function (t) {
+    local expected = {
+        arbalester = {Weapon = ["Crossbow", "Polearm", "Dagger", "Throwing"], Defense = ["MediumArmor"],
+            Traits = ["Calm", "Fit", "Agile", "Trained"], Enemy = ["Outlaw"]}
+        atilliator = {Weapon = ["Crossbow", "Bow", "Dagger", "Hammer"], Defense = ["ClothArmor"],
+            Traits = ["Calm", "Organised", "Intelligent", "Fast"], Profession = ["RepairProfession", "WoodworkingProfession"]}
+        barkeep = {Weapon = ["Fists", "Mace", "Cleaver", "Throwing"], Defense = ["ClothArmor"],
+            Traits = ["Large", "Sturdy", "Indestructible", "Organised"], Profession = ["ChefProfession", "BarterProfession"]}
+        berserker = null
+        blacksmith = null
+        bodyguard = {Weapon = ["Shield", "Mace", "Sword", "Spear"], Defense = ["HeavyArmor", "MediumArmor"],
+            Traits = ["Sturdy", "Indestructible", "Large", "Trained", "Calm"], Enemy = ["Civilization", "Outlaw"]}
+        bounty_hunter = {Weapon = ["Crossbow", "Axe", "Cleaver", "Dagger", "Throwing"], Defense = ["LightArmor", "MediumArmor"],
+            Traits = ["Vicious", "Devious", "Fast", "Calm"], Enemy = ["Outlaw", "Civilization"], Class = ["BeastClass"]}
+        carpenter = {Weapon = ["Hammer", "Axe", "Polearm", "Throwing"], Defense = ["LightArmor"],
+            Traits = ["Large", "Sturdy", "Organised", "Indestructible"], Profession = ["WoodworkingProfession", "RepairProfession"]}
+        cartographer = {Weapon = ["Dagger", "Polearm", "Spear", "Sling"], Defense = ["ClothArmor"],
+            Traits = ["Intelligent", "Organised", "Agile", "Calm"], Profession = ["CaravaneerProfession"]}
+        champion = {Weapon = ["Sword", "Mace", "Hammer", "Axe", "Polearm"], Defense = ["HeavyArmor"],
+            Traits = ["Trained", "Large", "Indestructible", "Inspirational", "Fit"], Enemy = ["Swordmasters"]}
+        cobbler = {Weapon = ["Dagger", "Hammer", "Cleaver", "Throwing"], Defense = ["ClothArmor"],
+            Traits = ["Calm", "Organised", "Fit", "Vicious"], Class = ["TailorClass"], Profession = ["RepairProfession"]}
+        con_artist = {Weapon = ["Dagger", "Sword", "Throwing", "Crossbow"], Defense = ["ClothArmor", "LightArmor"],
+            Traits = ["Devious", "Fast", "Agile", "Intelligent"], Enemy = ["Civilization"], Class = ["ConArtist"],
+            Profession = ["BarterProfession"]}
+        cook = {Weapon = ["Cleaver", "Dagger", "Mace", "Throwing"], Defense = ["ClothArmor"],
+            Traits = ["Large", "Indestructible", "Calm", "Organised"], Profession = ["ChefProfession"]}
+        dissenter = {Weapon = ["Dagger", "Polearm", "Sling", "Throwing"], Defense = ["ClothArmor"],
+            Traits = ["Martyr", "Sturdy", "Intelligent", "Devious"], Enemy = ["Civilization"]}
+        drifter = {Weapon = ["Dagger", "Polearm", "Cleaver", "Sling", "Throwing"], Defense = ["ClothArmor", "LightArmor"],
+            Traits = ["Fit", "Fast", "Agile", "Indestructible"], Enemy = ["Outlaw"]}
+        druid = {Weapon = ["Polearm", "Fists", "Sling", "Throwing"], Defense = ["LightArmor", "ClothArmor"],
+            Traits = ["Intelligent", "Inspirational", "Sturdy", "Calm"], Enemy = ["Beast"], Class = ["HealerClass"],
+            Profession = ["HerbalistProfession"], Magic = ["DruidMagic", "StavesMagic"]}
+        falconer = {Weapon = ["Bow", "Dagger", "Throwing", "Sling"], Defense = ["ClothArmor", "LightArmor"],
+            Traits = ["Agile", "Fast", "Calm", "Devious"], Enemy = ["Beast"]}
+        fletcher = {Weapon = ["Bow", "Crossbow", "Throwing", "Dagger"], Defense = ["ClothArmor"],
+            Traits = ["Calm", "Organised", "Fast", "Agile"], Profession = ["WoodworkingProfession"]}
+        folk_hero = {Weapon = ["Axe", "Polearm", "Flail", "Spear", "Throwing"], Defense = ["MediumArmor", "HeavyArmor"],
+            Traits = ["Large", "Sturdy", "Fit", "Inspirational", "Indestructible"], Enemy = ["Outlaw", "Beast"]}
+        gardener = {Weapon = ["Polearm", "Cleaver", "Sling", "Throwing"], Defense = ["ClothArmor"],
+            Traits = ["Fast", "Fit", "Calm", "Organised"], Profession = ["HerbalistProfession"]}
+        hangman = {Weapon = ["Axe", "Polearm", "Cleaver", "Mace"], Defense = ["LightArmor"],
+            Traits = ["Calm", "Large", "Vicious", "Sturdy"], Enemy = ["Outlaw"]}
+        herbalist = null
+        lancer = {Weapon = ["Polearm", "Spear", "Shield", "Mace"], Defense = ["HeavyArmor", "MediumArmor"],
+            Traits = ["Trained", "Inspirational", "Intelligent", "Fit"], Enemy = ["Swordmasters"]}
+        leper = {Weapon = ["Dagger", "Mace", "Sling", "Polearm"], Defense = ["ClothArmor"],
+            Traits = ["Martyr", "Indestructible", "Calm", "Devious"]}
+        locksmith = {Weapon = ["Dagger", "Crossbow", "Hammer", "Throwing"], Defense = ["ClothArmor", "LightArmor"],
+            Traits = ["Devious", "Intelligent", "Fast", "Organised"], Class = ["ConArtist"], Profession = ["RepairProfession"]}
+        master_archer = null
+        myrmidon = {Weapon = ["Axe", "Flail", "Spear", "Hammer", "Sword", "Throwing"], Defense = ["MediumArmor"],
+            Traits = ["Vicious", "Devious", "Fit", "Fast", "Trained"], Enemy = ["Civilization"]}
+        outlander = {Weapon = ["Sword", "Cleaver", "Spear", "Bow"], Defense = ["LightArmor", "MediumArmor"],
+            Traits = ["Fast", "Agile", "Devious", "Inspirational", "Fit"], Enemy = ["Civilization"]}
+        painter = {Weapon = ["Dagger", "Polearm", "Throwing", "Sling"], Defense = ["ClothArmor"],
+            Traits = ["Intelligent", "Inspirational", "Calm", "Fast"]}
+        paladin_commander = {Weapon = ["Sword", "Hammer", "Mace", "Flail", "Shield"], Defense = ["HeavyArmor"],
+            Traits = ["Trained", "Large", "Sturdy", "Fit", "Indestructible", "Martyr"], Enemy = ["Undead", "Occult"],
+            Class = ["FaithClass"]}
+        pirate = {Weapon = ["Sword", "Axe", "Dagger", "Spear", "Throwing"], Defense = ["LightArmor"],
+            Traits = ["Agile", "Fast", "Fit", "Vicious", "Devious"], Enemy = ["Civilization"], Class = ["BeastClass"]}
+        roofer = {Weapon = ["Hammer", "Mace", "Polearm", "Throwing"], Defense = ["LightArmor"],
+            Traits = ["Agile", "Fit", "Sturdy", "Calm"], Profession = ["RepairProfession"]}
+        skirmisher = {Weapon = ["Throwing", "Spear", "Axe", "Sling", "Shield"], Defense = ["LightArmor"],
+            Traits = ["Fast", "Agile", "Fit", "Trained", "Vicious"], Enemy = ["Civilization"]}
+        surgeon = {Weapon = ["Cleaver", "Sword", "Dagger", "Crossbow"], Defense = ["ClothArmor"],
+            Traits = ["Intelligent", "Calm", "Organised", "Trained"], Class = ["HealerClass"], Profession = ["HealerProfession"]}
+        torturer = {Weapon = ["Cleaver", "Dagger", "Flail", "Mace"], Defense = ["ClothArmor", "LightArmor"],
+            Traits = ["Vicious", "Large", "Calm", "Devious"], Enemy = ["Civilization", "Outlaw"]}
+        town_watchman = {Weapon = ["Spear", "Mace", "Crossbow", "Shield", "Polearm"], Defense = ["MediumArmor"],
+            Traits = ["Fit", "Sturdy", "Trained", "Calm"], Enemy = ["Outlaw"]}
+    };
+    local errors = [], stop = ::Tales.catchErrors(errors);
+    local got = {}, lacking = [], drawn = {};
+    foreach (path in ::XBET.backgrounds()) {
+        local bg = ::XBET.recruit(path).getBackground();
+        got[name(bg)] <- declared(bg);
+        local map = bg.m.PerkTreeDynamic == null ? bg.m.PerkTreeDynamicBase : bg.m.PerkTreeDynamic;
+        foreach (cat, trees in map) foreach (p in missing(bg, trees)) lacking.push([name(bg), cat, p]);
+        drawn[name(bg)] <- held(bg);
+    }
+    ::World.getTemporaryRoster().clear();
+    stop();
+    t.probe("held trees", drawn);
+    t.eq(got, expected, "{background = declared trees}");
+    t.eq(lacking, [], "[background, category, perk] declared but not in the built tree");
+    t.eq(errors, [], "errors");
+});
+
+// Reforged's getPerkGroupCollectionMin deltas, on Legends' default mins: weapon 8, armor 2 (Defense), shared 7 (Traits).
+test("XBE-20: XBE bros' Legends tree counts follow their Reforged collection mins", function (t) {
+    local got = {};
+    foreach (n in ["cook", "bodyguard", "cartographer"]) {
+        local trees = held(::XBET.recruit("hackflows/" + n + "_background").getBackground());
+        got[n] <- ["Weapon", "Defense", "Traits"].map(@(cat) cat in trees ? trees[cat].len() : 0);
+    }
+    ::World.getTemporaryRoster().clear();
+    t.eq(got, {cook = [7, 2, 7], bodyguard = [9, 3, 7], cartographer = [7, 1, 8]}, "{background = [weapon, defense, traits trees]}");
+});
+
+// The first perk of that tier in the bro's declared trees it may take, the class and profession ones first, or null.
+local function pick(_bro, _tier) {
+    local map = _bro.getBackground().m.PerkTreeDynamic || {};
+    foreach (cat in ["Class", "Profession", "Magic", "Enemy", "Weapon", "Defense", "Traits"])
+        foreach (tree in cat in map ? map[cat] : [])
+            if (_tier < tree.Tree.len())
+                foreach (p in tree.Tree[_tier])
+                    if (_bro.isPerkUnlockable(::Const.Perks.PerkDefObjects[p].ID)) return ::Const.Perks.PerkDefObjects[p].ID;
+    return null;
+}
+
+// Each XBE bro takes a tier 1, 2 and 3 perk of its declared trees.
+// The backgrounds Legends has its own of are never hired.
+test("XBE-20: XBE bros level up, pick perks of their trees and keep them through save and load", function (t) {
+    local errors = [], stop = ::Tales.catchErrors(errors);
+    foreach (bro in t.roster()) ::World.getPlayerRoster().remove(bro);
+    local hidden = ["berserker", "blacksmith", "herbalist", "master_archer"];
+    local picked = {}, before = {};
+    foreach (path in ::XBET.backgrounds()) {
+        if (hidden.find(split(path, "/").top().slice(0, -11)) != null) continue;
+        local bro = ::Tales.hire(path), bg = bro.getBackground();
+        bro.m.XP = ::Math.max(bro.m.XP, ::Const.LevelXP[3]);  // level 4 at least: 3 perk points
+        bro.updateLevel();
+        local perks = [];
+        foreach (tier in [0, 1, 2]) {
+            local id = pick(bro, tier);
+            if (id == null) continue;
+            bro.unlockPerk(id);
+            perks.push(id);
+        }
+        picked[name(bg)] <- perks;
+        before[name(bg)] <- [bro.getLevel(), perks.map(@(id) bro.getSkills().hasSkill(id)), bg.m.CustomPerkTree];
+    }
+    t.probe("picked", picked);
+    local short3 = [];
+    foreach (bg, perks in picked) if (perks.len() != 3) short3.push(bg);
+    t.eq(short3, [], "backgrounds that picked fewer than 3 perks");
+    t.save("xbe_perks");
+    yield t.load("xbe_perks");
+    stop();
+    local after = {};
+    foreach (bro in t.roster()) {
+        local bg = bro.getBackground();
+        after[name(bg)] <- [bro.getLevel(), picked[name(bg)].map(@(id) bro.getSkills().hasSkill(id)), bg.m.CustomPerkTree];
+    }
+    t.eq(after, before, "{background = [level, perks held, perk tree]} after load");
+    t.eq(errors, [], "errors");
 });

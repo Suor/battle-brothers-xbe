@@ -35,6 +35,7 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(2, 4);
 		this.m.IsCombatBackground = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -156,6 +157,23 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		{
 			items.equip(::XBE.helmet("nasal_helmet_with_rusty_mail"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
+		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[1];
+		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.SwordTree, ::Const.Perks.AxeTree, ::Const.Perks.DaggerTree, ::Const.Perks.SpearTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.LightArmorTree],
+			Traits = [::Const.Perks.AgileTree, ::Const.Perks.FastTree, ::Const.Perks.FitTree, ::Const.Perks.ViciousTree, ::Const.Perks.DeviousTree],
+			Enemy = [::Const.Perks.CivilizationTree],
+			Class = [::Const.Perks.BeastClassTree],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

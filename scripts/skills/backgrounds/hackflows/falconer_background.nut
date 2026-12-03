@@ -36,6 +36,7 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.HairColors = this.Const.HairColors.Young;
 		this.m.Beards = this.Const.Beards.Untidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function getTooltip()
@@ -117,6 +118,23 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		{
 			items.equip(::XBE.helmet("hunters_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Ranger | ::Const.BackgroundType.ExpertHunter;
+		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[2];
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[3];
+		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.BowTree, ::Const.Perks.DaggerTree, ::Const.Perks.ThrowingTree, ::Const.Perks.SlingTree],
+			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
+			Traits = [::Const.Perks.AgileTree, ::Const.Perks.FastTree, ::Const.Perks.CalmTree, ::Const.Perks.DeviousTree],
+			Enemy = [::Const.Perks.BeastTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

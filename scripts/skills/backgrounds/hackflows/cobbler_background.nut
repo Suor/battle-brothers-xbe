@@ -35,6 +35,7 @@ this.cobbler_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -68,6 +69,26 @@ this.cobbler_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	{
 		local items = this.getContainer().getActor().getItems();
 		items.equip(::XBE.armor("linen_tunic"));
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.Modifiers.ArmorParts = ::Const.LegendMod.ResourceModifiers.ArmorParts[1];
+		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
+		this.m.Modifiers.Crafting = ::Const.LegendMod.ResourceModifiers.Crafting[1];
+		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
+		this.m.Modifiers.ToolConsumption = ::Const.LegendMod.ResourceModifiers.ToolConsumption[1];
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.HammerTree, ::Const.Perks.CleaverTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree, ::Const.Perks.FitTree, ::Const.Perks.ViciousTree],
+			Enemy = [],
+			Class = [::Const.Perks.TailorClassTree],
+			Profession = [::Const.Perks.RepairProfessionTree],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

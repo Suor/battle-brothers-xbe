@@ -56,6 +56,7 @@ this.champion_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsCombatBackground = true;
 		this.m.Level = 6;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -202,6 +203,25 @@ this.champion_background <- this.inherit("scripts/skills/backgrounds/character_b
 		{
 			items.equip(::XBE.helmet("closed_flat_top_helmet"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader;
+		this.m.Modifiers.ArmorParts = ::Const.LegendMod.ResourceModifiers.ArmorParts[2];
+		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
+		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[3];
+		this.m.PerkTreeDynamicMins.Weapon = 11;
+		this.m.PerkTreeDynamicMins.Traits = 9;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.SwordTree, ::Const.Perks.MaceTree, ::Const.Perks.HammerTree, ::Const.Perks.AxeTree, ::Const.Perks.PolearmTree],
+			Defense = [::Const.Perks.HeavyArmorTree],
+			Traits = [::Const.Perks.TrainedTree, ::Const.Perks.LargeTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.InspirationalTree, ::Const.Perks.FitTree],
+			Enemy = [::Const.Perks.SwordmastersTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

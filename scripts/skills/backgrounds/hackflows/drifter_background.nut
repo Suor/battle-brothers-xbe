@@ -37,6 +37,7 @@ this.drifter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.HairColors = this.Const.HairColors.Young;
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Skinny;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -80,6 +81,24 @@ this.drifter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		{
 			items.equip(::XBE.helmet("feathered_hat"));
 		}
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Outlaw;
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
+		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
+		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.PolearmTree, ::Const.Perks.CleaverTree, ::Const.Perks.SlingTree, ::Const.Perks.ThrowingTree],
+			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
+			Traits = [::Const.Perks.FitTree, ::Const.Perks.FastTree, ::Const.Perks.AgileTree, ::Const.Perks.IndestructibleTree],
+			Enemy = [::Const.Perks.OutlawTree],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()

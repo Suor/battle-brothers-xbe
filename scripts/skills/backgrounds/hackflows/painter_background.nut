@@ -39,6 +39,7 @@ this.painter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Thick;
 		this.m.IsOffendedByViolence = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -65,6 +66,25 @@ this.painter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	{
 		local items = this.getContainer().getActor().getItems();
 		items.equip(::XBE.armor("linen_tunic"));
+	}
+
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Educated;
+		this.m.Modifiers.Crafting = ::Const.LegendMod.ResourceModifiers.Crafting[1];
+		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamicMins.Traits = 8;
+		this.m.PerkTreeDynamic = {
+			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.PolearmTree, ::Const.Perks.ThrowingTree, ::Const.Perks.SlingTree],
+			Defense = [::Const.Perks.ClothArmorTree],
+			Traits = [::Const.Perks.IntelligentTree, ::Const.Perks.InspirationalTree, ::Const.Perks.CalmTree, ::Const.Perks.FastTree],
+			Enemy = [],
+			Class = [],
+			Profession = [],
+			Magic = []
+		};
 	}
 
 	function createPerkTreeBlueprint()
