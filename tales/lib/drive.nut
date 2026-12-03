@@ -169,9 +169,9 @@ local function added(_before, _after) {
 
 // _spec: bros = [[background, level, [skill ids]], ...], items = [script tails], day = true/false/null,
 // pad = roster size to fill with farmhands, battle = fight thugs first, money and reputation added,
-// grumpy = bros made unhappy, nearTown = the company moved into the nearest friendly northern village,
+// grumpy = bros made unhappy, cart = the cart bought at the campfire, nearTown = the company moved into the nearest friendly northern village,
 // or the nearest town a function takes, ammo = [min, max] ammunition the event gives, counted from none,
-// check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation,
+// check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation, stash slots,
 // name = the first bro's name, mood = his mood change, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change}.
 ::XBED.event <- function (_name, _spec) {
     return function (t) {
@@ -197,11 +197,12 @@ local function added(_before, _after) {
             local faction = town.getFactionOfType(::Const.FactionType.Settlement);
             if (!::std.Util.isNull(faction)) faction.addPlayerRelation(50.0);
         }
+        if ("cart" in spec) ::World.Retinue.upgradeInventory();
         if ("grumpy" in spec) foreach (i, bro in ::World.getPlayerRoster().getAll()) if (i < spec.grumpy) bro.worsenMood(5.0, "test");
         if ("ammo" in spec) ::World.Assets.m.Ammo = 0;
         local errors = [], stop = ::Tales.catchErrors(errors), vision = ::Const.World.TerrainTypeVisionRadiusMult;
         local id = "event.hackflows_" + _name, ev = ::World.Events.getEvent(id), screens = [], before = itemIds(), thrown = null;
-        local a = ::World.Assets, items = stashItems(), was = {money = a.getMoney(), reputation = a.getBusinessReputation()};
+        local a = ::World.Assets, items = stashItems(), was = {money = a.getMoney(), reputation = a.getBusinessReputation(), stash = a.getStash().getCapacity()};
         local bro = hired.len() > 0 ? hired[0] : null, mood = bro == null ? null : bro.getMood();
         local props = bro == null ? null : baseProps(bro);
         try {
@@ -231,6 +232,7 @@ local function added(_before, _after) {
         if ("check" in spec) spec.check(t, {
             items = stashItems().filter(@(_, it) items.find(it) == null).map(@(it) [it.getID(), plain(it.getName()), it.getStaminaModifier()])
             money = a.getMoney() - was.money, reputation = a.getBusinessReputation() - was.reputation
+            stash = a.getStash().getCapacity() - was.stash
             name = bro == null ? null : plain(bro.getNameOnly()), mood = bro == null ? null : bro.getMood() - mood
             props = bro == null ? null : diff(baseProps(bro), props)
         });
@@ -241,7 +243,7 @@ local function added(_before, _after) {
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
-    historian_and_cartographer_pinpoint_famed = 12
+    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = 14
 };
 ::XBED.eventTest <- function (_name) {
     return (_name in ::XBED.EventBugs ? "XBE-" + ::XBED.EventBugs[_name] + ": " : "") + "event: " + _name;
@@ -270,6 +272,8 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
     blacksmith_repairs_weapons = {bros = [[m + "blacksmith_background"]], day = true}
     bounty_hunter_joins_company = {day = true, reputation = 2500}
     carpenter_aids_construction_effort = {bros = [[m + "carpenter_background"]], nearTown = true}
+    carpenter_upgrades_cart = {bros = [[m + "carpenter_background", 6]], cart = true,
+        check = @(t, d) t.eq([d.stash, d.mood > 0], [18, true], "[stash slots, mood up]")}
     cartographer_discovers_location = {bros = [[m + "cartographer_background"]], day = false}
     cobbler_creates_boots = {bros = [[m + "cobbler_background", 7]], pad = 6}
     con_artist_scams_townsfolk = {bros = [[m + "con_artist_background"]], day = true, nearTown = true}

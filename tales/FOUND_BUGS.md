@@ -159,6 +159,16 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   by the bro, so she keeps her events after the setting is turned off. Arrow recovery already took any bowyer and keeps
   its +15 for XBE's fletcher only.
 
+## XBE-14. The carpenter's cart event never fires with Blazing Deserts — medium, fixed
+
+- Test: `drive::XBE-14: event: carpenter_upgrades_cart` (vanilla, Reforged, Legends).
+- `carpenter_upgrades_cart_event.nut:54` (before the fix) scores only once `ambition.cart` is done. With Blazing
+  Deserts that ambition never comes up (vanilla `ambitions/ambitions/cart_ambition.nut:18`), the cart is bought at the campfire instead
+  (`retinue/retinue_manager.nut:161`); Legends turns the ambition off altogether (Legends 19.4.23
+  `mod_legends/hooks/ambitions/ambitions/cart_ambition.nut`). So the event fired only for players without the DLC.
+- Fix: vanilla's own test of a cart (`events/events/caravan_hand_cart_event.nut:52`): the ambition done or a campfire
+  upgrade bought.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in
