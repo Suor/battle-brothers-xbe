@@ -1376,6 +1376,24 @@ local pairs = [
         ru = "Теперь ваш отряд видит дальше при передвижении по карте"
     }
     // en = "townwatchman"
+    // FILE: scripts/items/ammo/hackflows/huge_quiver_of_arrows.nut
+    {
+        en = "Fletcher's Quiver of Arrows"
+        ru = "Колчан стрелодела"
+    }
+    {
+        en = "A large quiver of arrows, enhanced by the expertise of a fletcher and required to use bows of all kinds. Is automatically refilled after each battle if you have enough ammunition."
+        ru = "Вместительный колчан стрел, улучшенный умелым стрелоделом, необходимый для использования любых луков. Пополняется автоматически после каждого сражения, если у вас достаточно боеприпасов."
+    }
+    // FILE: scripts/items/ammo/hackflows/huge_quiver_of_bolts.nut
+    {
+        en = "Fletcher's Quiver of Bolts"
+        ru = "Колчан болтов стрелодела"
+    }
+    {
+        en = "A large quiver of bolts, enhanced by the expertise of a fletcher and required to use crossbows. Is automatically refilled after each battle if you have enough ammunition."
+        ru = "Вместительный колчан болтов, улучшенный умелым стрелоделом, необходимый для использования арбалетов. Пополняется автоматически после каждого сражения, если у вас достаточно боеприпасов."
+    }
     // FILE: scripts/scenarios/world/hackflows/treasure_hunters_scenario.nut
     {
         en = "the Brain"

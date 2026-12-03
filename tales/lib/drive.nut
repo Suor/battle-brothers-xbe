@@ -305,8 +305,10 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
     dissenter_challenges_player = {bros = [[m + "dissenter_background"]], day = false, grumpy = 5}
     drifter_joins_company = {bros = [[m + "drifter_background"]], day = true}
     fletcher_recovers_arrows = {battle = true, bros = [[m + "fletcher_background"]], ammo = [25, 35]}
-    fletcher_upgrades_large_quiver_of_arrows = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_arrows"]}
-    fletcher_upgrades_large_quiver_of_bolts = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_bolts"]}
+    fletcher_upgrades_large_quiver_of_arrows = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_arrows"],
+        check = @(t, d) t.eq(d.items.map(@(it) it[1]), ["Fletcher's Quiver of Arrows"], "items")}
+    fletcher_upgrades_large_quiver_of_bolts = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_bolts"],
+        check = @(t, d) t.eq(d.items.map(@(it) it[1]), ["Fletcher's Quiver of Bolts"], "items")}
     gardener_provides_mysterious_herbs = {bros = [[m + "gardener_background"]]}
     hangman_hangs_wiederganger = {bros = [[m + "hangman_background"]]}
     herbalist_cures_ailing = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["trait.ailing"]]]}
