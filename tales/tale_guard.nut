@@ -4,5 +4,6 @@
 
 test("guard: XBE background tooltips", ::XBEG.tooltips);
 test("guard: XBE backgrounds' start equipment", ::XBEG.gear);
+test("guard: XBE druid's id", ::XBEG.druidId);
 foreach (id in ["paladin_commander", "treasure_hunters", "fearsome_foursome", "random_four"])
     test("guard: origin " + id, ::XBEG.origin(id), {needs = ["worldgen"]});

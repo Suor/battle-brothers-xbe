@@ -202,7 +202,7 @@ local function added(_before, _after) {
         if ("grumpy" in spec) foreach (i, bro in ::World.getPlayerRoster().getAll()) if (i < spec.grumpy) bro.worsenMood(5.0, "test");
         if ("ammo" in spec) ::World.Assets.m.Ammo = 0;
         local errors = [], stop = ::Tales.catchErrors(errors), vision = ::Const.World.TerrainTypeVisionRadiusMult;
-        local id = "event.hackflows_" + _name, ev = ::World.Events.getEvent(id), screens = [], before = itemIds(), thrown = null;
+        local id = _name.find(".") != null ? _name : "event.hackflows_" + _name, ev = ::World.Events.getEvent(id), screens = [], before = itemIds(), thrown = null;
         local a = ::World.Assets, items = stashItems(), was = {money = a.getMoney(), reputation = a.getBusinessReputation(), stash = a.getStash().getCapacity()};
         local bro = hired.len() > 0 ? hired[0] : null, mood = bro == null ? null : bro.getMood();
         local props = bro == null ? null : baseProps(bro);

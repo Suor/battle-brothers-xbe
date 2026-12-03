@@ -56,6 +56,16 @@ foreach (file in ::IO.enumerateFiles("scripts/skills/backgrounds/hackflows/")) {
     hookBackground(file.slice(8), name in ::XBE.Legends ? ::XBE.Legends[name] : null);
 }
 
+// Legends' events, camp and skills tell a druid by its id: ours takes it
+::mods_hookExactClass("skills/backgrounds/hackflows/druid_background", function (o) {
+    local create = o.create;
+    o.create = function () {
+        create();
+        this.m.ID = "background.legend_druid";
+    }
+});
+if ("BgPerks" in getroottable()) ::BgPerks.chances.legend_druid <- ::BgPerks.chances.hackflows_druid;
+
 // The stash slots XBE events gave, see ::XBE.addStash()
 if ("Stash" in ::Legends) {
     local getSize = ::Legends.Stash.getSize;

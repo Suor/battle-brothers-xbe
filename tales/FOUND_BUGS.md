@@ -188,6 +188,18 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   offers a trade one may decline, so it needn't yield to them.
 - Fix: the DLC check removed.
 
+## XBE-17. Under Legends XBE's druid isn't a druid to Legends — low under Legends, fixed
+
+- Tests: `guard_legends::XBE-17: XBE druid's id`, `drive_legends::XBE-17: Legends' event by an XBE druid: legends.adopt_warbear`;
+  vanilla and Reforged keep `background.hackflows_druid` (`guard: XBE druid's id`).
+- Legends tells a druid by `background.legend_druid` in its events (adopt a warbear, a houndmaster tames a wolf), camp
+  (gathering, hunting), skills (bear bite, unarmed lunge), the alchemist follower and the druid and beast hunter
+  origins (Legends 19.4.23, 12 files): ours, `background.hackflows_druid`, got none of it.
+- Fix (`hackflows/legends.nut`): under Legends our druid takes Legends' id, as Proper Druid takes ours; Starting Perks
+  by Background's chances follow it. No XBE code reads the druid's id. Legends' own druid isn't drafted in towns (only
+  its camp encounter and origins add it), so both may serve together; that camp encounter doesn't come while either is
+  in the company.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

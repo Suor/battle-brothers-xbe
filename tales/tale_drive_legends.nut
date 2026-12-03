@@ -2,7 +2,7 @@
 // mods: mod_legends==19.4.23 mod_backgrounds_and_events@dev mod_hooks stdlib@dev
 // include: lib/helpers.nut lib/drive.nut
 
-// Legends 19.4.23: see FOUND_BUGS.md, XBE-5 to XBE-10 and XBE-13.
+// Legends 19.4.23: see FOUND_BUGS.md, XBE-5 to XBE-10, XBE-13 and XBE-17.
 
 test("XBE-6: hiring: XBE drafts in every settlement's list", ::XBED.townDrafts, {needs = ["worldgen"]});
 test("hiring: buildings add their XBE drafts", ::XBED.buildingDrafts, {needs = ["worldgen"]});
@@ -23,6 +23,10 @@ foreach (name, spec in {
     herbalist_cures_ailing = {bros = [["legend_herbalist_background", 4], ["farmhand_background", 1, ["trait.ailing"]]]}
     aging_master_archer_preview = {bros = [["legend_master_archer_background", 6]]}
 }) test("event by a Legends background: " + name, ::XBED.event(name, spec), {needs = ["worldgen"]});
+
+// Legends' druid events take ours.
+test("XBE-17: Legends' event by an XBE druid: legends.adopt_warbear",
+    ::XBED.event("event.legends.adopt_warbear", {bros = [["hackflows/druid_background", 8]], day = true}), {needs = ["worldgen"]});
 
 // Legends has its own of these, so XBE's are never hired.
 test("hiring: no XBE blacksmith, berserker, herbalist or master archer", function (t) {

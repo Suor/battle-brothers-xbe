@@ -87,6 +87,12 @@ local slots = ["Body", "Head", "Mainhand", "Offhand"];
     t.eq(got, golden, "[body, head, mainhand, offhand] x4 per background");
 }
 
+::XBEG.druidId <- function (t) {
+    local id = ::XBET.recruit("hackflows/druid_background").getBackground().getID();
+    ::World.getTemporaryRoster().clear();
+    t.eq(id, env() == "legends" ? "background.legend_druid" : "background.hackflows_druid", "XBE druid's id");
+}
+
 local function origin(_bros) {
     local a = ::World.Assets;
     return {
