@@ -547,6 +547,17 @@ local towns = ::XBE.Data.SettlementDrafts <- {
     ]
 }
 
+// Legends' own settlement types draft by size from m.DraftLists: each size takes the list of its vanilla twin,
+// or of the next smaller one where vanilla has no such size
+local function legendsLists(_name) {
+    local kind = _name.slice(8), lists = [], list = null;
+    foreach (size in ["small", "medium", "large"]) {
+        if (size + "_" + kind in towns) list = towns[size + "_" + kind];
+        lists.push(list);
+    }
+    return lists[0] == null ? null : lists;
+}
+
 // We defined data on include so that any other mod might change/update this before we patch
 ::mods_queue(::XBE.ID, "mod_hooks(>=20)", function() {
     // A random call while a campaign is generated changes the map its seed makes, so changes wait till after
@@ -569,16 +580,18 @@ local towns = ::XBE.Data.SettlementDrafts <- {
 
         local name = split(script, "/").top();
         local backgrounds = name in towns ? towns[name] : [];
-        if (backgrounds.len() == 0) return;
+        local legends = name.find("legends_") == 0 ? legendsLists(name) : null;
+        if (backgrounds.len() == 0 && legends == null) return;
         // this.logInfo("hx: hook town " + name + " dl=" + ("onUpdateDraftList" in cls));
 
         local create = cls.create;
         cls.create = function () {
             create();
             local change = function () {
-                this.m.DraftList.extend(backgrounds);
+                local lists = legends == null ? [this.m.DraftList] : this.m.DraftLists;
+                foreach (i, list in lists) list.extend(legends == null ? backgrounds : legends[i]);
                 // This means smaller villages with shorter lists will have higher chance
-                if (Math.rand(1, 100) <= 35) this.m.DraftList.push("hackflows/folk_hero_background");
+                if (Math.rand(1, 100) <= 35) foreach (list in lists) list.push("hackflows/folk_hero_background");
             }.bindenv(this);
             if (::World.State.m.CampaignSettings != null) pending.push(change);
             else change();
