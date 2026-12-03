@@ -64,6 +64,7 @@ foreach (file in ::IO.enumerateFiles("scripts/skills/backgrounds/hackflows/")) {
         this.m.ID = "background.legend_druid";
     }
 });
+// Starting Perks by Background doesn't work with Legends yet: this is for when it does
 if ("BgPerks" in getroottable()) ::BgPerks.chances.legend_druid <- ::BgPerks.chances.hackflows_druid;
 
 // The stash slots XBE events gave, see ::XBE.addStash()
