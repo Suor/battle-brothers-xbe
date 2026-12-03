@@ -14,6 +14,53 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - `hackflows/rosetta_ru.nut` copies the markers, so the Russian texts have the same.
 - Fix: `%SPEECH_OFF%` in those places, in the English and the Russian alike.
 
+## XBE-4. Herbalist cures sickness throws picking the sick bro — medium, fixed
+
+- Test: `drive::XBE-4: event: herbalist_cures_sickness` (vanilla and Legends).
+- `herbalist_cures_sickness_event.nut:94`: `this.candidates_SickBro.len()`, a field that doesn't exist; the local is
+  `candidates_sickbro`. Every score update with a herbalist and a sick bro throws, so the event never fires.
+- Fix: `candidates_sickbro.len()`.
+
+## XBE-6. Legends' own settlement types get no XBE drafts — medium under Legends, fixed
+
+- Test: `drive_legends::XBE-6: hiring: XBE drafts in every settlement's list`.
+- `hackflows/world/settlements.nut:571` extends `m.DraftList` of the vanilla settlement classes named in
+  `::XBE.Data.SettlementDrafts`. Legends' world has `legends_fishing_village`, `legends_lumber_village`,
+  `legends_mining_village`, `legends_mountains_fort`, `legends_steppe_village`, `legends_tundra_fort` (seed
+  `bbtest-xbe`), which draft from `m.DraftLists[size]` (Legends 19.4.23 zip: `scripts/entity/world/settlements/legends_village.nut:143`,
+  `legends_fort.nut:141`). XBE recruits there come only from buildings and attached locations.
+- Fix: each size's `m.DraftLists[i]` gets XBE's list of the vanilla twin of that size (`legends_mining_village` of
+  size 3 takes `medium_mining_village`'s: vanilla has no large one).
+
+## XBE-7. XBE background tooltips hide Legends' lines — low under Legends, fixed
+
+- Test: `guard_legends::XBE-7: XBE background tooltips`.
+- 34 XBE backgrounds overrode `getTooltip()` with title and description only. Legends adds the attribute ranges and
+  "a perk point every N levels" to `character_background.getTooltip` (Legends 19.4.23 zip:
+  `mod_legends/hooks/skills/backgrounds/character_background.nut:624-648`), which the override shadowed.
+- Fix: the 28 overrides repeating the base are gone; falconer, herbalist, folk hero, lancer, master archer and the
+  paladin commander start from `this.character_background.getTooltip()`. Vanilla and Reforged tooltips are the same
+  (`guard::`, `guard_reforged::guard: XBE background tooltips`).
+
+## XBE-8. XBE origins' roster and stash limits don't apply under Legends — medium under Legends, fixed
+
+- Tests: `guard_legends::XBE-8: origin paladin_commander`, `…treasure_hunters`.
+- Legends sizes the roster by the origin's tiers (Legends 19.4.23 zip: `mod_legends/hooks/states/world/asset_manager.nut`
+  `getBrothersMax`/`getBrothersMaxInCombat`) and ignores `World.Assets.m.BrothersMax` set in `onInit`
+  (`paladin_commander_scenario.nut:140`, `treasure_hunters_scenario.nut:219` before the fix): Champion of Fate got
+  6 bros, not 25/16; Treasure Hunters could grow to 25, not 12. Legends recomputes the stash from
+  `origin.getStashModifier()`, so Champion of Fate's `resize(capacity - 9)` (`paladin_commander_scenario.nut:60`)
+  was lost: 53 slots, not 44.
+- Fix: `::XBE.setRosterSize` and `::XBE.shrinkStash` (`hackflows/helpers.nut`): under Legends `RosterTierMax`/
+  `RosterTierMaxCombat`, the roster growing to them with reputation as Legends' lone wolf does, and the paladin's
+  `StashModifier -= 9`; vanilla's fields otherwise. All four call `this.starting_scenario.onInit()`.
+- Not ours: Legends' `getRosterTierCombat` tests `== null` the wrong way round, so an origin leaving
+  `RosterTierMaxCombat` null gets `::Math.min(tierMax, null)` (Legends 19.4.23 zip:
+  `mod_legends/hooks/scenarios/world/starting_scenario.nut:89`). The game's native reads that null as garbage and
+  returns the other argument (`min(9, null) == 9`), so in play the limit is right: 6 in combat for vanilla's early
+  access. The engine reads null as 0 and gives 1 bro in combat: an engine divergence, not a bug of the game. XBE's
+  origins set `RosterTierMaxCombat` explicitly, so they don't depend on either reading.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in
