@@ -125,6 +125,16 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   otherwise. Vanilla and Reforged roll the same items as before (`guard: XBE backgrounds' start equipment`). The
   leper's hood keeps `::new`: it sets a vanilla variant.
 
+## XBE-11. The con artist's event was never written — low, fixed
+
+- Test: `drive::XBE-11: event: con_artist_scams_townsfolk` (vanilla, Reforged, Legends).
+- `con_artist_scams_townsfolk_event.nut` was a stub from the original mod (EBM 0.21's `.cnut` is template-sized):
+  ID `"event."`, no text, no candidate picked, so `onPrepareVariables` would throw on a null con artist. Disabled by
+  `return // Broken` in `onUpdateScore` (5777484).
+- Fix: the event written: by day near an allied town, the con artist offers a shell game; 60% the company gains
+  150-300 crowns, 40% he is caught (50-100 crowns paid off, minor offense with the town), or the captain declines.
+  Russian in `rosetta_ru.nut`.
+
 ## XBE-12. Historian and cartographer's famed item throws when a lair faction has no lairs — medium, fixed
 
 - Test: `drive::XBE-12: event: historian_and_cartographer_pinpoint_famed with no lairs to pinpoint`.

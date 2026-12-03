@@ -496,7 +496,70 @@ local pairs = [
         ru = "Получил особую обувь, в которой ходить куда легче."
     }
     // FILE: scripts/events/events/hackflows/con_artist_scams_townsfolk_event.nut
-    // en = "conartist"
+    {
+        en = "At %townname%"
+        ru = "В %townname%"
+    }
+    {
+        en = "[img]gfx/ui/events/event_92.png[/img][M] While the company rests in %townname%, %conartist% sidles up to you with a grin you have long learned not to trust. %SPEECH_ON%Captain, these townsfolk are ripe for the picking. Three cups, one pea, and a crowd with more coin than sense. Give me an afternoon and I'll fill our coffers.%SPEECH_OFF% He rattles a set of battered wooden cups. You have seen him at it around the campfire: the pea is never where you think it is."
+        ru = "[img]gfx/ui/events/event_92.png[/img][M] Пока отряд отдыхает в %townname%, к вам бочком подбирается %conartist% с ухмылкой, которой вы давно научились не верить. %SPEECH_ON%Командир, здешний люд сам просится, чтобы его обобрали. Три стаканчика, одна горошина и толпа, у которой монет больше, чем ума. Дайте мне полдня, и казна у нас потолстеет.%SPEECH_OFF% Он гремит потёртыми деревянными стаканчиками. Вы видели его в деле у костра: горошина никогда не там, где думаешь."
+    }
+    {
+        en = "Go on, fleece them."
+        ru = "Валяй, обчисти их."
+    }
+    {
+        en = "Not here. We need these people."
+        ru = "Не здесь. Эти люди нам ещё нужны."
+    }
+    {
+        en = "[img]gfx/ui/events/event_92.png[/img][M] By evening %conartist% returns, his purse fat and his grin wider than ever. %SPEECH_ON%Took a merchant for half his week's earnings, and a pair of guards for their wages besides. Not a soul the wiser.%SPEECH_OFF% He drops a jingling pouch into your hands."
+        ru = "[img]gfx/ui/events/event_92.png[/img][M] К вечеру %conartist% возвращается с тугим кошелём и ухмылкой шире прежнего. %SPEECH_ON%Купца раздел на половину недельной выручки, а пару стражников — на всё жалованье. И ни одна душа не смекнула.%SPEECH_OFF% Он бросает вам в руки звякнувший мешочек."
+    }
+    {
+        en = "Easy money."
+        ru = "Лёгкие деньги."
+    }
+    {
+        // text = "You gain [color=" + this.Const.UI.Color.PositiveEventValue + "]" + money + "[/color] Crowns"
+        mode = "pattern"
+        en = "You gain [color=<c:str>]<n:int>[/color] Crowns"
+        ru = "Вы получаете [color=<c>]<n>[/color] крон"
+    }
+    {
+        en = "Fleeced some townsfolk"
+        ru = "Обчистил горожан"
+    }
+    {
+        en = "[img]gfx/ui/events/event_92.png[/img][M] It doesn't take long for the shouting to start. You find %conartist% pinned against a wall by a burly miller, an angry crowd at his back and the cups trampled into the mud. A pea rolls out of the con artist's sleeve for all to see. You pay off the loudest of the swindled to keep the peace, but %townname% won't soon forget the name of the %companyname%."
+        ru = "[img]gfx/ui/events/event_92.png[/img][M] Крики поднимаются очень скоро. Вы находите %conartist% прижатым к стене дюжим мельником, за спиной у того злая толпа, а стаканчики втоптаны в грязь. Из рукава мошенника у всех на глазах выкатывается горошина. Вы откупаетесь от самых горластых обманутых, чтобы не вышло драки, но в %townname% имя %companyname% запомнят надолго."
+    }
+    {
+        en = "Damn it."
+        ru = "Проклятье."
+    }
+    {
+        // text = "You lose [color=" + this.Const.UI.Color.NegativeEventValue + "]" + money + "[/color] Crowns"
+        mode = "pattern"
+        en = "You lose [color=<c:str>]<n:int>[/color] Crowns"
+        ru = "Вы теряете [color=<c>]<n>[/color] крон"
+    }
+    {
+        en = "One of your men swindled the townsfolk"
+        ru = "Один из ваших людей облапошил горожан"
+    }
+    {
+        en = "Got caught swindling"
+        ru = "Попался на мошенничестве"
+    }
+    {
+        en = "[img]gfx/ui/events/event_92.png[/img][M] %conartist% sighs and tucks the cups away. %SPEECH_ON%Your loss, captain. Honest coin is slow coin.%SPEECH_OFF%"
+        ru = "[img]gfx/ui/events/event_92.png[/img][M] %conartist% вздыхает и прячет стаканчики. %SPEECH_ON%Вам же хуже, командир. Честная монета медленно идёт.%SPEECH_OFF%"
+    }
+    {
+        en = "Back to work."
+        ru = "За работу."
+    }
     // FILE: scripts/events/events/hackflows/cook_cures_fat_event.nut
     {
         en = "[img]gfx/ui/events/event_61.png[/img][M] It seems that having %cook% around has been having a positive effect on the more...portly members of the company. %fatBro% seems to have slimmed down significantly due to the quality of the meals that %cook% has been meticulously preparing. %cook% beams with pride. %SPEECH_ON%A well balanced meal; a well fed company. These things can win you battles before they even happen, captain!%SPEECH_OFF%"

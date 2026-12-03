@@ -203,7 +203,7 @@ local function added(_before, _after) {
 // Events with a bug open in FOUND_BUGS.md: their tests are named after it.
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
-    town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4,
+    town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
     historian_and_cartographer_pinpoint_famed = 12
 };
 ::XBED.eventTest <- function (_name) {
@@ -227,6 +227,7 @@ local m = "hackflows/";
     carpenter_aids_construction_effort = {bros = [[m + "carpenter_background"]], nearTown = true}
     cartographer_discovers_location = {bros = [[m + "cartographer_background"]], day = false}
     cobbler_creates_boots = {bros = [[m + "cobbler_background", 7]], pad = 6}
+    con_artist_scams_townsfolk = {bros = [[m + "con_artist_background"]], day = true, nearTown = true}
     cobbler_cures_clubfooted = {bros = [[m + "cobbler_background", 2], ["farmhand_background", 1, ["trait.clubfooted"]]]}
     cook_cures_fat = {bros = [[m + "cook_background", 2], ["farmhand_background", 1, ["trait.fat"]]]}
     cook_prepares_delicious_meals = {bros = [[m + "cook_background", 4]]}
