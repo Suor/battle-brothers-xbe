@@ -19,6 +19,7 @@ foreach (file in ::IO.enumerateFiles("hackflows/world/")) ::include(file);
     ::logInfo("xbe: LOADED");
 
     ::include("hackflows/rosetta_ru");
+    if ("Legends" in getroottable()) ::include("hackflows/legends");
 
     // // Debug draft lists
     // ::mods_hookChildren("scenarios/world/starting_scenario", function (cls) {

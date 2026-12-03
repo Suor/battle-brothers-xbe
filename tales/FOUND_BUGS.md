@@ -61,6 +61,28 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   access. The engine reads null as 0 and gives 1 bro in combat: an engine divergence, not a bug of the game. XBE's
   origins set `RosterTierMaxCombat` explicitly, so they don't depend on either reading.
 
+## XBE-9. XBE backgrounds have no Legends background types or camp modifiers — medium under Legends, fixed
+
+- Tests: `legends::XBE-9: XBE backgrounds' Legends types and camp modifiers`, `…an XBE carpenter repairs faster in
+  camp`.
+- Legends turns the vanilla `Is*` flags into `m.BackgroundType` inside the base `create` (Legends 19.4.23 zip:
+  `mod_legends/hooks/skills/backgrounds/character_background.nut:96-116`), before an XBE `create` sets them, so
+  every XBE background had `BackgroundType.None`: Legends' checks of `isBackgroundType(Combat/Lowborn/…)` missed them.
+  `m.Modifiers` stayed at level 0, so XBE bros added nothing to camp tents, stash, ammo or barter.
+- Fix: `hackflows/legends.nut`, included under Legends only: every XBE background calls `convertToBackgroundType()`
+  after its `create`; 31 of them get types and modifiers from one table. Berserker, blacksmith, fletcher,
+  herbalist and master archer are left out (Legends has its own, to be hidden).
+
+## XBE-10. XBE bros start in vanilla armor under Legends — low under Legends, fixed
+
+- Test: `legends::XBE-10: XBE bros start in Legends layered armor`.
+- `onAddEquipment` and the origins made armor and helmets with `::new("scripts/items/armor/…")`: under Legends
+  these are the unlayered vanilla items, while Legends' own backgrounds go through `pickArmor`/`pickHelmet` (Legends 19.4.23 zip:
+  `mod_legends/!config/outfit/~finalize_outfits.nut:68`, `:151`).
+- Fix: `::XBE.armor(id)`/`::XBE.helmet(id)` (`hackflows/outfit.nut`): Legends' pickers under Legends, `::new`
+  otherwise. Vanilla and Reforged roll the same items as before (`guard: XBE backgrounds' start equipment`). The
+  leper's hood keeps `::new`: it sets a vanilla variant.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in
