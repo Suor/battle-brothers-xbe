@@ -110,11 +110,6 @@ this.tailor_crafts_masterwork_armor_event <- this.inherit("scripts/events/event"
 
 	function onUpdateScore()
 	{
-		if (this.Const.DLC.Unhold)
-		{
-			return;
-		}
-
 		if (this.World.Assets.getMoney() < 5000)
 		{
 			return;

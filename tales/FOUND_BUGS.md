@@ -180,6 +180,14 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - Fix: `::XBE.addStash` (`hackflows/helpers.nut`): under Legends the slots go into the `XBE_Stash` world flag, which
   `hackflows/legends.nut` adds to Legends' `getSize`; vanilla's resize otherwise.
 
+## XBE-16. The tailor's masterwork armor event never fires with Beasts & Exploration — low, fixed
+
+- Test: `drive::XBE-16: event: tailor_crafts_masterwork_armor` (vanilla, Reforged, Legends).
+- `tailor_crafts_masterwork_armor_event.nut:113` (before the fix) scored 0 with `Const.DLC.Unhold`, leaving the pelts to
+  the DLC's taxidermist blueprints (vanilla `crafting/blueprints/direwolf_pelt_upgrade_blueprint.nut`). The event only
+  offers a trade one may decline, so it needn't yield to them.
+- Fix: the DLC check removed.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

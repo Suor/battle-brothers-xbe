@@ -251,7 +251,7 @@ local function added(_before, _after) {
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
-    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = [14, 15]
+    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = [14, 15], tailor_crafts_masterwork_armor = 16
 };
 ::XBED.eventTest <- function (_name) {
     if (!(_name in ::XBED.EventBugs)) return "event: " + _name;
@@ -315,6 +315,10 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
     roofer_aids_construction_effort = {bros = [[m + "roofer_background"]], nearTown = true}
     skirmisher_trains_stealth = {bros = [[m + "skirmisher_background"]], pad = 6}
     surgeon_cures_temporary_injury = {bros = [[m + "surgeon_background"], ["farmhand_background", 1, ["injury.cut_arm"]]]}
+    tailor_crafts_masterwork_armor = {bros = [["tailor_background", 8]], day = true, money = 5000,
+        items = ["misc/werewolf_pelt_item", "misc/werewolf_pelt_item"],
+        check = @(t, d) t.eq([d.money, d.items.map(@(it) it[1]), d.mood > 0],
+            [-500, [d.name + "'s Masterwork Armor"], true], "[money, items, mood up]")}
     tailor_cures_clumsy = {bros = [["tailor_background", 5], ["farmhand_background", 1, ["trait.clumsy"]]]}
     torturer_bestows_bloodthirsty = {bros = [[m + "torturer_background", 3]], pad = 7}
     torturer_removes_craven = {bros = [[m + "torturer_background", 5], ["farmhand_background", 1, ["trait.craven"]]]}
