@@ -8,6 +8,10 @@ this.treasure_hunters_scenario <- this.inherit("scripts/scenarios/world/starting
 		this.m.Difficulty = 3;
 		this.m.Order = 100;
 		this.m.IsFixedLook = true;
+		if ("Legends" in this.getroottable())
+		{
+			this.setRosterReputationTiers(this.Const.Roster.createReputationTiers(100));
+		}
 	}
 
 	function isValid()

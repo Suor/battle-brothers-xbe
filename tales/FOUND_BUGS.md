@@ -95,7 +95,8 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   was lost: 53 slots, not 44.
 - Fix: `::XBE.setRosterSize` and `::XBE.shrinkStash` (`hackflows/helpers.nut`): under Legends `RosterTierMax`/
   `RosterTierMaxCombat`, the roster growing to them with reputation as Legends' lone wolf does, and the paladin's
-  `StashModifier -= 9`; vanilla's fields otherwise. All four call `this.starting_scenario.onInit()`.
+  `StashModifier -= 9`; vanilla's fields otherwise. Treasure Hunters get the reputation tiers of a 100-reputation
+  origin, as Legends' manhunters do: the roster first grows at 250, not 500. All four call `this.starting_scenario.onInit()`.
 - Not ours: Legends' `getRosterTierCombat` tests `== null` the wrong way round, so an origin leaving
   `RosterTierMaxCombat` null gets `::Math.min(tierMax, null)` (Legends 19.4.23 zip:
   `mod_legends/hooks/scenarios/world/starting_scenario.nut:89`). The game's native reads that null as garbage and

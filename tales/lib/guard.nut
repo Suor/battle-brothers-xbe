@@ -142,4 +142,8 @@ local function origin(_bros) {
     }[_id];
     t.eq({money = _got.money, reputation = _got.reputation, ammo = _got.ammo, armorParts = _got.armorParts, medicine = _got.medicine},
         set, "resources");
+    // Treasure Hunters start at 100 reputation, so they take manhunters' tiers, which start above it
+    local tiers = _id == "treasure_hunters" ? ::new("scripts/scenarios/world/manhunters_scenario").getRosterReputationTiers()
+        : ::Const.Roster.DefaultReputationTiers;
+    t.eq(origin.getRosterReputationTiers(), tiers, "reputation tiers");
 }
