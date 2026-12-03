@@ -56,6 +56,12 @@ foreach (file in ::IO.enumerateFiles("scripts/skills/backgrounds/hackflows/")) {
     hookBackground(file.slice(8), name in ::XBE.Legends ? ::XBE.Legends[name] : null);
 }
 
+// The stash slots XBE events gave, see ::XBE.addStash()
+if ("Stash" in ::Legends) {
+    local getSize = ::Legends.Stash.getSize;
+    ::Legends.Stash.getSize = @() getSize() + ::World.Flags.getAsInt("XBE_Stash");
+}
+
 // Legends has its own of these: ours leave its hiring and its events take its ones for ours.
 // Lists are cleaned in place: the draft hooks captured them.
 local own = ["berserker", "blacksmith", "herbalist", "master_archer"];

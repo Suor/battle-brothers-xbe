@@ -26,7 +26,7 @@ this.carpenter_upgrades_cart_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.Carpenter.getImagePath());
-				this.World.Assets.getStash().resize(this.World.Assets.getStash().getCapacity() + 18);
+				::XBE.addStash(18);
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/special.png",

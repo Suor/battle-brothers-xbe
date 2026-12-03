@@ -172,7 +172,8 @@ local function added(_before, _after) {
 // grumpy = bros made unhappy, cart = the cart bought at the campfire, nearTown = the company moved into the nearest friendly northern village,
 // or the nearest town a function takes, ammo = [min, max] ammunition the event gives, counted from none,
 // check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation, stash slots,
-// name = the first bro's name, mood = his mood change, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change}.
+// name = the first bro's name, mood = his mood change, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change},
+// reload = saved and loaded before the check, d.stashAfterLoad the stash slots then.
 ::XBED.event <- function (_name, _spec) {
     return function (t) {
         local spec = _spec;
@@ -229,13 +230,20 @@ local function added(_before, _after) {
             local ammo = ::World.Assets.getAmmo();
             t.eq(ammo >= spec.ammo[0] && ammo <= spec.ammo[1], true, "ammo " + ammo + " in " + spec.ammo[0] + "-" + spec.ammo[1]);
         }
-        if ("check" in spec) spec.check(t, {
+        if (!("check" in spec)) return;
+        local d = {
             items = stashItems().filter(@(_, it) items.find(it) == null).map(@(it) [it.getID(), plain(it.getName()), it.getStaminaModifier()])
             money = a.getMoney() - was.money, reputation = a.getBusinessReputation() - was.reputation
             stash = a.getStash().getCapacity() - was.stash
             name = bro == null ? null : plain(bro.getNameOnly()), mood = bro == null ? null : bro.getMood() - mood
             props = bro == null ? null : diff(baseProps(bro), props)
-        });
+        };
+        if ("reload" in spec) {
+            t.save("xbe_event");
+            yield t.load("xbe_event");
+            d.stashAfterLoad <- ::World.Assets.getStash().getCapacity() - was.stash;
+        }
+        spec.check(t, d);
     };
 }
 
@@ -243,10 +251,13 @@ local function added(_before, _after) {
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
-    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = 14
+    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = [14, 15]
 };
 ::XBED.eventTest <- function (_name) {
-    return (_name in ::XBED.EventBugs ? "XBE-" + ::XBED.EventBugs[_name] + ": " : "") + "event: " + _name;
+    if (!(_name in ::XBED.EventBugs)) return "event: " + _name;
+    local bugs = ::XBED.EventBugs[_name];
+    if (typeof bugs != "array") bugs = [bugs];
+    return bugs.map(@(n) "XBE-" + n).reduce(@(a, b) a + ", " + b) + ": event: " + _name;
 }
 
 local m = "hackflows/";
@@ -272,8 +283,8 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
     blacksmith_repairs_weapons = {bros = [[m + "blacksmith_background"]], day = true}
     bounty_hunter_joins_company = {day = true, reputation = 2500}
     carpenter_aids_construction_effort = {bros = [[m + "carpenter_background"]], nearTown = true}
-    carpenter_upgrades_cart = {bros = [[m + "carpenter_background", 6]], cart = true,
-        check = @(t, d) t.eq([d.stash, d.mood > 0], [18, true], "[stash slots, mood up]")}
+    carpenter_upgrades_cart = {bros = [[m + "carpenter_background", 6]], cart = true, reload = true,
+        check = @(t, d) t.eq([d.stash, d.stashAfterLoad, d.mood > 0], [18, 18, true], "[stash slots, after a load, mood up]")}
     cartographer_discovers_location = {bros = [[m + "cartographer_background"]], day = false}
     cobbler_creates_boots = {bros = [[m + "cobbler_background", 7]], pad = 6}
     con_artist_scams_townsfolk = {bros = [[m + "con_artist_background"]], day = true, nearTown = true}

@@ -161,13 +161,24 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-14. The carpenter's cart event never fires with Blazing Deserts — medium, fixed
 
-- Test: `drive::XBE-14: event: carpenter_upgrades_cart` (vanilla, Reforged, Legends).
+- Test: `drive::XBE-14, XBE-15: event: carpenter_upgrades_cart` (vanilla, Reforged, Legends).
 - `carpenter_upgrades_cart_event.nut:54` (before the fix) scores only once `ambition.cart` is done. With Blazing
   Deserts that ambition never comes up (vanilla `ambitions/ambitions/cart_ambition.nut:18`), the cart is bought at the campfire instead
   (`retinue/retinue_manager.nut:161`); Legends turns the ambition off altogether (Legends 19.4.23
   `mod_legends/hooks/ambitions/ambitions/cart_ambition.nut`). So the event fired only for players without the DLC.
 - Fix: vanilla's own test of a cart (`events/events/caravan_hand_cart_event.nut:52`): the ambition done or a campfire
   upgrade bought.
+
+## XBE-15. Under Legends the carpenter's cart slots vanish — medium under Legends, fixed
+
+- Test: `drive_legends::XBE-14, XBE-15: event: carpenter_upgrades_cart`: 18 more slots after the event, 0 after a load.
+- `carpenter_upgrades_cart_event.nut:29` resized the stash by 18. Legends recounts the stash from its parts on a load, a
+  hire and other occasions (Legends 19.4.23 zip: `mod_legends/config/player_stash.nut` `getSize`, resized by
+  `mod_legends/hooks/entity/world/player_party.nut:424`, on hiring from `…/entity/tactical/player.nut:540`), so a resize
+  outside them is lost. Its own caravan hand
+  event keeps its slots in a world flag that `getSize` adds (`mod_legends/hooks/events/events/caravan_hand_cart_event.nut`).
+- Fix: `::XBE.addStash` (`hackflows/helpers.nut`): under Legends the slots go into the `XBE_Stash` world flag, which
+  `hackflows/legends.nut` adds to Legends' `getSize`; vanilla's resize otherwise.
 
 ## Fixed since 0.8 (fail on the 0.8 zip)
 

@@ -16,6 +16,16 @@
     else ::World.Assets.getStash().resize(::World.Assets.getStash().getCapacity() - _n);
 }
 
+// Stash slots an event gives: Legends recounts the stash from its parts, so there they are a part, kept in a flag
+::XBE.addStash <- function (_n) {
+    if ("Legends" in getroottable() && "Stash" in ::Legends) {
+        ::World.Flags.increment("XBE_Stash", _n);
+        ::Legends.Stash.resize();
+    } else {
+        ::World.Assets.getStash().resize(::World.Assets.getStash().getCapacity() + _n);
+    }
+}
+
 // Background ids XBE events take for a role, other mods' alike backgrounds added
 ::XBE.BackgroundIds <- {
     berserker = ["background.hackflows_berserker"]
