@@ -44,22 +44,6 @@ this.torturer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Bodies = this.Const.Bodies.Thick;
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{Even in his youth, it was clear that %name%\'s mind was wired in a sinister way. He reveled in the suffering of the weak, torturing frogs, rabbits, and even cats with perverse glee. It wasn\'t long before his father begged the local lord to either cure the lad or lock him away. The lord however, sensed talent and did neither; opting instead to hire him as a torturer. You don\'t know why he is looking for mercenary work now...but you get the feeling that you don\'t want to know.}";

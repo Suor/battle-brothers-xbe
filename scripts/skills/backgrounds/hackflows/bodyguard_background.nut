@@ -51,22 +51,6 @@ this.bodyguard_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Level = this.Math.rand(2, 5);
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{The illegitimate son of a hedge knight, %name% was disowned by his father early in life for failing to inherit his \'killer\'s disposition\'. What %name% did inherit, however, was his father\'s towering physical build. He attracted the attention of a local lord after hearing news of a bear of a man singlehandedly repelling a bandit attack, and was hired on as a personal bodyguard. %name% served him faithfully for many years, until the lord eventually passed peacefully of old age. Because the lord lacked an heir, the succession struggle was messy, and soon %name% turned to mercenary work, in search of other great men to shield from evil.}";

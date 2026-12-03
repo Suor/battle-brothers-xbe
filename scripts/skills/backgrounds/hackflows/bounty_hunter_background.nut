@@ -48,22 +48,6 @@ this.bounty_hunter_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Level = this.Math.rand(2, 4);
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{%name%\'s past is a mystery, as even those that have worked with him the past have seldom heard more than a few sentences unrelated to the task at hand. What is abundantly clear though, is that just as beast slayers specialize in eliminating the monstrosities of the world, so too does %name% the bounty hunter hunt monstrosities, specializing particularly in those that hide behind the mask of man. His line of work is already quite similar to a mercenary\'s; forking over the coin for a man like %name% would certainly be worthwhile for any reputable outfit.}";

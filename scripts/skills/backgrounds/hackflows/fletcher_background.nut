@@ -37,22 +37,6 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.IsLowborn = true;
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{A man of humble origins, %name% found a talent early on for crafting ammunition and has been at it ever since. Fortunately for him, the war and strife in the world had hitherto given him plenty of work. Despite this, %name% always felt that there was more to see in the world. You aren\'t sure if the man will be able to make a name for himself in the history books, but he should know his way around a bow, at the very least.}";

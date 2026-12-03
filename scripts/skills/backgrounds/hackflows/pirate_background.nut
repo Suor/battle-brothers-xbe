@@ -37,22 +37,6 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.IsCombatBackground = true;
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{Instilled with a love for the sea as a child, %name% started his life as a sailor aboard a merchant vessel. However, though the seas proved to be safe from monsters, it was unsafe from the greed and ambitions of man. Once while his ship was transporting some particularly valuable spices, it was boarded by pirates. His fellow crewmates were cut down almost to a man. %name% alone was spared because he provided the location of another treasure fleet. This second round of piracy was so successful that %name% was invited to join the pirate crew. Since then, merchant ships have become few and far between, and now %name% seeks to find his land legs again. He figures that mercenary work and piracy align well; you aren\'t entirely sure if you agree.}";

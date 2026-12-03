@@ -106,22 +106,6 @@ this.outlander_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Level = this.Math.rand(2, 3);
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{%name%\'s past is shrouded in mystery. There is only one thing for sure; the man is definitely not from here. How or why he ended up in this gods forsaken place, you do not know, and you have the distinct feeling you won\'t be finding out anytime soon.}";

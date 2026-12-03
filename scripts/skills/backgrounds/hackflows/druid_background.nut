@@ -46,22 +46,6 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Level = this.Math.rand(1, 2);
 	}
 
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-	}
-
 	function onBuildDescription()
 	{
 		return "{The tattoos and runes printed upon %name% the druid\'s body make him quite a sight to behold in town. Raised in the wild from birth, yet not entirely lacking the mannerisms of civilized man, %name%\'s past is shrouded in mystery. The man informs you of that he is seeking mercenary work, for a druidic prophecy foretold that a band of brothers would one day face hordes of untold horrors. You aren\'t sure if you should hire him or not; either way his message is deeply unsettling.}";
