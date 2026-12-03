@@ -1,0 +1,8 @@
+// mode: campaign seed=bbtest-xbe fresh=1
+// mods: mod_backgrounds_and_events@dev mod_hooks
+// include: lib/helpers.nut lib/golden.nut lib/guard.nut
+
+test("guard: XBE background tooltips", ::XBEG.tooltips);
+test("guard: XBE backgrounds' start equipment", ::XBEG.gear);
+foreach (id in ["paladin_commander", "treasure_hunters", "fearsome_foursome", "random_four"])
+    test("guard: origin " + id, ::XBEG.origin(id), {needs = ["worldgen"]});
