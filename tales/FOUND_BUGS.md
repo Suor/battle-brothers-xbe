@@ -101,8 +101,9 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   `RosterTierMaxCombat` null gets `::Math.min(tierMax, null)` (Legends 19.4.23 zip:
   `mod_legends/hooks/scenarios/world/starting_scenario.nut:89`). The game's native reads that null as garbage and
   returns the other argument (`min(9, null) == 9`), so in play the limit is right: 6 in combat for vanilla's early
-  access. The engine reads null as 0 and gives 1 bro in combat: an engine divergence, not a bug of the game. XBE's
-  origins set `RosterTierMaxCombat` explicitly, so they don't depend on either reading.
+  access. The engine reads null as 0 and gives 1 bro in combat: an engine divergence, not a bug of the game. Champion of
+  Fate and Treasure Hunters set `RosterTierMaxCombat` (`::XBE.setRosterSize`), so they don't depend on either reading;
+  Fearsome Foursome and Random Four leave it null, as vanilla's early access does, and do depend on it.
 
 ## XBE-9. XBE backgrounds have no Legends background types or camp modifiers — medium under Legends, fixed
 
