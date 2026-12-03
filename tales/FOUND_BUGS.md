@@ -200,6 +200,19 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   its camp encounter and origins add it), so both may serve together; that camp encounter doesn't come while either is
   in the company.
 
+## XBE-18. The locksmith's vault event never fires, and would throw if it did — medium, fixed
+
+- Test: `drive::XBE-18: event: locksmith_unlocks_vault` (vanilla, Reforged, Legends): a bandit lair stormed through
+  the world map (`t.battle({location = ...})`), then the event.
+- `locksmith_unlocks_vault_event.nut:141` (before the fix) compared `LastLocationDestroyedFaction`, the destroyed
+  location's faction id (vanilla `entity/world/entity_manager.nut:356`), with `::Const.Faction.Bandits` (6). The bandits'
+  faction is made during world generation and gets a later id (22 on seed `bbtest-xbe`), so the event scored 0 after
+  every stormed bandit camp.
+- `onPrepareVariables` (:188) read `this.m.locksmith`, the field is `Locksmith`: `the index 'locksmith' does not exist` and the
+  event never ends.
+- Fix: the destroyed location's faction is looked up and its type compared with `::Const.FactionType.Bandits`;
+  `this.m.Locksmith`.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

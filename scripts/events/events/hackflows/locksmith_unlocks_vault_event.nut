@@ -137,8 +137,9 @@ this.locksmith_unlocks_vault_event <- this.inherit("scripts/events/event", {
 	function onUpdateScore()
 	{
 		local brothers = this.World.getPlayerRoster().getAll();
+		local destroyed = this.World.FactionManager.getFaction(this.World.Statistics.getFlags().getAsInt("LastLocationDestroyedFaction"));
 
-		if (this.World.Statistics.getFlags().getAsInt("LastCombatResult") != 1 || this.World.Statistics.getFlags().getAsInt("LastLocationDestroyedFaction") != this.Const.Faction.Bandits)
+		if (this.World.Statistics.getFlags().getAsInt("LastCombatResult") != 1 || destroyed == null || destroyed.getType() != this.Const.FactionType.Bandits)
 		{
 			return;
 		}
@@ -185,7 +186,7 @@ this.locksmith_unlocks_vault_event <- this.inherit("scripts/events/event", {
 	{
 		_vars.push([
 			"locksmith",
-			this.m.locksmith.getName()
+			this.m.Locksmith.getName()
 		]);
 	}
 

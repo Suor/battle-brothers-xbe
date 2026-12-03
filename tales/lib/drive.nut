@@ -168,7 +168,8 @@ local function added(_before, _after) {
 }
 
 // _spec: bros = [[background, level, [skill ids]], ...], items = [script tails], day = true/false/null,
-// pad = roster size to fill with farmhands, battle = fight thugs first, money and reputation added,
+// pad = roster size to fill with farmhands, battle = fight thugs first, storm = the weakest lair of that faction type stormed
+// first, money and reputation added,
 // grumpy = bros made unhappy, cart = the cart bought at the campfire, nearTown = the company moved into the nearest friendly northern village,
 // or the nearest town a function takes, ammo = [min, max] ammunition the event gives, counted from none,
 // check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation, stash slots,
@@ -181,6 +182,13 @@ local function added(_before, _after) {
         if ("battle" in spec) {
             ::Tales.toughen();
             yield t.battle({entities = ::Tales.thugs(2)});
+        }
+        if ("storm" in spec) {
+            ::Tales.toughen(null, true);
+            local undrop = ::Tales.tolerateRfAI();
+            yield t.battle({location = ::Tales.lair(spec.storm)});
+            undrop();
+            t.probe("storm", t.result.survivors);
         }
         local hired = ("bros" in spec ? spec.bros : []).map(hire);
         while (::World.getPlayerRoster().getSize() < ("pad" in spec ? spec.pad : 5)) ::Tales.hire("farmhand_background");
@@ -251,7 +259,8 @@ local function added(_before, _after) {
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
-    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = [14, 15], tailor_crafts_masterwork_armor = 16
+    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = [14, 15],
+    locksmith_unlocks_vault = 18, tailor_crafts_masterwork_armor = 16
 };
 ::XBED.eventTest <- function (_name) {
     if (!(_name in ::XBED.EventBugs)) return "event: " + _name;
@@ -309,6 +318,9 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
         nearTown = @(s) s.getSize() > 1 && !s.isMilitary() && !s.isSouthern() && s.isAlliedWithPlayer(),
         check = @(t, d) t.eq([d.reputation, d.props, d.mood > 0], [25, [20, 10, 4, 4], true], "[reputation, Bravery, Hitpoints, Stamina, MeleeDefense, mood up]")}
     leper_gets_sick = {bros = [[m + "leper_background"]]}
+    locksmith_unlocks_vault = {storm = "Bandits", bros = [[m + "locksmith_background"]],
+        check = @(t, d) t.eq([d.money, d.items.map(@(it) it[0]), d.mood > 0],
+            [2000, ["weapon.three_headed_flail", "weapon.crypt_cleaver", "weapon.two_handed_hammer"], true], "[money, items, mood up]")}
     painter_and_herbalist_make_dyes = {bros = [[m + "painter_background"], [m + "herbalist_background"]]}
     painter_paints_masterpiece = {bros = [[m + "painter_background", 11]]}
     painter_provides_paint = {bros = [[m + "painter_background"]]}
