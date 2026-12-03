@@ -199,6 +199,7 @@ local function added(_before, _after) {
 
 // Events with a bug open in FOUND_BUGS.md: their tests are named after it.
 ::XBED.EventBugs <- {
+    fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     herbalist_cures_sickness = 4
 };
 ::XBED.eventTest <- function (_name) {
@@ -230,6 +231,8 @@ local m = "hackflows/";
     dissenter_challenges_player = {bros = [[m + "dissenter_background"]], day = false, grumpy = 5}
     drifter_joins_company = {bros = [[m + "drifter_background"]], day = true}
     fletcher_recovers_arrows = {battle = true, bros = [[m + "fletcher_background"]], ammo = [25, 35]}
+    fletcher_upgrades_large_quiver_of_arrows = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_arrows"]}
+    fletcher_upgrades_large_quiver_of_bolts = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_bolts"]}
     gardener_provides_mysterious_herbs = {bros = [[m + "gardener_background"]]}
     hangman_hangs_wiederganger = {bros = [[m + "hangman_background"]]}
     herbalist_cures_ailing = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["trait.ailing"]]]}
@@ -251,8 +254,9 @@ local m = "hackflows/";
 
 // --- Items ---
 
-::XBED.Items <- ["armor/hackflows/paladin_chestplate", "helmets/hackflows/paladin_helmet", "weapons/hackflows/excalibur",
-    "weapons/hackflows/gae_buidhe", "weapons/hackflows/masterwork_crossbow", "weapons/hackflows/masterwork_greatsword"];
+::XBED.Items <- ["ammo/hackflows/huge_quiver_of_arrows", "ammo/hackflows/huge_quiver_of_bolts", "armor/hackflows/paladin_chestplate",
+    "helmets/hackflows/paladin_helmet", "weapons/hackflows/excalibur", "weapons/hackflows/gae_buidhe",
+    "weapons/hackflows/masterwork_crossbow", "weapons/hackflows/masterwork_greatsword"];
 
 // The item's tooltip in the stash, equipped by a bro and after; errors raise.
 ::XBED.item <- function (_script) {

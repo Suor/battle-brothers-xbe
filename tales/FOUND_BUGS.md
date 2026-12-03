@@ -14,12 +14,37 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - `hackflows/rosetta_ru.nut` copies the markers, so the Russian texts have the same.
 - Fix: `%SPEECH_OFF%` in those places, in the English and the Russian alike.
 
+## XBE-2. Fletcher's quiver events create a script that doesn't exist — high, fixed
+
+- Tests: `drive::XBE-2: event: fletcher_upgrades_large_quiver_of_arrows`, `…_of_bolts` (vanilla and Legends).
+- `fletcher_upgrades_large_quiver_of_arrows_event.nut:45` and `…_of_bolts_event.nut:45` do
+  `this.new("scripts/items/ammo/huge_quiver_of_arrows")`; the quivers live under `scripts/items/ammo/hackflows/`.
+  `new` gives null, the screen's start throws `the index 'getIcon' does not exist` and the event never ends.
+- Broken since `cacb645` moved the quivers; every XBE release has it.
+- Fix: `scripts/items/ammo/hackflows/huge_quiver_of_…`.
+
 ## XBE-4. Herbalist cures sickness throws picking the sick bro — medium, fixed
 
 - Test: `drive::XBE-4: event: herbalist_cures_sickness` (vanilla and Legends).
 - `herbalist_cures_sickness_event.nut:94`: `this.candidates_SickBro.len()`, a field that doesn't exist; the local is
   `candidates_sickbro`. Every score update with a herbalist and a sick bro throws, so the event never fires.
 - Fix: `candidates_sickbro.len()`.
+
+## XBE-5. The huge quivers skip the parent create — high, fixed
+
+- Tests: `drive::XBE-5: item: ammo/hackflows/huge_quiver_of_arrows`, `…_of_bolts` (vanilla, Reforged, Legends).
+- `scripts/items/ammo/hackflows/huge_quiver_of_arrows.nut:3` and `…_of_bolts.nut:3` don't call
+  `this.ammo.create()`, so `item.create` never makes `m.Flags` (vanilla `items/item.nut:606`). Everywhere, saving with
+  one in the stash or on a bro throws in `item.onSerialize` (vanilla `items/item.nut:711`, `this.m.Flags.onSerialize`):
+  `the index 'onSerialize' does not exist`. Under Legends equipping one throws as well: its `item.onEquip`
+  (Legends 19.4.23 `mod_legends/hooks/items/item.nut:227`) calls `isRuned()` (:234, :317), which reads
+  `getRuneVariant()` = `this.getFlags().getAsInt(…)` (:297-298): `the index 'getAsInt' does not exist`.
+  Never seen in play only because XBE-2 kept the quivers from being made.
+- Camps and Artifacts has the same in its Endless Quiver of Arrows, Endless Quiver of Bolts and Endless Powder Bag
+  (`camps_and_artifacts/scripts/items/ammo/artifact_quiver_of_arrows.nut`, `…_of_bolts.nut`, `artifact_powder_bag.nut`):
+  saving throws in vanilla and Legends, equipping throws under Legends (probe, both envs). The imbued ammo goes through
+  `artifact_ammo.create()` and is fine.
+- Fix: `this.ammo.create();` first in both `create()`.
 
 ## XBE-6. Legends' own settlement types get no XBE drafts — medium under Legends, fixed
 

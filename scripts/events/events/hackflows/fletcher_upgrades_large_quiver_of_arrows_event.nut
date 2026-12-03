@@ -42,7 +42,7 @@ this.fletcher_upgrades_large_quiver_of_arrows_event <- this.inherit("scripts/eve
 					}
 				}
 
-				local item = this.new("scripts/items/ammo/huge_quiver_of_arrows");
+				local item = this.new("scripts/items/ammo/hackflows/huge_quiver_of_arrows");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,

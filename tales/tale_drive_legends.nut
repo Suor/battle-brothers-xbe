@@ -2,7 +2,7 @@
 // mods: mod_legends==19.4.23 mod_backgrounds_and_events@dev mod_hooks stdlib@dev
 // include: lib/helpers.nut lib/drive.nut
 
-// Legends 19.4.23: see FOUND_BUGS.md, XBE-6 to XBE-10 and XBE-13.
+// Legends 19.4.23: see FOUND_BUGS.md, XBE-5 to XBE-10 and XBE-13.
 
 test("XBE-6: hiring: XBE drafts in every settlement's list", ::XBED.townDrafts, {needs = ["worldgen"]});
 test("hiring: buildings add their XBE drafts", ::XBED.buildingDrafts, {needs = ["worldgen"]});
@@ -10,7 +10,7 @@ test("hiring: attached locations add their XBE drafts", ::XBED.locationDrafts, {
 test("hiring: an archery contest drafts arbalesters", ::XBED.archeryContest);
 test("hiring: XBE recruits show up in towns", ::XBED.recruits, {needs = ["worldgen"]});
 foreach (name, spec in ::XBED.Events) test(::XBED.eventTest(name), ::XBED.event(name, spec), {needs = ["worldgen"]});
-foreach (item in ::XBED.Items) test("item: " + item, ::XBED.item(item));
+foreach (item in ::XBED.Items) test((item.find("huge_quiver") != null ? "XBE-5: " : "") + "item: " + item, ::XBED.item(item));
 test("battle: XBE bros 1-12 fight, level up, save and load", ::XBED.battle(0, 12), {needs = ["worldgen"]});
 test("battle: XBE bros 13-24 fight, level up, save and load", ::XBED.battle(12, 24), {needs = ["worldgen"]});
 test("battle: XBE bros 25-36 fight, level up, save and load", ::XBED.battle(24, 36), {needs = ["worldgen"]});
@@ -49,6 +49,8 @@ test("hiring: no XBE blacksmith, berserker, herbalist or master archer", functio
 // Legends' bowyer may be a female Fletcher: she plays our fletcher's events, the male one doesn't.
 local function setGender(_value) { ::Legends.Mod.ModSettings.getSetting("GenderEquality").set(_value, false, false); }
 foreach (name, spec in {
+    fletcher_upgrades_large_quiver_of_arrows = {bros = [["bowyer_background", 4, [], 1]], items = ["ammo/large_quiver_of_arrows"]}
+    fletcher_upgrades_large_quiver_of_bolts = {bros = [["bowyer_background", 4, [], 1]], items = ["ammo/large_quiver_of_bolts"]}
     fletcher_recovers_arrows = {battle = true, bros = [["bowyer_background", 1, [], 1]], ammo = [10, 20]}
 }) test("XBE-13: event by a female bowyer: " + name, ::XBED.event(name, spec), {needs = ["worldgen"]});
 test("XBE-13: event by a male bowyer: fletcher_recovers_arrows",

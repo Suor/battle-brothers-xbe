@@ -42,7 +42,7 @@ this.fletcher_upgrades_large_quiver_of_bolts_event <- this.inherit("scripts/even
 					}
 				}
 
-				local item = this.new("scripts/items/ammo/huge_quiver_of_bolts");
+				local item = this.new("scripts/items/ammo/hackflows/huge_quiver_of_bolts");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,
