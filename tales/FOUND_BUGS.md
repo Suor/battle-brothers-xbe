@@ -213,6 +213,15 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - Fix: the destroyed location's faction is looked up and its type compared with `::Const.FactionType.Bandits`;
   `this.m.Locksmith`.
 
+## XBE-19. Treasure Hunters' descriptions repeat each hunter's title — low, fixed
+
+- Test: `origins::XBE-19: origin treasure_hunters: start` (vanilla, Reforged, Legends).
+- `treasure_hunters_scenario.nut:141-145` (before the fix) built the descriptions with `getName()` after `setTitle()`:
+  "Erland the Brain became known as the Brain", "since the brain needs precious blood in order to flow, Wiedekind the
+  Heart became the heart".
+- Fix: `%name%`, which `buildDescription` fills with the name alone, as vanilla origins do
+  (`scenarios/world/beast_hunters_scenario.nut:43`).
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in
