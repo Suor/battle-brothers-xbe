@@ -65,7 +65,7 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-6. Legends' own settlement types get no XBE drafts — medium under Legends, fixed
 
-- Test: `drive_legends::XBE-6: hiring: XBE drafts in every settlement's list`.
+- Test: `drive[legends]::XBE-6: hiring: XBE drafts in every settlement's list`.
 - `hackflows/world/settlements.nut:571` extends `m.DraftList` of the vanilla settlement classes named in
   `::XBE.Data.SettlementDrafts`. Legends' world has `legends_fishing_village`, `legends_lumber_village`,
   `legends_mining_village`, `legends_mountains_fort`, `legends_steppe_village`, `legends_tundra_fort` (seed
@@ -76,17 +76,17 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-7. XBE background tooltips hide Legends' lines — low under Legends, fixed
 
-- Test: `guard_legends::XBE-7: XBE background tooltips`.
+- Test: `guard[legends]::XBE-7: XBE background tooltips`.
 - 34 XBE backgrounds overrode `getTooltip()` with title and description only. Legends adds the attribute ranges and
   "a perk point every N levels" to `character_background.getTooltip` (Legends 19.4.23 zip:
   `mod_legends/hooks/skills/backgrounds/character_background.nut:624-648`), which the override shadowed.
 - Fix: the 28 overrides repeating the base are gone; falconer, herbalist, folk hero, lancer, master archer and the
   paladin commander start from `this.character_background.getTooltip()`. Vanilla and Reforged tooltips are the same
-  (`guard::`, `guard_reforged::guard: XBE background tooltips`).
+  (`guard[vanilla]::`, `guard[reforged]::guard: XBE background tooltips`).
 
 ## XBE-8. XBE origins' roster and stash limits don't apply under Legends — medium under Legends, fixed
 
-- Tests: `guard_legends::XBE-8: origin paladin_commander`, `…treasure_hunters`.
+- Tests: `guard[legends]::XBE-8: origin paladin_commander`, `…treasure_hunters`.
 - Legends sizes the roster by the origin's tiers (Legends 19.4.23 zip: `mod_legends/hooks/states/world/asset_manager.nut`
   `getBrothersMax`/`getBrothersMaxInCombat`) and ignores `World.Assets.m.BrothersMax` set in `onInit`
   (`paladin_commander_scenario.nut:140`, `treasure_hunters_scenario.nut:219` before the fix): Champion of Fate got
@@ -149,7 +149,7 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-13. Under Legends the bowyer may be a Fletcher too — low under Legends, fixed
 
-- Tests: `drive_legends::XBE-13: …` (female and male bowyer in both quiver events and arrow recovery, hiring with
+- Tests: `drive[legends]::XBE-13: …` (female and male bowyer in both quiver events and arrow recovery, hiring with
   GenderEquality on and off, a female bowyer after the setting is turned off).
 - With GenderEquality not "Disabled", Legends' bowyer becomes a female "Fletcher" (Legends 19.4.23
   `mod_legends/hooks/skills/backgrounds/bowyer_background.nut:85-100`): recruits showed two Fletchers, and hers missed
@@ -171,7 +171,7 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-15. Under Legends the carpenter's cart slots vanish — medium under Legends, fixed
 
-- Test: `drive_legends::XBE-14, XBE-15: event: carpenter_upgrades_cart`: 18 more slots after the event, 0 after a load.
+- Test: `drive[legends]::XBE-14, XBE-15: event: carpenter_upgrades_cart`: 18 more slots after the event, 0 after a load.
 - `carpenter_upgrades_cart_event.nut:29` resized the stash by 18. Legends recounts the stash from its parts on a load, a
   hire and other occasions (Legends 19.4.23 zip: `mod_legends/config/player_stash.nut` `getSize`, resized by
   `mod_legends/hooks/entity/world/player_party.nut:424`, on hiring from `…/entity/tactical/player.nut:540`), so a resize
@@ -190,7 +190,7 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-17. Under Legends XBE's druid isn't a druid to Legends — low under Legends, fixed
 
-- Tests: `guard_legends::XBE-17: XBE druid's id`, `drive_legends::XBE-17: Legends' event by an XBE druid: legends.adopt_warbear`;
+- Tests: `guard[legends]::XBE-17: XBE druid's id`, `drive[legends]::XBE-17: Legends' event by an XBE druid: legends.adopt_warbear`;
   vanilla and Reforged keep `background.hackflows_druid` (`guard: XBE druid's id`).
 - Legends tells a druid by `background.legend_druid` in its events (adopt a warbear, a houndmaster tames a wolf), camp
   (gathering, hunting), skills (bear bite, unarmed lunge), the alchemist follower and the druid and beast hunter
