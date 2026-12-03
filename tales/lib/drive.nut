@@ -134,6 +134,30 @@ local function itemIds() {
     return ids;
 }
 
+local function stashItems() { return ::World.Assets.getStash().getItems().filter(@(_, it) it != null); }
+
+local function baseProps(_bro) {
+    local p = _bro.getBaseProperties();
+    return [p.Bravery, p.Hitpoints, p.Stamina, p.MeleeDefense];
+}
+
+// Reforged wraps names read inside an event in its tooltip tags, so they stick in item names, vanilla's alike
+local function plain(_s) {
+    local re = regexp(@"\[/?[0-9=]+\]"), out = "", from = 0;
+    while (true) {
+        local m = re.search(_s, from);
+        if (m == null) return out + _s.slice(from);
+        out += _s.slice(from, m.begin);
+        from = m.end;
+    }
+}
+
+local function diff(_after, _before) {
+    local out = [];
+    foreach (i, v in _after) out.push(v - _before[i]);
+    return out;
+}
+
 local function added(_before, _after) {
     local left = clone _before, out = [];
     foreach (id in _after) {
@@ -146,7 +170,9 @@ local function added(_before, _after) {
 // _spec: bros = [[background, level, [skill ids]], ...], items = [script tails], day = true/false/null,
 // pad = roster size to fill with farmhands, battle = fight thugs first, money and reputation added,
 // grumpy = bros made unhappy, nearTown = the company moved into the nearest friendly northern village,
-// ammo = [min, max] ammunition the event gives, counted from none.
+// or the nearest town a function takes, ammo = [min, max] ammunition the event gives, counted from none,
+// check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation,
+// name = the first bro's name, mood = his mood change, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change}.
 ::XBED.event <- function (_name, _spec) {
     return function (t) {
         local spec = _spec;
@@ -155,24 +181,29 @@ local function added(_before, _after) {
             ::Tales.toughen();
             yield t.battle({entities = ::Tales.thugs(2)});
         }
-        foreach (b in ("bros" in spec ? spec.bros : [])) hire(b);
+        local hired = ("bros" in spec ? spec.bros : []).map(hire);
         while (::World.getPlayerRoster().getSize() < ("pad" in spec ? spec.pad : 5)) ::Tales.hire("farmhand_background");
         foreach (item in ("items" in spec ? spec.items : [])) ::World.Assets.getStash().add(::new("scripts/items/" + item));
         if ("money" in spec) ::World.Assets.addMoney(spec.money);
         if ("reputation" in spec) ::World.Assets.addBusinessReputation(spec.reputation);
         if ("nearTown" in spec) {
+            local fits = spec.nearTown == true ? @(s) !s.isMilitary() && !s.isSouthern() && s.isAlliedWithPlayer() : spec.nearTown;
             local town = null, dist = 9999, tile = ::World.State.getPlayer().getTile();
             foreach (s in ::World.EntityManager.getSettlements())
-                if (!s.isMilitary() && !s.isSouthern() && s.isAlliedWithPlayer() && s.getTile().getDistanceTo(tile) < dist) {
+                if (fits(s) && s.getTile().getDistanceTo(tile) < dist) {
                     town = s; dist = s.getTile().getDistanceTo(tile);
                 }
             ::World.State.getPlayer().setPos(town.getPos());
-            town.getFactionOfType(::Const.FactionType.Settlement).addPlayerRelation(50.0);
+            local faction = town.getFactionOfType(::Const.FactionType.Settlement);
+            if (!::std.Util.isNull(faction)) faction.addPlayerRelation(50.0);
         }
         if ("grumpy" in spec) foreach (i, bro in ::World.getPlayerRoster().getAll()) if (i < spec.grumpy) bro.worsenMood(5.0, "test");
         if ("ammo" in spec) ::World.Assets.m.Ammo = 0;
         local errors = [], stop = ::Tales.catchErrors(errors), vision = ::Const.World.TerrainTypeVisionRadiusMult;
         local id = "event.hackflows_" + _name, ev = ::World.Events.getEvent(id), screens = [], before = itemIds(), thrown = null;
+        local a = ::World.Assets, items = stashItems(), was = {money = a.getMoney(), reputation = a.getBusinessReputation()};
+        local bro = hired.len() > 0 ? hired[0] : null, mood = bro == null ? null : bro.getMood();
+        local props = bro == null ? null : baseProps(bro);
         try {
             ev.update();
             local score = ev.getScore();
@@ -197,6 +228,12 @@ local function added(_before, _after) {
             local ammo = ::World.Assets.getAmmo();
             t.eq(ammo >= spec.ammo[0] && ammo <= spec.ammo[1], true, "ammo " + ammo + " in " + spec.ammo[0] + "-" + spec.ammo[1]);
         }
+        if ("check" in spec) spec.check(t, {
+            items = stashItems().filter(@(_, it) items.find(it) == null).map(@(it) [it.getID(), plain(it.getName()), it.getStaminaModifier()])
+            money = a.getMoney() - was.money, reputation = a.getBusinessReputation() - was.reputation
+            name = bro == null ? null : plain(bro.getNameOnly()), mood = bro == null ? null : bro.getMood() - mood
+            props = bro == null ? null : diff(baseProps(bro), props)
+        });
     };
 }
 
@@ -211,6 +248,8 @@ local function added(_before, _after) {
 }
 
 local m = "hackflows/";
+// The blacksmith's masterworks need the furnaces of a fortress or a southern city
+local smithy = @(s) s.isMilitary() || s.isSouthern();
 ::XBED.Events <- {
     aging_master_archer = {bros = [[m + "master_archer_background", 9]]}
     aging_master_archer_preview = {bros = [[m + "master_archer_background", 6]]}
@@ -221,6 +260,12 @@ local m = "hackflows/";
     barkeep_cures_drunkard = {bros = [[m + "barkeep_background", 2], ["farmhand_background", 1, ["trait.drunkard"]]]}
     barkeep_provides_alcohol = {bros = [[m + "barkeep_background"]], day = true, nearTown = true}
     barkeep_provides_rounds = {bros = [[m + "barkeep_background"]], day = false, nearTown = true}
+    blacksmith_crafts_masterwork_armor = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
+        check = @(t, d) t.eq([d.money, d.items, d.mood > 0],
+            [-6000, [["armor.body.golden_scale", d.name + "'s Masterwork Chestplate of Heroes", -14]], true], "[money, items, mood up]")}
+    blacksmith_crafts_masterwork_weapon = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
+        check = @(t, d) t.eq([d.money, d.items, d.mood > 0],
+            [-6000, [["weapon.hackflows_masterwork_greatsword", d.name + "'s Masterwork Zweihander", -8]], true], "[money, items, mood up]")}
     blacksmith_repairs_armor = {bros = [[m + "blacksmith_background"]], day = true}
     blacksmith_repairs_weapons = {bros = [[m + "blacksmith_background"]], day = true}
     bounty_hunter_joins_company = {day = true, reputation = 2500}
@@ -245,6 +290,9 @@ local m = "hackflows/";
     herbalist_cures_sickness = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["injury.sickness"]]]}
     historian_and_cartographer_pinpoint_famed = {bros = [["historian_background"], [m + "cartographer_background"]]}
     lancer_gae_buidhe = {bros = [[m + "lancer_background", 10]]}
+    leper_becomes_famous = {bros = [[m + "leper_background", 11]], day = true,
+        nearTown = @(s) s.getSize() > 1 && !s.isMilitary() && !s.isSouthern() && s.isAlliedWithPlayer(),
+        check = @(t, d) t.eq([d.reputation, d.props, d.mood > 0], [25, [20, 10, 4, 4], true], "[reputation, Bravery, Hitpoints, Stamina, MeleeDefense, mood up]")}
     leper_gets_sick = {bros = [[m + "leper_background"]]}
     painter_and_herbalist_make_dyes = {bros = [[m + "painter_background"], [m + "herbalist_background"]]}
     painter_paints_masterpiece = {bros = [[m + "painter_background", 11]]}
