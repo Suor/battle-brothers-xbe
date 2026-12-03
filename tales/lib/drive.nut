@@ -167,13 +167,26 @@ local function added(_before, _after) {
     return out;
 }
 
+// Math.rand(1, 100) drawn for a local `bro` answers _roll(bro); returns the undo.
+local function pinRoll(_roll) {
+    local rand = ::Math.rand;
+    ::Math.rand = function (...) {
+        if (vargv.len() == 0) return rand();
+        local c = ::getstackinfos(2);
+        if (vargv[0] != 1 || vargv[1] != 100 || c == null || !("bro" in c.locals)) return rand(vargv[0], vargv[1]);
+        return _roll(c.locals.bro);
+    };
+    return function () { ::Math.rand = rand; };
+}
+
 // _spec: bros = [[background, level, [skill ids]], ...], items = [script tails], day = true/false/null,
 // pad = roster size to fill with farmhands, battle = fight thugs first, storm = the weakest lair of that faction type stormed
 // first, money and reputation added,
 // grumpy = bros made unhappy, cart = the cart bought at the campfire, nearTown = the company moved into the nearest friendly northern village,
-// or the nearest town a function takes, ammo = [min, max] ammunition the event gives, counted from none,
+// or the nearest town a function takes, terrain = [TerrainType names] the company moved onto the nearest tile of one, ammo = [min, max] ammunition the event gives, counted from none,
+// roll = function (bro) what Math.rand(1, 100) answers for him during the event,
 // check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation, stash slots,
-// name = the first bro's name, mood = his mood change, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change},
+// name = the first bro's name, mood = his mood change, moods = each hired bro's, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change},
 // reload = saved and loaded before the check, d.stashAfterLoad the stash slots then.
 ::XBED.event <- function (_name, _spec) {
     return function (t) {
@@ -206,26 +219,39 @@ local function added(_before, _after) {
             local faction = town.getFactionOfType(::Const.FactionType.Settlement);
             if (!::std.Util.isNull(faction)) faction.addPlayerRelation(50.0);
         }
+        if ("terrain" in spec) {
+            local types = spec.terrain.map(@(n) ::Const.World.TerrainType[n]), size = ::World.getMapSize();
+            local from = ::World.State.getPlayer().getTile(), best = null, dist = 9999;
+            for (local x = 0; x < size.X; x++) for (local y = 0; y < size.Y; y++) {
+                local tile = ::World.getTileSquare(x, y);
+                if (types.find(tile.Type) != null && tile.getDistanceTo(from) < dist) {
+                    best = tile; dist = tile.getDistanceTo(from);
+                }
+            }
+            ::World.State.getPlayer().setPos(best.Pos);
+        }
         if ("cart" in spec) ::World.Retinue.upgradeInventory();
         if ("grumpy" in spec) foreach (i, bro in ::World.getPlayerRoster().getAll()) if (i < spec.grumpy) bro.worsenMood(5.0, "test");
         if ("ammo" in spec) ::World.Assets.m.Ammo = 0;
         local errors = [], stop = ::Tales.catchErrors(errors), vision = ::Const.World.TerrainTypeVisionRadiusMult;
         local id = _name.find(".") != null ? _name : "event.hackflows_" + _name, ev = ::World.Events.getEvent(id), screens = [], before = itemIds(), thrown = null;
         local a = ::World.Assets, items = stashItems(), was = {money = a.getMoney(), reputation = a.getBusinessReputation(), stash = a.getStash().getCapacity()};
-        local bro = hired.len() > 0 ? hired[0] : null, mood = bro == null ? null : bro.getMood();
-        local props = bro == null ? null : baseProps(bro);
+        local bro = hired.len() > 0 ? hired[0] : null, mood = bro == null ? null : bro.getMood(), moods = hired.map(@(b) b.getMood());
+        local props = bro == null ? null : baseProps(bro), unpin = @() null;
         try {
             ev.update();
             local score = ev.getScore();
             t.probe("score", score);
             if (score <= 0) { stop(); t.fail("score 0: not set up"); return; }
             ::Tales.Autoplay = false;
+            if ("roll" in spec) unpin = pinRoll(spec.roll);
             if (!::World.Events.fire(id)) throw "didn't fire";
             while (::World.Events.m.ActiveEvent != null && screens.len() < 12) {
                 screens.push(::World.Events.m.ActiveEvent.m.ActiveScreen.ID);
                 ::World.Events.processInput(0);
             }
         } catch (e) { thrown = e; }
+        unpin();
         ::Tales.Autoplay = true;
         stop();
         local visionLen = ::Const.World.TerrainTypeVisionRadiusMult.len();
@@ -244,6 +270,7 @@ local function added(_before, _after) {
             money = a.getMoney() - was.money, reputation = a.getBusinessReputation() - was.reputation
             stash = a.getStash().getCapacity() - was.stash
             name = bro == null ? null : plain(bro.getNameOnly()), mood = bro == null ? null : bro.getMood() - mood
+            moods = hired.map(@(b, i) b.getMood() - moods[i])
             props = bro == null ? null : diff(baseProps(bro), props)
         };
         if ("reload" in spec) {
@@ -292,6 +319,9 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
     blacksmith_repairs_weapons = {bros = [[m + "blacksmith_background"]], day = true}
     bounty_hunter_joins_company = {day = true, reputation = 2500}
     carpenter_aids_construction_effort = {bros = [[m + "carpenter_background"]], nearTown = true}
+    carpenter_lumberjack_quality_wood = {bros = [[m + "carpenter_background"], ["lumberjack_background"]], day = true,
+        terrain = ["Forest", "LeaveForest", "AutumnForest"],
+        check = @(t, d) t.eq(d.items.map(@(it) it[0]), array(4, "misc.quality_wood"), "items")}
     carpenter_upgrades_cart = {bros = [[m + "carpenter_background", 6]], cart = true, reload = true,
         check = @(t, d) t.eq([d.stash, d.stashAfterLoad, d.mood > 0], [18, 18, true], "[stash slots, after a load, mood up]")}
     cartographer_discovers_location = {bros = [[m + "cartographer_background"]], day = false}
@@ -311,6 +341,9 @@ local smithy = @(s) s.isMilitary() || s.isSouthern();
         check = @(t, d) t.eq(d.items.map(@(it) it[1]), ["Fletcher's Quiver of Bolts"], "items")}
     gardener_provides_mysterious_herbs = {bros = [[m + "gardener_background"]]}
     hangman_hangs_wiederganger = {bros = [[m + "hangman_background"]]}
+    hangman_vs_criminal = {bros = [[m + "hangman_background"], ["thief_background"]], day = false, grumpy = 5,
+        roll = @(b) b.getBackground().getID() == "background.hackflows_hangman" ? 33 : 34,
+        check = @(t, d) t.eq(d.moods, [1.0, 0.0], "[hangman's mood change on a roll of 33, thief's on 34]")}
     herbalist_cures_ailing = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["trait.ailing"]]]}
     herbalist_cures_asthma = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["trait.asthmatic"]]]}
     herbalist_cures_sickness = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["injury.sickness"]]]}
