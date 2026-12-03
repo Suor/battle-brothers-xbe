@@ -106,9 +106,15 @@ local function skill(_id) {
     return "scripts/skills/injury/" + name + "_injury";
 }
 
-// _spec: [background, level, [skill ids]]
+// _spec: [background, level, [skill ids], gender]; a gender only under Legends, its setStartValuesEx takes one.
 local function hire(_spec) {
-    local bro = ::Tales.hire(_spec[0]);
+    local bro;
+    if (_spec.len() > 3) {
+        bro = ::World.getPlayerRoster().create("scripts/entity/tactical/player");
+        bro.setStartValuesEx([_spec[0]], true, _spec[3]);
+    } else {
+        bro = ::Tales.hire(_spec[0]);
+    }
     if (_spec.len() > 1 && _spec[1] > 1) {
         bro.m.Level = _spec[1];
         bro.m.XP = ::Const.LevelXP[_spec[1] - 1];

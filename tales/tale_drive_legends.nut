@@ -2,7 +2,7 @@
 // mods: mod_legends==19.4.23 mod_backgrounds_and_events@dev mod_hooks stdlib@dev
 // include: lib/helpers.nut lib/drive.nut
 
-// Legends 19.4.23: see FOUND_BUGS.md, XBE-6 to XBE-10.
+// Legends 19.4.23: see FOUND_BUGS.md, XBE-6 to XBE-10 and XBE-13.
 
 test("XBE-6: hiring: XBE drafts in every settlement's list", ::XBED.townDrafts, {needs = ["worldgen"]});
 test("hiring: buildings add their XBE drafts", ::XBED.buildingDrafts, {needs = ["worldgen"]});
@@ -45,3 +45,57 @@ test("hiring: no XBE blacksmith, berserker, herbalist or master archer", functio
     }
     t.eq(::Tales.uniq(found, true), [], "[where, XBE background Legends has its own of]");
 }, {needs = ["worldgen"]});
+
+// Legends' bowyer may be a female Fletcher: she plays our fletcher's events, the male one doesn't.
+local function setGender(_value) { ::Legends.Mod.ModSettings.getSetting("GenderEquality").set(_value, false, false); }
+foreach (name, spec in {
+    fletcher_recovers_arrows = {battle = true, bros = [["bowyer_background", 1, [], 1]], ammo = [10, 20]}
+}) test("XBE-13: event by a female bowyer: " + name, ::XBED.event(name, spec), {needs = ["worldgen"]});
+test("XBE-13: event by a male bowyer: fletcher_recovers_arrows",
+    ::XBED.event("fletcher_recovers_arrows", {battle = true, bros = [["bowyer_background", 1, [], 0]], ammo = [10, 20]}),
+    {needs = ["worldgen"]});
+
+local function quiverScore() {
+    local ev = ::World.Events.getEvent("event.hackflows_fletcher_upgrades_large_quiver_of_arrows");
+    ev.update();
+    return ev.getScore();
+}
+local function bowyer(_gender) {
+    local bro = ::World.getPlayerRoster().create("scripts/entity/tactical/player");
+    bro.setStartValuesEx(["bowyer_background"], true, _gender);
+    bro.m.Level = 4;
+    return bro;
+}
+test("XBE-13: a female bowyer keeps her events with GenderEquality turned off, a male one has none", function (t) {
+    ::World.Assets.getStash().add(::new("scripts/items/ammo/large_quiver_of_arrows"));
+    local male = bowyer(0), got = [quiverScore()];
+    ::World.getPlayerRoster().remove(male);
+    got.push(bowyer(1).getBackground().getName());
+    got.push(quiverScore() > 0);
+    setGender("Disabled");
+    got.push(quiverScore() > 0);
+    setGender("Enabled");
+    t.eq(got, [0, "Background: Fletcher", true, true], "[male score, female's background, she scores, she scores with the setting off]");
+}, {needs = ["worldgen"]});
+
+// With GenderEquality on Legends' bowyer may be a Fletcher, so ours isn't hired; one asked for alone still is.
+test("XBE-13: hiring: XBE fletcher only with GenderEquality off", function (t) {
+    local function fletchers(_list) {
+        local n = 0;
+        for (local i = 0; i < 20; i++) {
+            local bro = ::World.getTemporaryRoster().create("scripts/entity/tactical/player");
+            bro.setStartValuesEx(clone _list);
+            if (bro.getBackground().getID() == "background.hackflows_fletcher") n++;
+        }
+        ::World.getTemporaryRoster().clear();
+        return n;
+    }
+    local both = ["hackflows/fletcher_background", "bowyer_background"], got = [];
+    foreach (value in ["Enabled", "Enabled (Cosmetic)", "Disabled"]) {
+        setGender(value);
+        got.push([value, fletchers(both) > 0, fletchers(["hackflows/fletcher_background"])]);
+    }
+    setGender("Enabled");
+    t.eq(got, [["Enabled", false, 20], ["Enabled (Cosmetic)", false, 20], ["Disabled", true, 20]],
+        "[GenderEquality, XBE fletchers drafted with bowyers, XBE fletchers drafted alone of 20]");
+});

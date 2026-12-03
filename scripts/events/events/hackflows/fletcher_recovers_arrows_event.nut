@@ -28,7 +28,7 @@ this.fletcher_recovers_arrows_event <- this.inherit("scripts/events/event", {
 				this.Characters.push(_event.m.Fletcher.getImagePath());
 				local amount = this.Math.rand(10, 20);
 
-				if (::XBE.isBackground(_event.m.Fletcher, "fletcher"))
+				if (_event.m.Fletcher.getBackground().getID() == "background.hackflows_fletcher")
 				{
 					amount = amount + 15;
 				}

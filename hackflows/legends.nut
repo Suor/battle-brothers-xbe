@@ -70,3 +70,17 @@ foreach (data in [::XBE.Data.SettlementDrafts, ::XBE.Data.AttachedLocationDrafts
 foreach (name in ["CharacterBackgrounds", "CharacterVillageBackgrounds", "RandomFourGroupABackgrounds",
                   "RandomFourGroupBBackgrounds", "hackflows_CharacterBackgrounds", "AllCharacterBackgrounds"])
     drop(::Const[name]);
+
+// With GenderEquality on Legends' bowyer may be a female Fletcher: she takes our fletcher's events, and ours isn't hired.
+// Decided by the bro, not the setting, so a Fletcher hired before it is turned off stays one.
+::XBE.BackgroundTests.fletcher <- @(_bg) _bg.getID() == "background.bowyer" && _bg.isBackgroundType(::Const.BackgroundType.Female);
+::mods_hookExactClass("entity/tactical/player", function (o) {
+    local setStartValuesEx = o.setStartValuesEx;
+    o.setStartValuesEx = function (_backgrounds, _addTraits = true, _gender = -1, _addEquipment = true) {
+        if (::Legends.Mod.ModSettings.getSetting("GenderEquality").getValue() != "Disabled") {
+            local list = _backgrounds.filter(@(_, bg) bg != "hackflows/fletcher_background");
+            if (list.len() > 0) _backgrounds = list;
+        }
+        return setStartValuesEx(_backgrounds, _addTraits, _gender, _addEquipment);
+    }
+});

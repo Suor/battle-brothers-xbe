@@ -25,6 +25,10 @@
     master_archer = ["background.hackflows_master_archer"]
     surgeon = ["background.hackflows_surgeon"]
 };
+// Tests of a background a role takes beyond its ids, by role
+::XBE.BackgroundTests <- {};
 ::XBE.isBackground <- function (_bro, _key) {
-    return ::XBE.BackgroundIds[_key].find(_bro.getBackground().getID()) != null;
+    local bg = _bro.getBackground();
+    return ::XBE.BackgroundIds[_key].find(bg.getID()) != null
+        || _key in ::XBE.BackgroundTests && ::XBE.BackgroundTests[_key](bg);
 }

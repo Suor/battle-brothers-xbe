@@ -83,6 +83,18 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   otherwise. Vanilla and Reforged roll the same items as before (`guard: XBE backgrounds' start equipment`). The
   leper's hood keeps `::new`: it sets a vanilla variant.
 
+## XBE-13. Under Legends the bowyer may be a Fletcher too — low under Legends, fixed
+
+- Tests: `drive_legends::XBE-13: …` (female and male bowyer in both quiver events and arrow recovery, hiring with
+  GenderEquality on and off, a female bowyer after the setting is turned off).
+- With GenderEquality not "Disabled", Legends' bowyer becomes a female "Fletcher" (Legends 19.4.23
+  `mod_legends/hooks/skills/backgrounds/bowyer_background.nut:85-100`): recruits showed two Fletchers, and hers missed
+  the quiver events.
+- Fix (`hackflows/legends.nut`): with the setting on, `player.setStartValuesEx` drops XBE's fletcher from the draft
+  list unless it is the only one; `::XBE.isBackground(bro, "fletcher")` also takes a bowyer of the Female type, decided
+  by the bro, so she keeps her events after the setting is turned off. Arrow recovery already took any bowyer and keeps
+  its +15 for XBE's fletcher only.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in
