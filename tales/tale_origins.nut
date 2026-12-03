@@ -3,7 +3,7 @@
 // mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
 //       reforged: mod_reforged==0.9.3
 //       legends: mod_legends==19.4.23
-// include: lib/helpers.nut lib/guard.nut
+// include: lib/helpers.nut
 // needs: worldgen
 
 // XBE's four origins started through the menu: their own code, where it picks, sizes, spawns and ends.

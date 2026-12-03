@@ -2,7 +2,7 @@
 // mods: mod_backgrounds_and_events@dev mod_hooks mod_msu
 // include: lib/helpers.nut
 
-test("druids and herbalists are drafted at gatherer's huts and herbalist's groves", function (t) {
+test("druids and herbalists are drafted at gatherer's huts and herbalist's groves", {needs = ["worldgen"]}, function (t) {
     local drafts = {};
     foreach (name in ["gatherers_hut_location", "herbalists_grove_location"]) {
         local loc = ::XBET.location(name);
@@ -17,9 +17,9 @@ test("druids and herbalists are drafted at gatherer's huts and herbalist's grove
         herbalists_grove_location = ["anatomist_background", "flagellant_background", "hackflows/druid_background", "hackflows/gardener_background",
             "hackflows/herbalist_background", "hackflows/herbalist_background", "hackflows/leper_background", "monk_background"]
     });
-}, {needs = ["worldgen"]});
+});
 
-test("a druid shows up for hire in a town with a gatherer's hut", function (t) {
+test("a druid shows up for hire in a town with a gatherer's hut", {needs = ["worldgen"]}, function (t) {
     local town = ::XBET.location("gatherers_hut_location").getSettlement();
     local roster = ::World.getRoster(town.getID()), druid = null;
     for (local i = 0; i < 200 && druid == null; i++) {
@@ -29,7 +29,7 @@ test("a druid shows up for hire in a town with a gatherer's hut", function (t) {
     }
     t.probe("town", town.getName());
     t.eq(druid == null ? null : druid.getBackground().getID(), "background.hackflows_druid", "a druid among the recruits");
-}, {needs = ["worldgen"]});
+});
 
 // Vanilla's background onAdded() adds a crown to DailyCost: 9 in the script is 10 here.
 test("a druid's wage is figured off 9 crowns a day", function (t) {

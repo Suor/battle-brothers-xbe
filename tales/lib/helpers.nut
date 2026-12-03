@@ -35,3 +35,10 @@
     if (!::World.Events.fire(ev.getID())) throw "the hangman event didn't fire";
     return ev;
 }
+
+// The slots of the start equipment, as onAddEquipment rolls it.
+local slots = ["Body", "Head", "Mainhand", "Offhand"];
+::XBET.gear <- function (_bro) {
+    local items = _bro.getItems();
+    return slots.map(function (s) { local it = items.getItemAtSlot(::Const.ItemSlot[s]); return it == null ? null : it.getID(); });
+}

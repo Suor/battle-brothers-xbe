@@ -1,4 +1,4 @@
-// Recorded on the code before the Legends compat changes: [env][mods][what], see guard.nut.
+// Recorded on the code before the Legends compat changes: [env][mods][what], see tale_guard.nut.
 ::XBET.Golden <- {
     code = {
         vanilla = {
