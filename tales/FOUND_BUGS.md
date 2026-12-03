@@ -125,6 +125,17 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   otherwise. Vanilla and Reforged roll the same items as before (`guard: XBE backgrounds' start equipment`). The
   leper's hood keeps `::new`: it sets a vanilla variant.
 
+## XBE-12. Historian and cartographer's famed item throws when a lair faction has no lairs — medium, fixed
+
+- Test: `drive::XBE-12: event: historian_and_cartographer_pinpoint_famed with no lairs to pinpoint`.
+- Screen B picks one of six lair factions at random and takes `settlementPool[rand(0, len - 1)]`
+  (`historian_and_cartographer_pinpoint_famed_event.nut:54-87` before the fix): a faction with no lairs left throws
+  `the index '0' does not exist` and the event never ends. It also fetches all six factions up front, and
+  `Barbarians` is null without the Warriors of the North DLC (vanilla `factions/faction_manager.nut:218`), so
+  without it the event always threw.
+- Fix: `getLairPools()` keeps the factions that exist and have lairs; screen B picks among them, `onUpdateScore`
+  scores 0 when there are none.
+
 ## XBE-13. Under Legends the bowyer may be a Fletcher too — low under Legends, fixed
 
 - Tests: `drive_legends::XBE-13: …` (female and male bowyer in both quiver events and arrow recovery, hiring with

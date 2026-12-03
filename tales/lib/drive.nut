@@ -203,7 +203,8 @@ local function added(_before, _after) {
 // Events with a bug open in FOUND_BUGS.md: their tests are named after it.
 ::XBED.EventBugs <- {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
-    town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4
+    town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4,
+    historian_and_cartographer_pinpoint_famed = 12
 };
 ::XBED.eventTest <- function (_name) {
     return (_name in ::XBED.EventBugs ? "XBE-" + ::XBED.EventBugs[_name] + ": " : "") + "event: " + _name;
@@ -241,6 +242,7 @@ local m = "hackflows/";
     herbalist_cures_ailing = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["trait.ailing"]]]}
     herbalist_cures_asthma = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["trait.asthmatic"]]]}
     herbalist_cures_sickness = {bros = [[m + "herbalist_background", 4], ["farmhand_background", 1, ["injury.sickness"]]]}
+    historian_and_cartographer_pinpoint_famed = {bros = [["historian_background"], [m + "cartographer_background"]]}
     lancer_gae_buidhe = {bros = [[m + "lancer_background", 10]]}
     leper_gets_sick = {bros = [[m + "leper_background"]]}
     painter_and_herbalist_make_dyes = {bros = [[m + "painter_background"], [m + "herbalist_background"]]}
@@ -255,6 +257,41 @@ local m = "hackflows/";
     torturer_removes_fainthearted = {bros = [[m + "torturer_background", 3], ["farmhand_background", 1, ["trait.fainthearted"]]]}
     town_watchman_improves_scouting = {bros = [[m + "town_watchman_background", 10]]}
 };
+
+// The event's score with every lair faction but _keep stripped of its lairs: [score, screens, errors, thrown].
+local function famedWithLairsOf(_keep) {
+    local errors = [], stop = ::Tales.catchErrors(errors), saved = [], screens = [], thrown = null, score = null;
+    foreach (type in ["Goblins", "Orcs", "Undead", "Zombies", "Bandits", "Barbarians"]) {
+        local f = ::World.FactionManager.getFactionOfType(::Const.FactionType[type]);
+        if (f == null || type == _keep) continue;
+        saved.push([f, f.m.Settlements]);
+        f.m.Settlements = [];
+    }
+    local id = "event.hackflows_historian_and_cartographer_pinpoint_famed", ev = ::World.Events.getEvent(id);
+    try {
+        ev.update();
+        score = ev.getScore();
+        if (score > 0) {
+            ::Tales.Autoplay = false;
+            if (!::World.Events.fire(id)) throw "didn't fire";
+            while (::World.Events.m.ActiveEvent != null && screens.len() < 12) {
+                screens.push(::World.Events.m.ActiveEvent.m.ActiveScreen.ID);
+                ::World.Events.processInput(0);
+            }
+        }
+    } catch (e) { thrown = e; }
+    ::Tales.Autoplay = true;
+    stop();
+    foreach (s in saved) s[0].m.Settlements = s[1];
+    return [score > 0, screens, errors, thrown];
+}
+
+::XBED.famedNoLairs <- function (t) {
+    hire(["historian_background"]);
+    hire([m + "cartographer_background"]);
+    t.eq(famedWithLairsOf(null), [false, [], [], null], "[scored, screens, errors, thrown]");
+    t.eq(famedWithLairsOf("Bandits"), [true, ["A", "B"], [], null], "[scored, screens, errors, thrown] with bandit lairs only");
+}
 
 // The scouting bonus widens the company's vision on top of the game's multipliers, kept in a save, others' vision intact.
 ::XBED.watchmanVision <- function (t) {

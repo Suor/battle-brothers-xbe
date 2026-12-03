@@ -51,40 +51,8 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 			{
 				this.Characters.push(_event.m.Cartographer.getImagePath());
 				this.Characters.push(_event.m.Historian.getImagePath());
-				local goblinSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Goblins).getSettlements();
-				local orcSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Orcs).getSettlements();
-				local zombieSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Undead).getSettlements();
-				local undeadSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Zombies).getSettlements();
-				local banditSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getSettlements();
-				local barbarianSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Barbarians).getSettlements();
-				local selector = this.Math.rand(0, 5);
-				local settlementPool;
-
-				if (selector == 0)
-				{
-					settlementPool = goblinSettlements;
-				}
-				else if (selector == 1)
-				{
-					settlementPool = orcSettlements;
-				}
-				else if (selector == 2)
-				{
-					settlementPool = zombieSettlements;
-				}
-				else if (selector == 3)
-				{
-					settlementPool = undeadSettlements;
-				}
-				else if (selector == 4)
-				{
-					settlementPool = banditSettlements;
-				}
-				else
-				{
-					settlementPool = barbarianSettlements;
-				}
-
+				local pools = _event.getLairPools();
+				local settlementPool = pools[this.Math.rand(0, pools.len() - 1)];
 				local settlement = settlementPool[this.Math.rand(0, settlementPool.len() - 1)];
 				local destination = this.WeakTableRef(settlement);
 				local destinationName = settlement.getName();
@@ -157,8 +125,31 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 		});
 	}
 
+	// Lairs of each faction having some; a faction is missing without its DLC
+	function getLairPools()
+	{
+		local pools = [];
+
+		foreach( type in ["Goblins", "Orcs", "Undead", "Zombies", "Bandits", "Barbarians"] )
+		{
+			local faction = this.World.FactionManager.getFactionOfType(this.Const.FactionType[type]);
+
+			if (faction != null && faction.getSettlements().len() != 0)
+			{
+				pools.push(faction.getSettlements());
+			}
+		}
+
+		return pools;
+	}
+
 	function onUpdateScore()
 	{
+		if (this.getLairPools().len() == 0)
+		{
+			return;
+		}
+
 		local brothers = this.World.getPlayerRoster().getAll();
 		local candidates_cartographer = [];
 		local candidates_historian = [];
