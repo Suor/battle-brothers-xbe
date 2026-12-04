@@ -440,23 +440,43 @@ local function lootItems(_lairs) {
     return r;
 }
 
-// Legends' named stag and swan helmets have no script: only its pickHelmet builds them from layers.
-test("XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named helmets", {needs = ["worldgen"]}, function (t) {
+// The event run with _first heading ::Const.Items[_list] and its type rolled: [[scored, screens, errors, thrown], bandit loot added].
+local function famedLoot(_t, _list, _type, _first) {
     hire(["historian_background"]);
     hire([m + "cartographer_background"]);
-    local named = ::Const.Items.NamedHelmets;
-    ::Const.Items.NamedHelmets = [legends ? "helmets/named/legend_helm_stag_named" : named[0]];
-    ::Const.Items.NamedHelmets.extend(named);
+    local named = ::Const.Items[_list];
+    ::Const.Items[_list] = [_first];
+    ::Const.Items[_list].extend(named);
     local lairs = ::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits).getSettlements();
     local before = lootItems(lairs);
-    t.rolls([70], {range = [20, 100]});  // a helmet
-    t.rolls([0]);  // the first of the list, under Legends its stag, whose set has the swan helm layer
+    _t.rolls([_type], {range = [20, 100]});
+    _t.rolls([0]);  // the first of the list
     local got = famedWithLairsOf("Bandits");
-    ::Const.Items.NamedHelmets = named;
-    local added = lootItems(lairs).filter(@(_, i) before.find(i) == null).map(@(i) legends
+    ::Const.Items[_list] = named;
+    return [got, lootItems(lairs).filter(@(_, i) before.find(i) == null)];
+}
+
+// Legends' named stag and swan helmets have no script: only its pickHelmet builds them from layers.
+test("XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named helmets", {needs = ["worldgen"]}, function (t) {
+    local first = ::Const.Items.NamedHelmets[0];
+    // under Legends its stag, whose set has the swan helm layer
+    local got = famedLoot(t, "NamedHelmets", 70, legends ? "helmets/named/legend_helm_stag_named" : first);
+    local added = got[1].map(@(i) legends
         ? i.getUpgrade(::Const.Items.HelmetUpgrades.Helm).getID() : ::IO.scriptFilenameByHash(i.ClassNameHash));
-    t.eq([got, added], [[true, ["A", "B"], [], null], [legends ? "armor.head.legend_helmet_swan_helm" : "scripts/items/" + named[0]]],
+    t.eq([got[0], added], [[true, ["A", "B"], [], null], [legends ? "armor.head.legend_helmet_swan_helm" : "scripts/items/" + first]],
         "[[scored, screens, errors, thrown], loot added: its helm layer under Legends]");
+});
+
+// Under Legends a lair's named armor is layered, as its pickArmor builds it, not the vanilla script's.
+test("XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named armor", {needs = ["worldgen"]}, function (t) {
+    local first = ::Const.Items.NamedArmors[0];
+    // under Legends the sellswords armor, whose only plate layer is the named heavy lamellar
+    local got = famedLoot(t, "NamedArmors", 90, legends ? "armor/named/named_sellswords_armor" : first);
+    local added = got[1].map(@(i) legends
+        ? i.getUpgrade(::Const.Items.ArmorUpgrades.Plate).getID() : ::IO.scriptFilenameByHash(i.ClassNameHash));
+    t.eq([got[0], added], [[true, ["A", "B"], [], null],
+        [legends ? "legend_armor.body.legend_armor_leather_lamellar_heavy_named" : "scripts/items/" + first]],
+        "[[scored, screens, errors, thrown], loot added: its plate layer under Legends]");
 });
 
 // --- Items ---

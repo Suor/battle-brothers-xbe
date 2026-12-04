@@ -250,8 +250,10 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 
 ## XBE-22. Under Legends the famed item may be a helmet with no script — low under Legends, fixed
 
-- Test: `drive::XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named helmets` (vanilla,
-  Reforged, Legends): the first of `::Const.Items.NamedHelmets` rolled, Legends' stag helmet under Legends.
+- Tests: `drive::XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named helmets` and
+  `…named armor` (vanilla, Reforged, Legends): the first of `::Const.Items.NamedHelmets` / `NamedArmors` rolled, under
+  Legends its stag helmet / sellswords armor: the latter has a vanilla script, but Legends builds it from layers
+  (`mod_legends/!config/outfit/armors_named.nut:383`).
 - Legends adds `helmets/named/legend_helm_stag_named` and `…legend_helm_swan_named` to `::Const.Items.NamedHelmets`
   (Legends 19.4.23 zip: `mod_legends/!config/items.nut:117`), which have no scripts: they are layered helmets
   (`mod_legends/!config/outfit/helmets_named.nut:642`, `Script = ""`) that only Legends'
