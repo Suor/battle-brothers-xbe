@@ -248,6 +248,21 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - Fix (`hackflows/legends.nut`): his id joins the surgeon's in `::XBE.BackgroundIds`. Ours stays hired, Legends' isn't
   drafted in towns.
 
+## XBE-22. Under Legends the famed item may be a helmet with no script — low under Legends, fixed
+
+- Test: `drive::XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named helmets` (vanilla,
+  Reforged, Legends): the first of `::Const.Items.NamedHelmets` rolled, Legends' stag helmet under Legends.
+- Legends adds `helmets/named/legend_helm_stag_named` and `…legend_helm_swan_named` to `::Const.Items.NamedHelmets`
+  (Legends 19.4.23 zip: `mod_legends/!config/items.nut:117`), which have no scripts: they are layered helmets
+  (`mod_legends/!config/outfit/helmets_named.nut:642`, `Script = ""`) that only Legends'
+  `::Const.World.Common.pickHelmet` builds. Screen B makes the item with `::new("scripts/items/" + …)`
+  (`historian_and_cartographer_pinpoint_famed_event.nut:103` before the fix): on one of them the engine logs
+  `Failed to create new instance … Script not found` and the lair gets no item. That made `drive[legends]::XBE-12`
+  flaky.
+- Fix: under Legends named helmets and armor go through Legends' `pickHelmet`/`pickArmor` of
+  `convNameToList(list)`, as its own lairs fill their loot (`mod_legends/hooks/entity/world/location.nut:77`):
+  `::XBE.namedHelmet`, `::XBE.namedArmor` in `hackflows/outfit.nut`.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

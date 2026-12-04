@@ -100,7 +100,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 						helmets.extend(settlement.m.NamedHelmetsList);
 					}
 
-					settlement.m.Loot.add(this.new("scripts/items/" + helmets[this.Math.rand(0, helmets.len() - 1)]));
+					settlement.m.Loot.add(::XBE.namedHelmet(helmets));
 				}
 				else if (type <= 100)
 				{
@@ -112,7 +112,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 						armor.extend(settlement.m.NamedArmorsList);
 					}
 
-					settlement.m.Loot.add(this.new("scripts/items/" + armor[this.Math.rand(0, armor.len() - 1)]));
+					settlement.m.Loot.add(::XBE.namedArmor(armor));
 				}
 
 				this.List.push({

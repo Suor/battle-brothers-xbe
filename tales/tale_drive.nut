@@ -281,7 +281,7 @@ local function event(_name, _spec) {
 local eventBugs = {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
-    historian_and_cartographer_pinpoint_famed = 12, carpenter_upgrades_cart = [14, 15],
+    historian_and_cartographer_pinpoint_famed = [12, 22], carpenter_upgrades_cart = [14, 15],
     locksmith_unlocks_vault = 18, tailor_crafts_masterwork_armor = 16
 };
 local function eventTest(_name) {
@@ -432,6 +432,31 @@ test("XBE-12: event: historian_and_cartographer_pinpoint_famed with no lairs to 
     hire([m + "cartographer_background"]);
     t.eq(famedWithLairsOf(null), [false, [], [], null], "[scored, screens, errors, thrown]");
     t.eq(famedWithLairsOf("Bandits"), [true, ["A", "B"], [], null], "[scored, screens, errors, thrown] with bandit lairs only");
+});
+
+local function lootItems(_lairs) {
+    local r = [];
+    foreach (l in _lairs) foreach (i in l.m.Loot.getItems()) if (i != null) r.push(i);
+    return r;
+}
+
+// Legends' named stag and swan helmets have no script: only its pickHelmet builds them from layers.
+test("XBE-22: event: historian_and_cartographer_pinpoint_famed gives Legends' layered named helmets", {needs = ["worldgen"]}, function (t) {
+    hire(["historian_background"]);
+    hire([m + "cartographer_background"]);
+    local named = ::Const.Items.NamedHelmets;
+    ::Const.Items.NamedHelmets = [legends ? "helmets/named/legend_helm_stag_named" : named[0]];
+    ::Const.Items.NamedHelmets.extend(named);
+    local lairs = ::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits).getSettlements();
+    local before = lootItems(lairs);
+    t.rolls([70], {range = [20, 100]});  // a helmet
+    t.rolls([0]);  // the first of the list, under Legends its stag, whose set has the swan helm layer
+    local got = famedWithLairsOf("Bandits");
+    ::Const.Items.NamedHelmets = named;
+    local added = lootItems(lairs).filter(@(_, i) before.find(i) == null).map(@(i) legends
+        ? i.getUpgrade(::Const.Items.HelmetUpgrades.Helm).getID() : ::IO.scriptFilenameByHash(i.ClassNameHash));
+    t.eq([got, added], [[true, ["A", "B"], [], null], [legends ? "armor.head.legend_helmet_swan_helm" : "scripts/items/" + named[0]]],
+        "[[scored, screens, errors, thrown], loot added: its helm layer under Legends]");
 });
 
 // --- Items ---
