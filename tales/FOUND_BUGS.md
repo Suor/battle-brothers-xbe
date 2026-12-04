@@ -238,6 +238,16 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   Reforged tree; its Reforged collection mins carry over to `m.PerkTreeDynamicMins` (no counterpart for fighting
   styles). Legends' random fill stays.
 
+## XBE-21. Under Legends its own surgeon doesn't get our surgeon events — low under Legends, fixed
+
+- Tests: `drive[legends]::XBE-21: event by Legends' surgeon: surgeon_cures_temporary_injury`, `…cultist_requests_nose_removal`.
+- Legends' surgeon, `background.legend_surgeon`, joins in the Holy War crisis (Legends 19.4.23 zip:
+  `mod_legends/hooks/events/events/dlc6/crisis/holywar_crucified_1_event.nut`). Both XBE surgeon events pick the surgeon
+  through `::XBE.isBackground(bro, "surgeon")`, which knew only `background.hackflows_surgeon`: with his surgeon alone
+  the events scored 0.
+- Fix (`hackflows/legends.nut`): his id joins the surgeon's in `::XBE.BackgroundIds`. Ours stays hired, Legends' isn't
+  drafted in towns.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

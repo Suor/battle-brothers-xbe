@@ -19,6 +19,8 @@ if ("Stash" in ::Legends) {
 // Lists are cleaned in place: the draft hooks captured them.
 local own = ["berserker", "blacksmith", "herbalist", "master_archer"];
 foreach (name in own) ::XBE.BackgroundIds[name].push("background.legend_" + name);
+// Legends' surgeon comes only from the Holy War: ours is still hired, his takes our events
+::XBE.BackgroundIds.surgeon.push("background.legend_surgeon");
 
 local hidden = own.map(@(n) "hackflows/" + n + "_background");
 local function drop(_list) {

@@ -5,7 +5,7 @@
 //       legends: mod_legends==19.4.23
 // include: lib/helpers.nut
 
-// Legends 19.4.23: see FOUND_BUGS.md, XBE-5 to XBE-10, XBE-13 and XBE-17.
+// Legends 19.4.23: see FOUND_BUGS.md, XBE-5 to XBE-10, XBE-13, XBE-17 and XBE-21.
 local legends = ::Tales.factor("legends");
 
 local function isXbe(_bg) { return _bg.find("hackflows/") == 0; }
@@ -510,6 +510,18 @@ foreach (name, spec in {
 // Legends' druid events take ours.
 test("XBE-17: Legends' event by an XBE druid: legends.adopt_warbear", {needs = ["worldgen"]},
     event("event.legends.adopt_warbear", {bros = [["hackflows/druid_background", 8]], day = true}));
+
+// Legends' surgeon, from the Holy War crisis, plays XBE's surgeon events.
+local function count(_skill) {
+    return ::World.getPlayerRoster().getAll().filter(@(_, b) b.getSkills().hasSkill(_skill)).len();
+}
+foreach (name, spec in {
+    surgeon_cures_temporary_injury = {bros = [["legend_surgeon_background"], ["farmhand_background", 1, ["injury.cut_arm"]]],
+        check = @(t, d) t.eq([d.moods, count("injury.cut_arm")], [[1.0, 0.0], 0], "[surgeon's and injured's mood change, cut arms left]")}
+    cultist_requests_nose_removal = {bros = [["legend_surgeon_background"], ["cultist_background"]],
+        check = @(t, d) t.eq([d.money, d.moods, count("injury.missing_nose")], [-200, [1.0, 3.0], 1],
+            "[money, surgeon's and cultist's mood change, missing noses]")}
+}) test("XBE-21: event by Legends' surgeon: " + name, {needs = ["worldgen"]}, event(name, spec));
 
 // Legends has its own of these, so XBE's are never hired.
 test("hiring: no XBE blacksmith, berserker, herbalist or master archer", {needs = ["worldgen"]}, function (t) {
