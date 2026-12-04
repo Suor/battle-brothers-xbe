@@ -31,7 +31,7 @@ test("hangman vs criminal reads in Russian", function (t) {
 });
 
 test("XBE backgrounds are named in Russian", function (t) {
-    local names = ["hackflows/hangman_background", "hackflows/druid_background", "hackflows/herbalist_background"]
+    local names = ["hackflows/hangman_background", "hackflows/druid_background", "hackflows/herbalist_background", "hackflows/surgeon_background"]
         .map(@(bg) ::Tales.hire(bg).getBackground().getNameOnly());
-    t.eq(names, ["Палач", "Друид", "Травник"]);
+    t.eq(names, ["Палач", "Друид", "Травник", "Военный лекарь"]);
 });

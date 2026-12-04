@@ -2929,8 +2929,8 @@ local pairs = [
     }
     // FILE: scripts/skills/backgrounds/hackflows/surgeon_background.nut
     {
-        en = "Surgeon"
-        ru = "Лекарь"
+        en = "War Surgeon"
+        ru = "Военный лекарь"
     }
     {
         en = "Capable surgeons are a rare find, and often have their hands full with patching up wounded soldiers and villagers alike. They are used to the sight of blood and have operated in high stress situations, but are below average combatants."
@@ -2951,6 +2951,10 @@ local pairs = [
     {
         en = "the Medic"
         ru = "Медик"
+    }
+    {
+        en = "the Sawbones"
+        ru = "Коновал"
     }
     {
         en = "{Learned medical men are a treasured rarity in these troubled times. Nonetheless, %name% is one such man, serving for years as a medic for noble armies and saving the lives of countless soldiers. However, when he failed to save an important nobleman's son, he was dishonorably discharged. Lacking the resources and assistants to work his previous miracles, %name% now seeks a much humbler life as a medic for a merceary group, stating that he has been due for some real adventure.}"
