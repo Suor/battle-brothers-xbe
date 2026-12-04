@@ -7,7 +7,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 	{
 		this.m.ID = "event.hackflows_historian_and_cartographer_pinpoint_famed";
 		this.m.Title = "During Camp...";
-		this.m.Cooldown = 12.0 * this.World.getTime().SecondsPerDay;
+		this.m.Cooldown = 10.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
 			Text = "[img]gfx/ui/events/event_45.png[/img][M] You are in the middle of taking inventory when %cartographer% the cartographer and %historian% the historian both rush in and simultaneously begin chattering excitedly. You roar at them to get a grip and the two abruptly fall silent and look at each other. After a brief pause, %historian% speaks up. %SPEECH_ON%Sir, we have something quite important to report to you. I have been keeping tabs on rumors of named items and combining what I\'ve heard with my personal knowledge and study materials. It was mostly for some idle fun...it certainly beats conversation with most of the brutes in the %companyname%. I didn\'t expect anything to come of it, until I got to talking with %cartographer% here...%SPEECH_OFF%",
@@ -153,18 +153,15 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 		local brothers = this.World.getPlayerRoster().getAll();
 		local candidates_cartographer = [];
 		local candidates_historian = [];
-		local scoreMultiplier = 1;
 
 		foreach( b in brothers )
 		{
 			if (b.getBackground().getID() == "background.historian")
 			{
-				scoreMultiplier = scoreMultiplier + b.getLevel();
 				candidates_historian.push(b);
 			}
 			else if (b.getBackground().getID() == "background.hackflows_cartographer")
 			{
-				scoreMultiplier = scoreMultiplier + b.getLevel();
 				candidates_cartographer.push(b);
 			}
 		}
@@ -176,7 +173,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 
 		this.m.Cartographer = candidates_cartographer[this.Math.rand(0, candidates_cartographer.len() - 1)];
 		this.m.Historian = candidates_historian[this.Math.rand(0, candidates_historian.len() - 1)];
-		this.m.Score = 20 * scoreMultiplier * (candidates_cartographer.len() + candidates_historian.len());
+		this.m.Score = 15 * (candidates_cartographer.len() + candidates_historian.len());
 
 		if (this.World.Assets.getOrigin().getID() == "scenario.hackflows_treasure_hunters")
 		{
@@ -184,8 +181,12 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 		}
 	}
 
+	// Famed items come often at first, then rarer
 	function onPrepare()
 	{
+		local times = this.World.Flags.getAsInt("XBE_FamedPinpointed");
+		this.m.Cooldown = this.Math.min(40, 10 + 5 * times) * this.World.getTime().SecondsPerDay;
+		this.World.Flags.increment("XBE_FamedPinpointed");
 	}
 
 	function onPrepareVariables( _vars )

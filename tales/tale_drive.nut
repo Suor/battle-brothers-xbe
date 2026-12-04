@@ -434,6 +434,21 @@ test("XBE-12: event: historian_and_cartographer_pinpoint_famed with no lairs to 
     t.eq(famedWithLairsOf("Bandits"), [true, ["A", "B"], [], null], "[scored, screens, errors, thrown] with bandit lairs only");
 });
 
+test("event: historian_and_cartographer_pinpoint_famed scores 15 a bro, cools down 5 days longer each time up to 40", {needs = ["worldgen"]}, function (t) {
+    hire(["historian_background"]);
+    hire([m + "cartographer_background"]);
+    local ev = ::World.Events.getEvent("event.hackflows_historian_and_cartographer_pinpoint_famed"), got = [];
+    ::World.Flags.set("XBE_FamedPinpointed", 0);
+    for (local i = 0; i < 8; i++) {
+        ev.m.CooldownUntil = 0;
+        ev.update();
+        local score = ev.getScore(), run = famedWithLairsOf("Bandits");
+        got.push([score, run[0], ::Math.round((ev.m.CooldownUntil - ::Time.getVirtualTimeF()) / ::World.getTime().SecondsPerDay)]);
+    }
+    t.eq(got, [[30, true, 10], [30, true, 15], [30, true, 20], [30, true, 25], [30, true, 30], [30, true, 35], [30, true, 40], [30, true, 40]],
+        "[score, scored, cooldown days] of each firing");
+});
+
 local function lootItems(_lairs) {
     local r = [];
     foreach (l in _lairs) foreach (i in l.m.Loot.getItems()) if (i != null) r.push(i);

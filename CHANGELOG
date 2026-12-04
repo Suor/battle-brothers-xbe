@@ -1,3 +1,7 @@
+unreleased
+- historian and cartographer famed item event: score 15 a bro instead of growing with levels, cooldown 10 days, 5 more each time it fires, up to 40
+- fixed famed item event giving vanilla named helmets and armor under Legends instead of layered ones, or no helmet at all
+
 0.9
 - russian translation for events and Treasure Hunters titles
 - druids for hire at gatherer's huts and herbalist's groves, druid wage lowered from 15 to 10
