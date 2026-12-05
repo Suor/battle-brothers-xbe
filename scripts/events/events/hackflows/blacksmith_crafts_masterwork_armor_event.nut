@@ -152,7 +152,7 @@ this.blacksmith_crafts_masterwork_armor_event <- this.inherit("scripts/events/ev
 
 		this.m.Blacksmith = candidates[this.Math.rand(0, candidates.len() - 1)];
 		this.m.Town = town;
-		this.m.Score = candidates.len() * 2000;
+		this.m.Score = candidates.len() * 250;
 	}
 
 	function onPrepare()
