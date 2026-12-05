@@ -1,6 +1,7 @@
 this.cartographer_discovers_location_event <- this.inherit("scripts/events/event", {
 	m = {
-		Cartographer = null
+		Cartographer = null,
+		Lairs = null
 	},
 	function create()
 	{
@@ -18,20 +19,14 @@ this.cartographer_discovers_location_event <- this.inherit("scripts/events/event
 					Text = "What info do you have?",
 					function getResult( _event )
 					{
-						local randomNum = this.Math.rand(0, 2);
+						local screens = [];
 
-						if (randomNum == 0)
+						foreach( screen, _ in _event.m.Lairs )
 						{
-							return "B";
+							screens.push(screen);
 						}
-						else if (randomNum == 1)
-						{
-							return "C";
-						}
-						else
-						{
-							return "D";
-						}
+
+						return screens[this.Math.rand(0, screens.len() - 1)];
 					}
 
 				}
@@ -61,51 +56,7 @@ this.cartographer_discovers_location_event <- this.inherit("scripts/events/event
 			function start( _event )
 			{
 				this.Characters.push(_event.m.Cartographer.getImagePath());
-				local banditSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getSettlements();
-				local barbarianSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Barbarians).getSettlements();
-				local undiscoveredDestinations = [];
-
-				foreach( settlement in banditSettlements )
-				{
-					local destination = this.WeakTableRef(settlement);
-
-					if (!destination.isDiscovered())
-					{
-						undiscoveredDestinations.push(destination);
-					}
-				}
-
-				foreach( settlement in barbarianSettlements )
-				{
-					local destination = this.WeakTableRef(settlement);
-
-					if (!destination.isDiscovered())
-					{
-						undiscoveredDestinations.push(destination);
-					}
-				}
-
-				local finalDestination = undiscoveredDestinations[this.Math.rand(0, undiscoveredDestinations.len() - 1)];
-
-				if (finalDestination != null)
-				{
-					finalDestination.setDiscovered(true);
-					this.World.uncoverFogOfWar(finalDestination.getTile().Pos, 500.0);
-					this.World.getCamera().moveTo(finalDestination.get());
-					this.List.push({
-						id = 10,
-						icon = "ui/icons/special.png",
-						text = "Your cartographer uncovered the location of a camp"
-					});
-				}
-				else
-				{
-					this.List.push({
-						id = 10,
-						icon = "ui/icons/special.png",
-						text = "Your cartographer discovered a camp, but you already knew of its existence"
-					});
-				}
+				_event.discover(this.List, "B");
 			}
 
 		});
@@ -128,51 +79,7 @@ this.cartographer_discovers_location_event <- this.inherit("scripts/events/event
 			function start( _event )
 			{
 				this.Characters.push(_event.m.Cartographer.getImagePath());
-				local zombieSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Undead).getSettlements();
-				local undeadSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Zombies).getSettlements();
-				local undiscoveredDestinations = [];
-
-				foreach( settlement in zombieSettlements )
-				{
-					local destination = this.WeakTableRef(settlement);
-
-					if (!destination.isDiscovered())
-					{
-						undiscoveredDestinations.push(destination);
-					}
-				}
-
-				foreach( settlement in undeadSettlements )
-				{
-					local destination = this.WeakTableRef(settlement);
-
-					if (!destination.isDiscovered())
-					{
-						undiscoveredDestinations.push(destination);
-					}
-				}
-
-				local finalDestination = undiscoveredDestinations[this.Math.rand(0, undiscoveredDestinations.len() - 1)];
-
-				if (finalDestination != null)
-				{
-					finalDestination.setDiscovered(true);
-					this.World.uncoverFogOfWar(finalDestination.getTile().Pos, 500.0);
-					this.World.getCamera().moveTo(finalDestination.get());
-					this.List.push({
-						id = 10,
-						icon = "ui/icons/special.png",
-						text = "Your cartographer uncovered the location of a camp"
-					});
-				}
-				else
-				{
-					this.List.push({
-						id = 10,
-						icon = "ui/icons/special.png",
-						text = "Your cartographer discovered a camp, but you already knew of its existence"
-					});
-				}
+				_event.discover(this.List, "C");
 			}
 
 		});
@@ -195,51 +102,7 @@ this.cartographer_discovers_location_event <- this.inherit("scripts/events/event
 			function start( _event )
 			{
 				this.Characters.push(_event.m.Cartographer.getImagePath());
-				local goblinSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Goblins).getSettlements();
-				local orcSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Orcs).getSettlements();
-				local undiscoveredDestinations = [];
-
-				foreach( settlement in orcSettlements )
-				{
-					local destination = this.WeakTableRef(settlement);
-
-					if (!destination.isDiscovered())
-					{
-						undiscoveredDestinations.push(destination);
-					}
-				}
-
-				foreach( settlement in goblinSettlements )
-				{
-					local destination = this.WeakTableRef(settlement);
-
-					if (!destination.isDiscovered())
-					{
-						undiscoveredDestinations.push(destination);
-					}
-				}
-
-				local finalDestination = undiscoveredDestinations[this.Math.rand(0, undiscoveredDestinations.len() - 1)];
-
-				if (finalDestination != null)
-				{
-					finalDestination.setDiscovered(true);
-					this.World.uncoverFogOfWar(finalDestination.getTile().Pos, 500.0);
-					this.World.getCamera().moveTo(finalDestination.get());
-					this.List.push({
-						id = 10,
-						icon = "ui/icons/special.png",
-						text = "Your cartographer uncovered the location of a camp"
-					});
-				}
-				else
-				{
-					this.List.push({
-						id = 10,
-						icon = "ui/icons/special.png",
-						text = "Your cartographer discovered a camp, but you already knew of its existence"
-					});
-				}
+				_event.discover(this.List, "D");
 			}
 
 		});
@@ -268,8 +131,56 @@ this.cartographer_discovers_location_event <- this.inherit("scripts/events/event
 			return;
 		}
 
+		// Lairs yet unknown by the screen telling of them; a faction is missing without its DLC
+		local lairs = {};
+
+		foreach( screen, types in {B = ["Bandits", "Barbarians"], C = ["Undead", "Zombies"], D = ["Orcs", "Goblins"]} )
+		{
+			local unknown = [];
+
+			foreach( type in types )
+			{
+				local faction = this.World.FactionManager.getFactionOfType(this.Const.FactionType[type]);
+
+				if (faction != null)
+				{
+					foreach( s in faction.getSettlements() )
+					{
+						if (!s.isDiscovered())
+						{
+							unknown.push(s);
+						}
+					}
+				}
+			}
+
+			if (unknown.len() != 0)
+			{
+				lairs[screen] <- unknown;
+			}
+		}
+
+		if (lairs.len() == 0)
+		{
+			return;
+		}
+
+		this.m.Lairs = lairs;
 		this.m.Cartographer = candidates[this.Math.rand(0, candidates.len() - 1)];
 		this.m.Score = 40 * candidates.len();
+	}
+
+	function discover( _list, _screen )
+	{
+		local lair = this.m.Lairs[_screen][this.Math.rand(0, this.m.Lairs[_screen].len() - 1)];
+		lair.setDiscovered(true);
+		this.World.uncoverFogOfWar(lair.getTile().Pos, 500.0);
+		this.World.getCamera().moveTo(lair);
+		_list.push({
+			id = 10,
+			icon = "ui/icons/special.png",
+			text = "Your cartographer uncovered the location of a camp"
+		});
 	}
 
 	function onPrepare()
@@ -287,6 +198,7 @@ this.cartographer_discovers_location_event <- this.inherit("scripts/events/event
 	function onClear()
 	{
 		this.m.Cartographer = null;
+		this.m.Lairs = null;
 	}
 
 });

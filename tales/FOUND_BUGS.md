@@ -274,6 +274,15 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   5 s after one (vanilla `events/event_manager.nut:308`) and checks every 2 game hours: a 1 s window.
 - Fix: 20 s and a score of 50 a bro, as vanilla's `optimist_lost_battle_event.nut:75,103`.
 
+## XBE-25. The cartographer's event throws once every lair of the kind it rolled is known — medium, fixed
+
+- Test: `drive::XBE-25: event: cartographer_discovers_location with one lair or none left unknown` (vanilla, Reforged,
+  Legends).
+- Screens B–D (`cartographer_discovers_location_event.nut` before the fix) picked
+  `undiscoveredDestinations[Math.rand(0, len - 1)]` with no check for an empty list: `the index '0' does not exist`
+  and the event never ends. With a 5-day cooldown the known lairs pile up; a faction missing without its DLC threw too.
+- Fix: the event scores only with lairs left unknown and rolls among the screens that have some.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

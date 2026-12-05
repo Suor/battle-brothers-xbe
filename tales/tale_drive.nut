@@ -284,7 +284,8 @@ local eventBugs = {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
     historian_and_cartographer_pinpoint_famed = [12, 22], carpenter_upgrades_cart = [14, 15],
-    locksmith_unlocks_vault = [18, 23], tailor_crafts_masterwork_armor = 16, fletcher_recovers_arrows = 23
+    locksmith_unlocks_vault = [18, 23], tailor_crafts_masterwork_armor = 16, fletcher_recovers_arrows = 23,
+    cartographer_discovers_location = 25
 };
 local function eventTest(_name) {
     if (!(_name in eventBugs)) return "event: " + _name;
@@ -449,6 +450,35 @@ test("event: historian_and_cartographer_pinpoint_famed scores 15 a bro, cools do
     }
     t.eq(got, [[30, true, 10], [30, true, 15], [30, true, 20], [30, true, 25], [30, true, 30], [30, true, 35], [30, true, 40], [30, true, 40]],
         "[score, scored, cooldown days] of each firing");
+});
+
+// The cartographer tells only of lairs yet unknown, and not at all when every lair is known.
+test("XBE-25: event: cartographer_discovers_location with one lair or none left unknown", {needs = ["worldgen"]}, function (t) {
+    while (::World.getTime().IsDaytime) yield t.days(0.1, {quiet = true});
+    hire([m + "cartographer_background"]);
+    local lairs = [];
+    foreach (type in ["Goblins", "Orcs", "Undead", "Zombies", "Bandits", "Barbarians"]) {
+        local f = ::World.FactionManager.getFactionOfType(::Const.FactionType[type]);
+        if (f != null) lairs.extend(f.getSettlements());
+    }
+    local left = ::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits).getSettlements()[0];
+    foreach (l in lairs) l.setDiscovered(l != left);
+    local id = "event.hackflows_cartographer_discovers_location", ev = ::World.Events.getEvent(id);
+    local errors = [], stop = ::Tales.catchErrors(errors), screens = [], thrown = null;
+    try {
+        ::Tales.Autoplay = false;
+        if (!::World.Events.fire(id)) throw "didn't fire";
+        while (::World.Events.m.ActiveEvent != null && screens.len() < 12) {
+            screens.push(::World.Events.m.ActiveEvent.m.ActiveScreen.ID);
+            ::World.Events.processInput(0);
+        }
+    } catch (e) { thrown = e; }
+    ::Tales.Autoplay = true;
+    stop();
+    ev.m.CooldownUntil = 0;
+    ev.update();
+    t.eq([screens, errors, thrown, left.isDiscovered(), ev.getScore()], [["A", "B"], [], null, true, 0],
+        "[screens, errors, thrown, the last lair discovered, score with none left]");
 });
 
 local function lootItems(_lairs) {
