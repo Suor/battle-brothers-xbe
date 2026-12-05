@@ -87,6 +87,14 @@ test("guard: XBE backgrounds' start equipment", function (t) {
     t.eq(got, want, "[body, head, mainhand, offhand] x4 per background");
 });
 
+// Under Legends the leper's hood is its layered one, elsewhere vanilla's of the leper's look.
+test(tag("XBE-24") + "XBE leper's hood", function (t) {
+    t.rolls(array(4, 0), {range = [0, 4]});  // the hood's roll comes after others of its range
+    local hood = ::XBET.recruit("hackflows/leper_background").getItems().getItemAtSlot(::Const.ItemSlot.Head);
+    ::World.getTemporaryRoster().clear();
+    t.eq([hood.getID(), hood.getVariant()], env() == "legends" ? ["armor.head.legend_helmet_patched_hood", 1] : ["armor.head.hood", 38], "[hood's id, variant]");
+});
+
 test(tag("XBE-17") + "XBE druid's id", function (t) {
     local id = ::XBET.recruit("hackflows/druid_background").getBackground().getID();
     ::World.getTemporaryRoster().clear();

@@ -274,6 +274,16 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   5 s after one (vanilla `events/event_manager.nut:308`) and checks every 2 game hours: a 1 s window.
 - Fix: 20 s and a score of 50 a bro, as vanilla's `optimist_lost_battle_event.nut:75,103`.
 
+## XBE-24. Under Legends the masterwork armors and the leper's hood aren't layered — low under Legends, fixed
+
+- Tests: `drive::XBE-24: event: blacksmith_crafts_masterwork_armor`, `drive::XBE-16, XBE-24: event:
+  tailor_crafts_masterwork_armor`, `guard::XBE-24: XBE leper's hood` (vanilla, Reforged, Legends).
+- `blacksmith_crafts_masterwork_armor_event.nut:68`, `tailor_crafts_masterwork_armor_event.nut:88` and
+  `leper_background.nut:103` (before the fix) made vanilla's items with `::new`, which Legends doesn't layer.
+- Fix: `::XBE.masterwork` builds the armor with Legends' `pickArmor` and puts the maker's name and the fatigue on its
+  priciest named layer, as Legends' own `legend_blacksmith_craft_armor.nut:89-92` does: only named parts keep them in a
+  save. Under Legends the hood is its patched hood of variant 1, the look of vanilla's hood of 38.
+
 ## XBE-25. The cartographer's event throws once every lair of the kind it rolled is known — medium, fixed
 
 - Test: `drive::XBE-25: event: cartographer_discovers_location with one lair or none left unknown` (vanilla, Reforged,

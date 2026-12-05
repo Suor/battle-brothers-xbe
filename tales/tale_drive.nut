@@ -263,7 +263,7 @@ local function event(_name, _spec) {
         }
         if (!("check" in spec)) return;
         local d = {
-            items = stashItems().filter(@(_, it) items.find(it) == null).map(@(it) [it.getID(), plain(it.getName()), it.getStaminaModifier()])
+            items = stashItems().filter(@(_, it) items.find(it) == null).map(@(it) [it.getID(), plain(::XBE.itemName(it)), it.getStaminaModifier()])
             money = a.getMoney() - was.money, reputation = a.getBusinessReputation() - was.reputation
             stash = a.getStash().getCapacity() - was.stash
             name = bro == null ? null : plain(bro.getNameOnly()), mood = bro == null ? null : bro.getMood() - mood
@@ -284,8 +284,8 @@ local eventBugs = {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
     historian_and_cartographer_pinpoint_famed = [12, 22], carpenter_upgrades_cart = [14, 15],
-    locksmith_unlocks_vault = [18, 23], tailor_crafts_masterwork_armor = 16, fletcher_recovers_arrows = 23,
-    cartographer_discovers_location = 25
+    locksmith_unlocks_vault = [18, 23], tailor_crafts_masterwork_armor = [16, 24], fletcher_recovers_arrows = 23,
+    blacksmith_crafts_masterwork_armor = 24, cartographer_discovers_location = 25
 };
 local function eventTest(_name) {
     if (!(_name in eventBugs)) return "event: " + _name;
@@ -308,8 +308,22 @@ local events = {
     barkeep_provides_alcohol = {bros = [[m + "barkeep_background"]], day = true, nearTown = true}
     barkeep_provides_rounds = {bros = [[m + "barkeep_background"]], day = false, nearTown = true}
     blacksmith_crafts_masterwork_armor = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
-        check = @(t, d) t.eq([d.money, d.items, d.mood > 0],
-            [-6000, [["armor.body.golden_scale", d.name + "'s Masterwork Chestplate of Heroes", -14]], true], "[money, items, mood up]")}
+        check = function (t, d) {
+            local name = d.name + "'s Masterwork Chestplate of Heroes";
+            // under Legends a layered set on a random base, its named layer's name leading
+            local prefix = legends ? name + " on " : name;
+            t.eq([d.money, d.items.map(@(it) [it[0].slice(0, legends ? 13 : it[0].len()), it[1].slice(0, prefix.len())]), d.mood > 0],
+                [-6000, [[legends ? "legend_armor." : "armor.body.golden_scale", prefix]], true], "[money, items: id, name, mood up]");
+            // the fatigue is where the name is: under Legends the named layer
+            local fatigue = [];
+            foreach (it in ::World.Assets.getStash().getItems()) {
+                if (it == null) continue;
+                if (!legends) { if (plain(it.getName()) == name) fatigue.push(it.getStaminaModifier()); continue; }
+                if (::std.Util.isKindOf(it, "legend_armor"))
+                    foreach (u in it.m.Upgrades) if (u != null && u.getName() == name) fatigue.push(u.getStaminaModifier());
+            }
+            t.eq(fatigue, [legends ? -10 : -20], "the masterwork's fatigue");
+        }}
     blacksmith_crafts_masterwork_weapon = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
         check = @(t, d) t.eq([d.money, d.items, d.mood > 0],
             [-6000, [["weapon.hackflows_masterwork_greatsword", d.name + "'s Masterwork Zweihander", -8]], true], "[money, items, mood up]")}
@@ -362,8 +376,12 @@ local events = {
     surgeon_cures_temporary_injury = {bros = [[m + "surgeon_background"], ["farmhand_background", 1, ["injury.cut_arm"]]]}
     tailor_crafts_masterwork_armor = {bros = [["tailor_background", 8]], day = true, money = 5000,
         items = ["misc/werewolf_pelt_item", "misc/werewolf_pelt_item"],
-        check = @(t, d) t.eq([d.money, d.items.map(@(it) it[1]), d.mood > 0],
-            [-500, [d.name + "'s Masterwork Armor"], true], "[money, items, mood up]")}
+        check = function (t, d) {
+            // under Legends its named base, under a random mail shirt
+            local name = (legends ? " on " : "") + d.name + "'s Masterwork Armor";
+            t.eq([d.money, d.items.map(@(it) [it[0].slice(0, legends ? 13 : it[0].len()), it[1].slice(-name.len())]), d.mood > 0],
+                [-500, [[legends ? "legend_armor." : "armor.body.black_leather", name]], true], "[money, items: id, name, mood up]");
+        }}
     tailor_cures_clumsy = {bros = [["tailor_background", 5], ["farmhand_background", 1, ["trait.clumsy"]]]}
     torturer_bestows_bloodthirsty = {bros = [[m + "torturer_background", 3]], pad = 7}
     torturer_removes_craven = {bros = [[m + "torturer_background", 5], ["farmhand_background", 1, ["trait.craven"]]]}

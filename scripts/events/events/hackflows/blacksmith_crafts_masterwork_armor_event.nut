@@ -65,15 +65,14 @@ this.blacksmith_crafts_masterwork_armor_event <- this.inherit("scripts/events/ev
 					icon = "ui/icons/asset_money.png",
 					text = "You spend [color=" + this.Const.UI.Color.NegativeEventValue + "]6,000[/color] Crowns"
 				});
-				local item = this.new("scripts/items/armor/named/golden_scale_armor");
-				item.m.Name = _event.m.Blacksmith.getNameOnly() + "\'s Masterwork Chestplate of Heroes";
+				local item = ::XBE.masterwork("named/golden_scale_armor", _event.m.Blacksmith.getNameOnly() + "\'s Masterwork Chestplate of Heroes",
+					"Legends" in getroottable() ? -10 : -20);
 				item.m.Description = "A gleaming chestpiece that shimmers brilliantly when worn. The ability to craft armor of this quality was thought to be a lost art, but clearly it is not. It is much lighter than it appears, but provides incredible protection. Truly the work of a master smith!";
-				item.m.StaminaModifier = -14;
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain " + item.getName()
+					text = "You gain " + ::XBE.itemName(item)
 				});
 				_event.m.Blacksmith.improveMood(2.0, "Created armor worthy of heroes");
 

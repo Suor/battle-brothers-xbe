@@ -85,13 +85,12 @@ this.tailor_crafts_masterwork_armor_event <- this.inherit("scripts/events/event"
 					icon = "ui/icons/asset_money.png",
 					text = "You spend [color=" + this.Const.UI.Color.NegativeEventValue + "]500[/color] Crowns"
 				});
-				local item = this.new("scripts/items/armor/named/black_leather_armor");
-				item.m.Name = _event.m.Tailor.getNameOnly() + "\'s Masterwork Armor";
+				local item = ::XBE.masterwork("named/black_leather_armor", _event.m.Tailor.getNameOnly() + "\'s Masterwork Armor");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain " + item.getName()
+					text = "You gain " + ::XBE.itemName(item)
 				});
 				_event.m.Tailor.improveMood(2.0, "Crafted a suit of light armor of exceptional quality");
 

@@ -100,8 +100,11 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 
 		if (r == 0)
 		{
-			local item = this.new("scripts/items/helmets/hood");
-			item.setVariant(38);
+			// Legends' patched hood of variant 1 is vanilla's hood of 38
+			local legends = "Legends" in getroottable();
+			local item = this.new(legends ? "scripts/items/legend_helmets/hood/legend_helmet_patched_hood" : "scripts/items/helmets/hood");
+			item.setVariant(legends ? 1 : 38);
+			if (legends) item.updateVariant();
 			items.equip(item);
 		}
 	}
