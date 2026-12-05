@@ -285,7 +285,7 @@ local eventBugs = {
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
     historian_and_cartographer_pinpoint_famed = [12, 22], carpenter_upgrades_cart = [14, 15],
     locksmith_unlocks_vault = [18, 23], tailor_crafts_masterwork_armor = [16, 24], fletcher_recovers_arrows = 23,
-    blacksmith_crafts_masterwork_armor = 24, cartographer_discovers_location = 25
+    blacksmith_crafts_masterwork_armor = [24, 26], cartographer_discovers_location = 25
 };
 local function eventTest(_name) {
     if (!(_name in eventBugs)) return "event: " + _name;
@@ -308,21 +308,23 @@ local events = {
     barkeep_provides_alcohol = {bros = [[m + "barkeep_background"]], day = true, nearTown = true}
     barkeep_provides_rounds = {bros = [[m + "barkeep_background"]], day = false, nearTown = true}
     blacksmith_crafts_masterwork_armor = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
+        reload = true,
         check = function (t, d) {
             local name = d.name + "'s Masterwork Chestplate of Heroes";
             // under Legends a layered set on a random base, its named layer's name leading
             local prefix = legends ? name + " on " : name;
             t.eq([d.money, d.items.map(@(it) [it[0].slice(0, legends ? 13 : it[0].len()), it[1].slice(0, prefix.len())]), d.mood > 0],
                 [-6000, [[legends ? "legend_armor." : "armor.body.golden_scale", prefix]], true], "[money, items: id, name, mood up]");
-            // the fatigue is where the name is: under Legends the named layer
-            local fatigue = [];
+            // the fatigue and the description are where the name is: under Legends the named layer
+            local descs = [];
             foreach (it in ::World.Assets.getStash().getItems()) {
                 if (it == null) continue;
-                if (!legends) { if (plain(it.getName()) == name) fatigue.push(it.getStaminaModifier()); continue; }
+                if (!legends) { if (plain(it.getName()) == name) descs.push([it.getStaminaModifier(), it.m.Description]); continue; }
                 if (::std.Util.isKindOf(it, "legend_armor"))
-                    foreach (u in it.m.Upgrades) if (u != null && u.getName() == name) fatigue.push(u.getStaminaModifier());
+                    foreach (u in it.m.Upgrades) if (u != null && u.getName() == name) descs.push([u.getStaminaModifier(), u.m.Description, u.getArmorDescription()]);
             }
-            t.eq(fatigue, [legends ? -10 : -20], "the masterwork's fatigue");
+            local text = "A gleaming chestpiece that shimmers brilliantly when worn. The ability to craft armor of this quality was thought to be a lost art, but clearly it is not. It is much lighter than it appears, but provides incredible protection. Truly the work of a master smith!";
+            t.eq(descs, [legends ? [-10, text, text] : [-20, text]], "the masterwork's [fatigue, description] after a load");
         }}
     blacksmith_crafts_masterwork_weapon = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
         check = @(t, d) t.eq([d.money, d.items, d.mood > 0],

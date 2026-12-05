@@ -293,6 +293,15 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   and the event never ends. With a 5-day cooldown the known lairs pile up; a faction missing without its DLC threw too.
 - Fix: the event scores only with lairs left unknown and rolls among the screens that have some.
 
+## XBE-26. The blacksmith's masterwork loses its description on a load — low, fixed
+
+- Test: `drive::XBE-24, XBE-26: event: blacksmith_crafts_masterwork_armor` (vanilla, Reforged, Legends): saved and
+  loaded before the check.
+- The event set `m.Description`, which no item writes to a save (vanilla `items/item.nut:704`): after a load the
+  armor tells of plain golden scale armor.
+- Fix: `::XBE.describe` keeps the text in the item's flags, which a save keeps, and a hook on `onDeserialize` puts it
+  back. Under Legends it goes to the named layer, with the name, also as the line it adds to the whole armor's tooltip.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

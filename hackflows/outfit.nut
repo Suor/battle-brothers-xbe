@@ -22,13 +22,22 @@
 
 // A crafted named armor; under Legends its priciest named layer, whose name it shows, takes the name and the fatigue:
 // only named parts and the base keep them in a save
-::XBE.masterwork <- function (_id, _name, _stamina = null) {
+::XBE.masterwork <- function (_id, _name, _stamina = null, _description = null) {
     local item = ::XBE.armor(_id), named = item;
     if ("Legends" in getroottable())
         foreach (u in item.m.Upgrades) if (u != null && u.isNamed() && (named == item || u.getValue() > named.getValue())) named = u;
     named.m.Name = _name;
     if (_stamina != null) named.m.StaminaModifier = _stamina;
+    if (_description != null) ::XBE.describe(named, _description);
     return item;
+}
+
+// A description of our own, kept in the item's flags since a save keeps no description
+::XBE.describe <- function (_item, _text) {
+    _item.getFlags().set("XBE_Description", _text);
+    _item.m.Description = _text;
+    // a Legends layer tells it in the whole armor's tooltip
+    if (::std.Util.isIn("ArmorDescription", _item.m)) _item.m.ArmorDescription = _text;
 }
 
 // The name a stash shows: a Legends layered armor's tells its named layer
