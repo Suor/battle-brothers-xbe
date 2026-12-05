@@ -265,6 +265,15 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   `convNameToList(list)`, as its own lairs fill their loot (`mod_legends/hooks/entity/world/location.nut:77`):
   `::XBE.namedHelmet`, `::XBE.namedArmor` in `hackflows/outfit.nut`.
 
+## XBE-23. The fletcher's arrows and the locksmith's vault after a battle almost never come — medium, fixed
+
+- Tests: `drive::XBE-23: event: fletcher_recovers_arrows`, `drive::XBE-18, XBE-23: event: locksmith_unlocks_vault`
+  (vanilla, Reforged, Legends): scored 10 s after the battle.
+- Both scored only within 6 s of the battle (`fletcher_recovers_arrows_event.nut:54`,
+  `locksmith_unlocks_vault_event.nut:147` before the fix), while the event manager skips events under 500 for the first
+  5 s after one (vanilla `events/event_manager.nut:308`) and checks every 2 game hours: a 1 s window.
+- Fix: 20 s and a score of 50 a bro, as vanilla's `optimist_lost_battle_event.nut:75,103`.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

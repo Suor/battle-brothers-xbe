@@ -182,7 +182,8 @@ local function added(_before, _after) {
 // rolls = what the event's Math.rand(1, 100) draws answer, in order,
 // check = function (t, d) given what the event did: d = {items = [[id, name, stamina]], money, reputation, stash slots,
 // name = the first bro's name, mood = his mood change, moods = each hired bro's, props = his base Bravery, Hitpoints, Stamina, MeleeDefense change},
-// reload = saved and loaded before the check, d.stashAfterLoad the stash slots then.
+// reload = saved and loaded before the check, d.stashAfterLoad the stash slots then,
+// after = seconds passed since the battle before the event scores.
 local function event(_name, _spec) {
     return function (t) {
         local spec = _spec;
@@ -198,6 +199,7 @@ local function event(_name, _spec) {
             undrop();
             t.probe("storm", t.result.survivors);
         }
+        if ("after" in spec) while (::Time.getVirtualTimeF() - ::World.Events.getLastBattleTime() < spec.after) yield t.days(0.02, {quiet = true});
         local hired = ("bros" in spec ? spec.bros : []).map(hire);
         if ("alone" in spec) foreach (b in clone ::World.getPlayerRoster().getAll()) if (hired.find(b) == null) ::World.getPlayerRoster().remove(b);
         while (::World.getPlayerRoster().getSize() < ("pad" in spec ? spec.pad : "alone" in spec ? 0 : 5)) ::Tales.hire("farmhand_background");
@@ -282,7 +284,7 @@ local eventBugs = {
     fletcher_upgrades_large_quiver_of_arrows = 2, fletcher_upgrades_large_quiver_of_bolts = 2,
     town_watchman_improves_scouting = 3, herbalist_cures_sickness = 4, con_artist_scams_townsfolk = 11,
     historian_and_cartographer_pinpoint_famed = [12, 22], carpenter_upgrades_cart = [14, 15],
-    locksmith_unlocks_vault = 18, tailor_crafts_masterwork_armor = 16
+    locksmith_unlocks_vault = [18, 23], tailor_crafts_masterwork_armor = 16, fletcher_recovers_arrows = 23
 };
 local function eventTest(_name) {
     if (!(_name in eventBugs)) return "event: " + _name;
@@ -329,7 +331,7 @@ local events = {
     cultist_requests_nose_removal = {bros = [[m + "surgeon_background"], ["cultist_background"]]}
     dissenter_challenges_player = {bros = [[m + "dissenter_background"]], day = false, grumpy = 5}
     drifter_joins_company = {bros = [[m + "drifter_background"]], day = true}
-    fletcher_recovers_arrows = {battle = true, bros = [[m + "fletcher_background"]], ammo = [25, 35]}
+    fletcher_recovers_arrows = {battle = true, after = 10, bros = [[m + "fletcher_background"]], ammo = [25, 35]}
     fletcher_upgrades_large_quiver_of_arrows = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_arrows"],
         check = @(t, d) t.eq(d.items.map(@(it) it[1]), ["Fletcher's Quiver of Arrows"], "items")}
     fletcher_upgrades_large_quiver_of_bolts = {bros = [[m + "fletcher_background", 4]], items = ["ammo/large_quiver_of_bolts"],
@@ -348,7 +350,7 @@ local events = {
         nearTown = @(s) s.getSize() > 1 && !s.isMilitary() && !s.isSouthern() && s.isAlliedWithPlayer(),
         check = @(t, d) t.eq([d.reputation, d.props, d.mood > 0], [25, [20, 10, 4, 4], true], "[reputation, Bravery, Hitpoints, Stamina, MeleeDefense, mood up]")}
     leper_gets_sick = {bros = [[m + "leper_background"]]}
-    locksmith_unlocks_vault = {storm = "Bandits", bros = [[m + "locksmith_background"]],
+    locksmith_unlocks_vault = {storm = "Bandits", after = 10, bros = [[m + "locksmith_background"]],
         check = @(t, d) t.eq([d.money, d.items.map(@(it) it[0]), d.mood > 0],
             [2000, ["weapon.three_headed_flail", "weapon.crypt_cleaver", "weapon.two_handed_hammer"], true], "[money, items, mood up]")}
     painter_and_herbalist_make_dyes = {bros = [[m + "painter_background"], [m + "herbalist_background"]]}

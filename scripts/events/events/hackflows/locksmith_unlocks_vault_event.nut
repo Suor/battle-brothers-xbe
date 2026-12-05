@@ -144,7 +144,7 @@ this.locksmith_unlocks_vault_event <- this.inherit("scripts/events/event", {
 			return;
 		}
 
-		if (this.Time.getVirtualTimeF() - this.World.Events.getLastBattleTime() > 6.0)
+		if (this.Time.getVirtualTimeF() - this.World.Events.getLastBattleTime() > 20.0)
 		{
 			return;
 		}
@@ -175,7 +175,7 @@ this.locksmith_unlocks_vault_event <- this.inherit("scripts/events/event", {
 		}
 
 		this.m.Locksmith = candidates_locksmith[this.Math.rand(0, candidates_locksmith.len() - 1)];
-		this.m.Score = candidates_locksmith.len() * 100;
+		this.m.Score = candidates_locksmith.len() * 50;
 	}
 
 	function onPrepare()
