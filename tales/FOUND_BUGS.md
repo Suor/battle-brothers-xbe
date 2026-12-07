@@ -302,6 +302,13 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - Fix: `::XBE.describe` keeps the text in the item's flags, which a save keeps, and a hook on `onDeserialize` puts it
   back. Under Legends it goes to the named layer, with the name, also as the line it adds to the whole armor's tooltip.
 
+## XBE-28. Under Legends a second Paladin Commander campaign of a session has 9 stash slots less — low under Legends, fixed
+
+- Test: `origins::XBE-28: origin paladin_commander: a second campaign keeps its stash` (Legends 19 and 20).
+- `::XBE.shrinkStash` subtracted 9 from the origin's `StashModifier`, and the game keeps one origin object for the
+  session: each new campaign of it from the main menu lost 9 more slots.
+- Fix: it sets the modifier to -9.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in

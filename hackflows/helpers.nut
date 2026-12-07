@@ -12,7 +12,8 @@
 
 // Legends computes the stash after onSpawnAssets, so call it from there
 ::XBE.shrinkStash <- function (_origin, _n) {
-    if ("Legends" in getroottable()) _origin.m.StashModifier -= _n;
+    // Set, not subtracted: the game keeps one origin object for every campaign of the session
+    if ("Legends" in getroottable()) _origin.m.StashModifier = -_n;
     else ::World.Assets.getStash().resize(::World.Assets.getStash().getCapacity() - _n);
 }
 

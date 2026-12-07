@@ -104,6 +104,13 @@ foreach (id in ["paladin_commander", "treasure_hunters", "fearsome_foursome", "r
     });
 }
 
+// The game keeps one origin object for the session: a second campaign of it gets the same limits.
+test("XBE-28: origin paladin_commander: a second campaign keeps its stash", function (t) {
+    yield newCampaign(t, "paladin_commander");
+    yield newCampaign(t, "paladin_commander");
+    t.eq(limits(), expectedLimits("paladin_commander"), "limits of the second campaign");
+});
+
 // Days, a save and a load keep the limits onInit sets.
 foreach (id in ["paladin_commander", "treasure_hunters"]) {
     local origin = id;
