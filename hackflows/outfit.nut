@@ -40,5 +40,8 @@
     if (::std.Util.isIn("ArmorDescription", _item.m)) _item.m.ArmorDescription = _text;
 }
 
-// The name a stash shows: a Legends layered armor's tells its named layer
-::XBE.itemName <- @(_item) ::std.Util.isIn("makeName", _item) ? _item.makeName() : _item.getName();
+// The name a stash shows: a Legends layered armor's tells its named layer, its makeName() inherited, so not seen by `in`
+::XBE.itemName <- function (_item) {
+    for (local o = _item; o != null; o = o.getdelegate()) if ("makeName" in o) return _item.makeName();
+    return _item.getName();
+}
