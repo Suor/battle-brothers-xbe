@@ -124,19 +124,17 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat;
-		this.m.Modifiers.ArmorParts = ::Const.LegendMod.ResourceModifiers.ArmorParts[1];
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[2];
+		::XBE.legendsModifiers(this, {ArmorParts = 1, Stash = 1, Training = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 10;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.PolearmTree, ::Const.Perks.SpearTree, ::Const.Perks.ShieldTree, ::Const.Perks.MaceTree],
-			Defense = [::Const.Perks.HeavyArmorTree, ::Const.Perks.MediumArmorTree],
-			Traits = [::Const.Perks.TrainedTree, ::Const.Perks.InspirationalTree, ::Const.Perks.IntelligentTree, ::Const.Perks.FitTree],
-			Enemy = [::Const.Perks.SwordmastersTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["PolearmTree", "SpearTree", "ShieldTree", "MaceTree"],
+			Defense = ["HeavyArmorTree", "MediumArmorTree"],
+			Traits = ["TrainedTree", "InspirationalTree", "IntelligentTree", "FitTree"],
+			Enemy = ["SwordmastersTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

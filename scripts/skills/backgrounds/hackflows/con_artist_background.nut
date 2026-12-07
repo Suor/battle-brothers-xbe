@@ -87,18 +87,17 @@ this.con_artist_background <- this.inherit("scripts/skills/backgrounds/character
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Outlaw | ::Const.BackgroundType.Performing;
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[2];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
+		::XBE.legendsModifiers(this, {Barter = 2, Scout = 1});
 		this.m.PerkTreeDynamicMins.Defense = 1;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.SwordTree, ::Const.Perks.ThrowingTree, ::Const.Perks.CrossbowTree],
-			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.DeviousTree, ::Const.Perks.FastTree, ::Const.Perks.AgileTree, ::Const.Perks.IntelligentTree],
-			Enemy = [::Const.Perks.CivilizationTree],
-			Class = [::Const.Perks.ConArtistTree],
-			Profession = [::Const.Perks.BarterProfessionTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "SwordTree", "ThrowingTree", "CrossbowTree"],
+			Defense = ["ClothArmorTree", "LightArmorTree"],
+			Traits = ["DeviousTree", "FastTree", "AgileTree", "IntelligentTree"],
+			Enemy = ["CivilizationTree"],
+			Class = ["ConArtistTree"],
+			Profession = ["BarterProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

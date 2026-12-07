@@ -164,21 +164,19 @@ this.folk_hero_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Crusader;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[2];
+		::XBE.legendsModifiers(this, {Stash = 1, Scout = 1, Training = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 10;
 		this.m.PerkTreeDynamicMins.Defense = 3;
 		this.m.PerkTreeDynamicMins.Traits = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.AxeTree, ::Const.Perks.PolearmTree, ::Const.Perks.FlailTree, ::Const.Perks.SpearTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.MediumArmorTree, ::Const.Perks.HeavyArmorTree],
-			Traits = [::Const.Perks.LargeTree, ::Const.Perks.SturdyTree, ::Const.Perks.FitTree, ::Const.Perks.InspirationalTree, ::Const.Perks.IndestructibleTree],
-			Enemy = [::Const.Perks.OutlawTree, ::Const.Perks.BeastTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["AxeTree", "PolearmTree", "FlailTree", "SpearTree", "ThrowingTree"],
+			Defense = ["MediumArmorTree", "HeavyArmorTree"],
+			Traits = ["LargeTree", "SturdyTree", "FitTree", "InspirationalTree", "IndestructibleTree"],
+			Enemy = ["OutlawTree", "BeastTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

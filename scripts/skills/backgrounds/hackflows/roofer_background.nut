@@ -77,19 +77,17 @@ this.roofer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
-		this.m.Modifiers.Salvage = ::Const.LegendMod.ResourceModifiers.Salvage[1];
+		::XBE.legendsModifiers(this, {Stash = 1, Repair = 1, Salvage = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.HammerTree, ::Const.Perks.MaceTree, ::Const.Perks.PolearmTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.AgileTree, ::Const.Perks.FitTree, ::Const.Perks.SturdyTree, ::Const.Perks.CalmTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["HammerTree", "MaceTree", "PolearmTree", "ThrowingTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["AgileTree", "FitTree", "SturdyTree", "CalmTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.RepairProfessionTree],
+			Profession = ["RepairProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

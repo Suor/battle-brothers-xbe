@@ -208,20 +208,18 @@ this.champion_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader;
-		this.m.Modifiers.ArmorParts = ::Const.LegendMod.ResourceModifiers.ArmorParts[2];
-		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[3];
+		::XBE.legendsModifiers(this, {ArmorParts = 2, Repair = 1, Training = 3});
 		this.m.PerkTreeDynamicMins.Weapon = 11;
 		this.m.PerkTreeDynamicMins.Traits = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.SwordTree, ::Const.Perks.MaceTree, ::Const.Perks.HammerTree, ::Const.Perks.AxeTree, ::Const.Perks.PolearmTree],
-			Defense = [::Const.Perks.HeavyArmorTree],
-			Traits = [::Const.Perks.TrainedTree, ::Const.Perks.LargeTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.InspirationalTree, ::Const.Perks.FitTree],
-			Enemy = [::Const.Perks.SwordmastersTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SwordTree", "MaceTree", "HammerTree", "AxeTree", "PolearmTree"],
+			Defense = ["HeavyArmorTree"],
+			Traits = ["TrainedTree", "LargeTree", "IndestructibleTree", "InspirationalTree", "FitTree"],
+			Enemy = ["SwordmastersTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

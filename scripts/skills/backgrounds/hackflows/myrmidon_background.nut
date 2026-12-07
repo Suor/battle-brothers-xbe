@@ -136,18 +136,17 @@ this.myrmidon_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
+		::XBE.legendsModifiers(this, {Scout = 1, Training = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.AxeTree, ::Const.Perks.FlailTree, ::Const.Perks.SpearTree, ::Const.Perks.HammerTree, ::Const.Perks.SwordTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.MediumArmorTree],
-			Traits = [::Const.Perks.ViciousTree, ::Const.Perks.DeviousTree, ::Const.Perks.FitTree, ::Const.Perks.FastTree, ::Const.Perks.TrainedTree],
-			Enemy = [::Const.Perks.CivilizationTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["AxeTree", "FlailTree", "SpearTree", "HammerTree", "SwordTree", "ThrowingTree"],
+			Defense = ["MediumArmorTree"],
+			Traits = ["ViciousTree", "DeviousTree", "FitTree", "FastTree", "TrainedTree"],
+			Enemy = ["CivilizationTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

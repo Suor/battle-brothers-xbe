@@ -89,19 +89,17 @@ this.skirmisher_background <- this.inherit("scripts/skills/backgrounds/character
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Ranger;
-		this.m.Modifiers.Ammo = ::Const.LegendMod.ResourceModifiers.Ammo[1];
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[1];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[2];
+		::XBE.legendsModifiers(this, {Ammo = 1, Hunting = 1, Scout = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.ThrowingTree, ::Const.Perks.SpearTree, ::Const.Perks.AxeTree, ::Const.Perks.SlingTree, ::Const.Perks.ShieldTree],
-			Defense = [::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.FastTree, ::Const.Perks.AgileTree, ::Const.Perks.FitTree, ::Const.Perks.TrainedTree, ::Const.Perks.ViciousTree],
-			Enemy = [::Const.Perks.CivilizationTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["ThrowingTree", "SpearTree", "AxeTree", "SlingTree", "ShieldTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["FastTree", "AgileTree", "FitTree", "TrainedTree", "ViciousTree"],
+			Enemy = ["CivilizationTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

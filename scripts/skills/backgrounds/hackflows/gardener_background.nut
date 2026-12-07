@@ -66,19 +66,18 @@ this.gardener_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[2];
+		::XBE.legendsModifiers(this, {Stash = 1, Gathering = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Traits = 8;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.PolearmTree, ::Const.Perks.CleaverTree, ::Const.Perks.SlingTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.FastTree, ::Const.Perks.FitTree, ::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["PolearmTree", "CleaverTree", "SlingTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["FastTree", "FitTree", "CalmTree", "OrganisedTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.HerbalistProfessionTree],
+			Profession = ["HerbalistProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

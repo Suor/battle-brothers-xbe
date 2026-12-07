@@ -127,20 +127,17 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Druid | ::Const.BackgroundType.Ranger;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[2];
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[2];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[3];
-		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[3];
+		::XBE.legendsModifiers(this, {Stash = 2, Hunting = 2, Scout = 3, Gathering = 3});
 		this.m.PerkTreeDynamicMins.Traits = 8;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.PolearmTree, ::Const.Perks.FistsTree, ::Const.Perks.SlingTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.LightArmorTree, ::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.IntelligentTree, ::Const.Perks.InspirationalTree, ::Const.Perks.SturdyTree, ::Const.Perks.CalmTree],
-			Enemy = [::Const.Perks.BeastTree],
-			Class = [::Const.Perks.HealerClassTree],
-			Profession = [::Const.Perks.HerbalistProfessionTree],
-			Magic = [::Const.Perks.DruidMagicTree, ::Const.Perks.StavesMagicTree]
-		};
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["PolearmTree", "FistsTree", "SlingTree", "ThrowingTree"],
+			Defense = ["LightArmorTree", "ClothArmorTree"],
+			Traits = ["IntelligentTree", "InspirationalTree", "SturdyTree", "CalmTree"],
+			Enemy = ["BeastTree"],
+			Class = ["HealerClassTree"],
+			Profession = ["HerbalistProfessionTree"],
+			Magic = ["DruidMagicTree", "StavesMagicTree"]
+		});
 	}
 
 	function createPerkTreeBlueprint()

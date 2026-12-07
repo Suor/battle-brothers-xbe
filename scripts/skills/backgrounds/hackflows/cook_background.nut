@@ -65,19 +65,17 @@ this.cook_background <- this.inherit("scripts/skills/backgrounds/character_backg
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[1];
-		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Gathering = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.CleaverTree, ::Const.Perks.DaggerTree, ::Const.Perks.MaceTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.LargeTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CleaverTree", "DaggerTree", "MaceTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["LargeTree", "IndestructibleTree", "CalmTree", "OrganisedTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.ChefProfessionTree],
+			Profession = ["ChefProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

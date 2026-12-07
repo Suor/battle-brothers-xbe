@@ -1,12 +1,13 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// matrix: vanilla, reforged, legends
+// matrix: vanilla, reforged, legends-19, legends-20
 // mods: mod_backgrounds_and_events@dev mod_hooks
 //       reforged: mod_reforged==0.9.3
-//       legends: mod_legends==19.4.23
+//       19: mod_legends==19.4.23
+//       20: mod_legends==20.0.0
 // include: lib/helpers.nut lib/golden.nut
 
 // What XBE's backgrounds and origins give, kept through Legends compat changes.
-// Legends 19.4.23: its tooltip lines and roster tiers, FOUND_BUGS.md XBE-7, XBE-8 and XBE-17.
+// Legends 19.4.23 and 20.0.0: its tooltip lines and roster tiers, FOUND_BUGS.md XBE-7, XBE-8 and XBE-17.
 local tag = @(_bug) ::Tales.factor("legends") ? _bug + ": " : "guard: ";
 
 local function env() {

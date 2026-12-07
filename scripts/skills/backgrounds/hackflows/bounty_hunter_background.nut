@@ -117,20 +117,17 @@ this.bounty_hunter_background <- this.inherit("scripts/skills/backgrounds/charac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.ExpertHunter;
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
+		::XBE.legendsModifiers(this, {Barter = 1, Stash = 1, Injury = 1, Training = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 10;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.CrossbowTree, ::Const.Perks.AxeTree, ::Const.Perks.CleaverTree, ::Const.Perks.DaggerTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.LightArmorTree, ::Const.Perks.MediumArmorTree],
-			Traits = [::Const.Perks.ViciousTree, ::Const.Perks.DeviousTree, ::Const.Perks.FastTree, ::Const.Perks.CalmTree],
-			Enemy = [::Const.Perks.OutlawTree, ::Const.Perks.CivilizationTree],
-			Class = [::Const.Perks.BeastClassTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CrossbowTree", "AxeTree", "CleaverTree", "DaggerTree", "ThrowingTree"],
+			Defense = ["LightArmorTree", "MediumArmorTree"],
+			Traits = ["ViciousTree", "DeviousTree", "FastTree", "CalmTree"],
+			Enemy = ["OutlawTree", "CivilizationTree"],
+			Class = ["BeastClassTree"],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

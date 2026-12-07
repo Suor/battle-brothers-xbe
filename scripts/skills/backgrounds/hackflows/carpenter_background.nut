@@ -66,20 +66,17 @@ this.carpenter_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[2];
-		this.m.Modifiers.Salvage = ::Const.LegendMod.ResourceModifiers.Salvage[1];
-		this.m.Modifiers.ToolConsumption = ::Const.LegendMod.ResourceModifiers.ToolConsumption[1];
+		::XBE.legendsModifiers(this, {Stash = 1, Repair = 2, Salvage = 1, ToolConsumption = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.HammerTree, ::Const.Perks.AxeTree, ::Const.Perks.PolearmTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.LargeTree, ::Const.Perks.SturdyTree, ::Const.Perks.OrganisedTree, ::Const.Perks.IndestructibleTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["HammerTree", "AxeTree", "PolearmTree", "ThrowingTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["LargeTree", "SturdyTree", "OrganisedTree", "IndestructibleTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.WoodworkingProfessionTree, ::Const.Perks.RepairProfessionTree],
+			Profession = ["WoodworkingProfessionTree", "RepairProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

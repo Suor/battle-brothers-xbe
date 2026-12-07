@@ -61,22 +61,19 @@ this.surgeon_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Educated;
-		this.m.Modifiers.Meds = ::Const.LegendMod.ResourceModifiers.Meds[3];
-		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[3];
-		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[3];
-		this.m.Modifiers.MedConsumption = ::Const.LegendMod.ResourceModifiers.MedConsumption[2];
+		::XBE.legendsModifiers(this, {Meds = 3, Healing = 3, Injury = 3, MedConsumption = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Defense = 1;
 		this.m.PerkTreeDynamicMins.Traits = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.CleaverTree, ::Const.Perks.SwordTree, ::Const.Perks.DaggerTree, ::Const.Perks.CrossbowTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.IntelligentTree, ::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree, ::Const.Perks.TrainedTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CleaverTree", "SwordTree", "DaggerTree", "CrossbowTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["IntelligentTree", "CalmTree", "OrganisedTree", "TrainedTree"],
 			Enemy = [],
-			Class = [::Const.Perks.HealerClassTree],
-			Profession = [::Const.Perks.HealerProfessionTree],
+			Class = ["HealerClassTree"],
+			Profession = ["HealerProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

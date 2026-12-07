@@ -72,21 +72,19 @@ this.cartographer_background <- this.inherit("scripts/skills/backgrounds/charact
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Educated;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[3];
-		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
+		::XBE.legendsModifiers(this, {Stash = 1, Scout = 3, Gathering = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Defense = 1;
 		this.m.PerkTreeDynamicMins.Traits = 8;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.PolearmTree, ::Const.Perks.SpearTree, ::Const.Perks.SlingTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.IntelligentTree, ::Const.Perks.OrganisedTree, ::Const.Perks.AgileTree, ::Const.Perks.CalmTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "PolearmTree", "SpearTree", "SlingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["IntelligentTree", "OrganisedTree", "AgileTree", "CalmTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.CaravaneerProfessionTree],
+			Profession = ["CaravaneerProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

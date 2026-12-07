@@ -162,18 +162,16 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.SwordTree, ::Const.Perks.AxeTree, ::Const.Perks.DaggerTree, ::Const.Perks.SpearTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.AgileTree, ::Const.Perks.FastTree, ::Const.Perks.FitTree, ::Const.Perks.ViciousTree, ::Const.Perks.DeviousTree],
-			Enemy = [::Const.Perks.CivilizationTree],
-			Class = [::Const.Perks.BeastClassTree],
+		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Training = 1});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SwordTree", "AxeTree", "DaggerTree", "SpearTree", "ThrowingTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["AgileTree", "FastTree", "FitTree", "ViciousTree", "DeviousTree"],
+			Enemy = ["CivilizationTree"],
+			Class = ["BeastClassTree"],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

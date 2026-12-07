@@ -144,17 +144,17 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[1];
+		::XBE.legendsModifiers(this, {Injury = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.AxeTree, ::Const.Perks.PolearmTree, ::Const.Perks.CleaverTree, ::Const.Perks.MaceTree],
-			Defense = [::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.CalmTree, ::Const.Perks.LargeTree, ::Const.Perks.ViciousTree, ::Const.Perks.SturdyTree],
-			Enemy = [::Const.Perks.OutlawTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["AxeTree", "PolearmTree", "CleaverTree", "MaceTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["CalmTree", "LargeTree", "ViciousTree", "SturdyTree"],
+			Enemy = ["OutlawTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

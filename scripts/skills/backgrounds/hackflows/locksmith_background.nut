@@ -76,20 +76,17 @@ this.locksmith_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
-		this.m.Modifiers.Salvage = ::Const.LegendMod.ResourceModifiers.Salvage[1];
-		this.m.Modifiers.Crafting = ::Const.LegendMod.ResourceModifiers.Crafting[1];
-		this.m.Modifiers.ToolConsumption = ::Const.LegendMod.ResourceModifiers.ToolConsumption[1];
+		::XBE.legendsModifiers(this, {Repair = 1, Salvage = 1, Crafting = 1, ToolConsumption = 1});
 		this.m.PerkTreeDynamicMins.Defense = 1;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.CrossbowTree, ::Const.Perks.HammerTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.DeviousTree, ::Const.Perks.IntelligentTree, ::Const.Perks.FastTree, ::Const.Perks.OrganisedTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "CrossbowTree", "HammerTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree", "LightArmorTree"],
+			Traits = ["DeviousTree", "IntelligentTree", "FastTree", "OrganisedTree"],
 			Enemy = [],
-			Class = [::Const.Perks.ConArtistTree],
-			Profession = [::Const.Perks.RepairProfessionTree],
+			Class = ["ConArtistTree"],
+			Profession = ["RepairProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

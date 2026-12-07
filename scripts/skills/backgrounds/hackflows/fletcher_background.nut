@@ -75,15 +75,15 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
 		this.m.PerkTreeDynamicMins.Defense = 1;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.BowTree, ::Const.Perks.CrossbowTree, ::Const.Perks.ThrowingTree, ::Const.Perks.DaggerTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree, ::Const.Perks.FastTree, ::Const.Perks.AgileTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["BowTree", "CrossbowTree", "ThrowingTree", "DaggerTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["CalmTree", "OrganisedTree", "FastTree", "AgileTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.WoodworkingProfessionTree],
+			Profession = ["WoodworkingProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

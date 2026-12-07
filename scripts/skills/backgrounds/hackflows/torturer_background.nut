@@ -74,18 +74,17 @@ this.torturer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[1];
-		this.m.Modifiers.Injury = ::Const.LegendMod.ResourceModifiers.Injury[2];
+		::XBE.legendsModifiers(this, {Healing = 1, Injury = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.CleaverTree, ::Const.Perks.DaggerTree, ::Const.Perks.FlailTree, ::Const.Perks.MaceTree],
-			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.ViciousTree, ::Const.Perks.LargeTree, ::Const.Perks.CalmTree, ::Const.Perks.DeviousTree],
-			Enemy = [::Const.Perks.CivilizationTree, ::Const.Perks.OutlawTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CleaverTree", "DaggerTree", "FlailTree", "MaceTree"],
+			Defense = ["ClothArmorTree", "LightArmorTree"],
+			Traits = ["ViciousTree", "LargeTree", "CalmTree", "DeviousTree"],
+			Enemy = ["CivilizationTree", "OutlawTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

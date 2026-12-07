@@ -109,17 +109,16 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[2];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.SpearTree, ::Const.Perks.MaceTree, ::Const.Perks.CrossbowTree, ::Const.Perks.ShieldTree, ::Const.Perks.PolearmTree],
-			Defense = [::Const.Perks.MediumArmorTree],
-			Traits = [::Const.Perks.FitTree, ::Const.Perks.SturdyTree, ::Const.Perks.TrainedTree, ::Const.Perks.CalmTree],
-			Enemy = [::Const.Perks.OutlawTree],
+		::XBE.legendsModifiers(this, {Scout = 2, Training = 1});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SpearTree", "MaceTree", "CrossbowTree", "ShieldTree", "PolearmTree"],
+			Defense = ["MediumArmorTree"],
+			Traits = ["FitTree", "SturdyTree", "TrainedTree", "CalmTree"],
+			Enemy = ["OutlawTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

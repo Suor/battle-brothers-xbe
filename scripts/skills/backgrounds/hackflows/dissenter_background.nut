@@ -75,19 +75,18 @@ this.dissenter_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
+		::XBE.legendsModifiers(this, {Barter = 1, Scout = 1});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Defense = 1;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.DaggerTree, ::Const.Perks.PolearmTree, ::Const.Perks.SlingTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.MartyrTree, ::Const.Perks.SturdyTree, ::Const.Perks.IntelligentTree, ::Const.Perks.DeviousTree],
-			Enemy = [::Const.Perks.CivilizationTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "PolearmTree", "SlingTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["MartyrTree", "SturdyTree", "IntelligentTree", "DeviousTree"],
+			Enemy = ["CivilizationTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

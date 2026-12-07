@@ -168,18 +168,17 @@ this.outlander_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Noble;
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[2];
+		::XBE.legendsModifiers(this, {Scout = 1, Training = 2});
 		this.m.PerkTreeDynamicMins.Weapon = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.SwordTree, ::Const.Perks.CleaverTree, ::Const.Perks.SpearTree, ::Const.Perks.BowTree],
-			Defense = [::Const.Perks.LightArmorTree, ::Const.Perks.MediumArmorTree],
-			Traits = [::Const.Perks.FastTree, ::Const.Perks.AgileTree, ::Const.Perks.DeviousTree, ::Const.Perks.InspirationalTree, ::Const.Perks.FitTree],
-			Enemy = [::Const.Perks.CivilizationTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SwordTree", "CleaverTree", "SpearTree", "BowTree"],
+			Defense = ["LightArmorTree", "MediumArmorTree"],
+			Traits = ["FastTree", "AgileTree", "DeviousTree", "InspirationalTree", "FitTree"],
+			Enemy = ["CivilizationTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

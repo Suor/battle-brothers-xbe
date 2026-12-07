@@ -80,20 +80,16 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Ranger;
-		this.m.Modifiers.Ammo = ::Const.LegendMod.ResourceModifiers.Ammo[2];
-		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[1];
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
-		this.m.Modifiers.ToolConsumption = ::Const.LegendMod.ResourceModifiers.ToolConsumption[1];
-		this.m.Modifiers.Fletching = ::Const.LegendMod.ResourceModifiers.Fletching[2];
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.CrossbowTree, ::Const.Perks.BowTree, ::Const.Perks.DaggerTree, ::Const.Perks.HammerTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.CalmTree, ::Const.Perks.OrganisedTree, ::Const.Perks.IntelligentTree, ::Const.Perks.FastTree],
+		::XBE.legendsModifiers(this, {Ammo = 2, Repair = 1, Barter = 1, ToolConsumption = 1, Fletching = 2});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CrossbowTree", "BowTree", "DaggerTree", "HammerTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["CalmTree", "OrganisedTree", "IntelligentTree", "FastTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.RepairProfessionTree, ::Const.Perks.WoodworkingProfessionTree],
+			Profession = ["RepairProfessionTree", "WoodworkingProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

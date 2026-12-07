@@ -90,18 +90,16 @@ this.barkeep_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[1];
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[1];
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.FistsTree, ::Const.Perks.MaceTree, ::Const.Perks.CleaverTree, ::Const.Perks.ThrowingTree],
-			Defense = [::Const.Perks.ClothArmorTree],
-			Traits = [::Const.Perks.LargeTree, ::Const.Perks.SturdyTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.OrganisedTree],
+		::XBE.legendsModifiers(this, {Stash = 1, Barter = 1, Training = 1});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["FistsTree", "MaceTree", "CleaverTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["LargeTree", "SturdyTree", "IndestructibleTree", "OrganisedTree"],
 			Enemy = [],
 			Class = [],
-			Profession = [::Const.Perks.ChefProfessionTree, ::Const.Perks.BarterProfessionTree],
+			Profession = ["ChefProfessionTree", "BarterProfessionTree"],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

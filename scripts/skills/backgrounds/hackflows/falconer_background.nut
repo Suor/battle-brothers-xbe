@@ -123,18 +123,16 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Ranger | ::Const.BackgroundType.ExpertHunter;
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[2];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[3];
-		this.m.Modifiers.Gathering = ::Const.LegendMod.ResourceModifiers.Gather[1];
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.BowTree, ::Const.Perks.DaggerTree, ::Const.Perks.ThrowingTree, ::Const.Perks.SlingTree],
-			Defense = [::Const.Perks.ClothArmorTree, ::Const.Perks.LightArmorTree],
-			Traits = [::Const.Perks.AgileTree, ::Const.Perks.FastTree, ::Const.Perks.CalmTree, ::Const.Perks.DeviousTree],
-			Enemy = [::Const.Perks.BeastTree],
+		::XBE.legendsModifiers(this, {Hunting = 2, Scout = 3, Gathering = 1});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["BowTree", "DaggerTree", "ThrowingTree", "SlingTree"],
+			Defense = ["ClothArmorTree", "LightArmorTree"],
+			Traits = ["AgileTree", "FastTree", "CalmTree", "DeviousTree"],
+			Enemy = ["BeastTree"],
 			Class = [],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

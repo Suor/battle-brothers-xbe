@@ -179,22 +179,18 @@ this.paladin_commander_background <- this.inherit("scripts/skills/backgrounds/ch
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader;
-		this.m.Modifiers.ArmorParts = ::Const.LegendMod.ResourceModifiers.ArmorParts[2];
-		this.m.Modifiers.Repair = ::Const.LegendMod.ResourceModifiers.Repair[2];
-		this.m.Modifiers.Salvage = ::Const.LegendMod.ResourceModifiers.Salvage[1];
-		this.m.Modifiers.ToolConsumption = ::Const.LegendMod.ResourceModifiers.ToolConsumption[1];
-		this.m.Modifiers.Training = ::Const.LegendMod.ResourceModifiers.Training[3];
+		::XBE.legendsModifiers(this, {ArmorParts = 2, Repair = 2, Salvage = 1, ToolConsumption = 1, Training = 3});
 		this.m.PerkTreeDynamicMins.Weapon = 10;
 		this.m.PerkTreeDynamicMins.Traits = 9;
-		this.m.PerkTreeDynamic = {
-			Weapon = [::Const.Perks.SwordTree, ::Const.Perks.HammerTree, ::Const.Perks.MaceTree, ::Const.Perks.FlailTree, ::Const.Perks.ShieldTree],
-			Defense = [::Const.Perks.HeavyArmorTree],
-			Traits = [::Const.Perks.TrainedTree, ::Const.Perks.LargeTree, ::Const.Perks.SturdyTree, ::Const.Perks.FitTree, ::Const.Perks.IndestructibleTree, ::Const.Perks.MartyrTree],
-			Enemy = [::Const.Perks.UndeadTree, ::Const.Perks.OccultTree],
-			Class = [::Const.Perks.FaithClassTree],
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SwordTree", "HammerTree", "MaceTree", "FlailTree", "ShieldTree"],
+			Defense = ["HeavyArmorTree"],
+			Traits = ["TrainedTree", "LargeTree", "SturdyTree", "FitTree", "IndestructibleTree", "MartyrTree"],
+			Enemy = ["UndeadTree", "OccultTree"],
+			Class = ["FaithClassTree"],
 			Profession = [],
 			Magic = []
-		};
+		});
 	}
 
 	function createPerkTreeBlueprint()

@@ -1,14 +1,16 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// matrix: vanilla, reforged, legends
+// matrix: vanilla, reforged, legends-19, legends-20
 // mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
 //       reforged: mod_reforged==0.9.3
-//       legends: mod_legends==19.4.23
+//       19: mod_legends==19.4.23
+//       20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
-// Legends 19.4.23: see FOUND_BUGS.md, XBE-5 to XBE-10, XBE-13, XBE-17 and XBE-21.
+// Legends 19.4.23 and 20.0.0: see FOUND_BUGS.md, XBE-5 to XBE-10, XBE-13, XBE-17 and XBE-21.
 local legends = ::Tales.factor("legends");
 
-local function isXbe(_bg) { return _bg.find("hackflows/") == 0; }
+// Legends 20 lists its own backgrounds as ids, ours stay script names
+local function isXbe(_bg) { return typeof _bg == "string" && _bg.find("hackflows/") == 0; }
 local function countXbe(_list) { local n = 0; foreach (bg in _list) if (isXbe(bg)) n++; return n; }
 
 // A settlement's draft list as its roster update takes it: Legends rebuilds it through getDraftList().
@@ -416,8 +418,12 @@ test("XBE-3: the watchman's scouting widens the company's vision only, kept in a
     t.save("xbe_watchman");
     yield t.load("xbe_watchman");
     t.eq(ratio(), 1.1, "company's vision over vanilla's after load");
-    ::World.Retinue.setFollower(0, ::World.Retinue.getFollower("follower.lookout"));
-    t.eq([::World.Assets.m.VisionRadiusMult, ratio()], [1.25, 1.1], "[vision mult, company's vision over vanilla's] with the lookout");
+    // Legends 20 hides the lookout: its effect went to a profession
+    local lookout = ::World.Retinue.getFollower("follower.lookout");
+    if (lookout.isVisible()) {
+        ::World.Retinue.setFollower(0, lookout);
+        t.eq([::World.Assets.m.VisionRadiusMult, ratio()], [1.25, 1.1], "[vision mult, company's vision over vanilla's] with the lookout");
+    }
     stop();
     t.eq(errors, [], "errors");
 });
@@ -660,7 +666,12 @@ test("hiring: no XBE blacksmith, berserker, herbalist or master archer", {needs 
 });
 
 // Legends' bowyer may be a female Fletcher: she plays our fletcher's events, the male one doesn't.
-local function setGender(_value) { ::Legends.Mod.ModSettings.getSetting("GenderEquality").set(_value, false, false); }
+// Female bros on or off: Legends 19's GenderEquality, Legends 20's FemaleGenderPercent
+local function setGender(_on) {
+    local settings = ::Legends.Mod.ModSettings;
+    if (settings.hasSetting("GenderEquality")) settings.getSetting("GenderEquality").set(_on ? "Enabled" : "Disabled", false, false);
+    else settings.getSetting("FemaleGenderPercent").set(_on ? 25 : 0, false, false);
+}
 foreach (name, spec in {
     fletcher_upgrades_large_quiver_of_arrows = {bros = [["bowyer_background", 4, [], 1]], items = ["ammo/large_quiver_of_arrows"]}
     fletcher_upgrades_large_quiver_of_bolts = {bros = [["bowyer_background", 4, [], 1]], items = ["ammo/large_quiver_of_bolts"]}
@@ -680,20 +691,20 @@ local function bowyer(_gender) {
     bro.m.Level = 4;
     return bro;
 }
-test("XBE-13: a female bowyer keeps her events with GenderEquality turned off, a male one has none", {needs = ["worldgen"]}, function (t) {
+test("XBE-13: a female bowyer keeps her events with female bros turned off, a male one has none", {needs = ["worldgen"]}, function (t) {
     ::World.Assets.getStash().add(::new("scripts/items/ammo/large_quiver_of_arrows"));
     local male = bowyer(0), got = [quiverScore()];
     ::World.getPlayerRoster().remove(male);
     got.push(bowyer(1).getBackground().getName());
     got.push(quiverScore() > 0);
-    setGender("Disabled");
+    setGender(false);
     got.push(quiverScore() > 0);
-    setGender("Enabled");
+    setGender(true);
     t.eq(got, [0, "Background: Fletcher", true, true], "[male score, female's background, she scores, she scores with the setting off]");
 });
 
-// With GenderEquality on Legends' bowyer may be a Fletcher, so ours isn't hired; one asked for alone still is.
-test("XBE-13: hiring: XBE fletcher only with GenderEquality off", function (t) {
+// With female bros on Legends' bowyer may be a Fletcher, so ours isn't hired; one asked for alone still is.
+test("XBE-13: hiring: XBE fletcher only with female bros off", function (t) {
     local function fletchers(_list) {
         local n = 0;
         for (local i = 0; i < 20; i++) {
@@ -705,11 +716,11 @@ test("XBE-13: hiring: XBE fletcher only with GenderEquality off", function (t) {
         return n;
     }
     local both = ["hackflows/fletcher_background", "bowyer_background"], got = [];
-    foreach (value in ["Enabled", "Enabled (Cosmetic)", "Disabled"]) {
-        setGender(value);
-        got.push([value, fletchers(both) > 0, fletchers(["hackflows/fletcher_background"])]);
+    foreach (on in [true, false]) {
+        setGender(on);
+        got.push([on, fletchers(both) > 0, fletchers(["hackflows/fletcher_background"])]);
     }
-    setGender("Enabled");
-    t.eq(got, [["Enabled", false, 20], ["Enabled (Cosmetic)", false, 20], ["Disabled", true, 20]],
-        "[GenderEquality, XBE fletchers drafted with bowyers, XBE fletchers drafted alone of 20]");
+    setGender(true);
+    t.eq(got, [[true, false, 20], [false, true, 20]],
+        "[female bros, XBE fletchers drafted with bowyers, XBE fletchers drafted alone of 20]");
 });

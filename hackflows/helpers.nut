@@ -42,3 +42,36 @@
     return ::XBE.BackgroundIds[_key].find(bg.getID()) != null
         || _key in ::XBE.BackgroundTests && ::XBE.BackgroundTests[_key](bg);
 }
+
+// A background's Legends camp modifiers as Legends 19's levels of ::Const.LegendMod.ResourceModifiers.
+// Legends 20 dropped m.Modifiers: they go to m.XBE_Modifiers, which onUpdate adds as Legends adds its own.
+::XBE.legendsModifiers <- function (_bg, _levels) {
+    local rm = ::Const.LegendMod.ResourceModifiers;
+    if (!("BackgroundModifiers" in ::Legends)) {
+        foreach (key, level in _levels) _bg.m.Modifiers[key] = rm[key == "Gathering" ? "Gather" : key][level];
+        return;
+    }
+    // Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, a level lower, as its hunter's
+    local levels = clone _levels;
+    if ("Barter" in levels) levels.Haggle <- delete levels.Barter;
+    if ("Hunting" in levels) {
+        local level = delete levels.Hunting;
+        levels.Gathering <- ::Math.max("Gathering" in levels ? levels.Gathering : 0, level - 1);
+    }
+    local add = {};
+    foreach (key, level in levels) {
+        local source = key == "Gathering" ? "Gather" : key;
+        if (source in rm && key in ::Const.CharacterProperties.Modifiers) add[key] <- rm[source][level];
+    }
+    _bg.m.XBE_Modifiers <- add;
+}
+
+// Legends perk trees by name, skipping those this Legends version doesn't have
+::XBE.perkTrees <- function (_trees) {
+    local out = {};
+    foreach (category, names in _trees) {
+        out[category] <- [];
+        foreach (name in names) if (name in ::Const.Perks) out[category].push(::Const.Perks[name]);
+    }
+    return out;
+}

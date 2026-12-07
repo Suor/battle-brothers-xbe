@@ -1,9 +1,14 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// mods: mod_legends==19.4.23 mod_backgrounds_and_events@dev mod_hooks
+// matrix: legends-19, legends-20
+// mods: mod_backgrounds_and_events@dev mod_hooks
+//       19: mod_legends==19.4.23
+//       20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
-// Legends 19.4.23: what XBE backgrounds give its camp and background types, FOUND_BUGS.md XBE-9, and their perk
+// Legends 19.4.23 and 20.0.0: what XBE backgrounds give its camp and background types, FOUND_BUGS.md XBE-9, and their perk
 // trees, XBE-20.
+
+local legends19 = ::Tales.factor("19");
 
 // [the background types set, {modifier = level}] for levels above Legends' default 0.
 local function legendsData(_bg) {
@@ -11,7 +16,8 @@ local function legendsData(_bg) {
     foreach (name, bit in ::Const.BackgroundType) if (bit != 0 && _bg.isBackgroundType(bit)) types.push(name);
     types.sort();
     local mods = {};
-    foreach (mod, value in _bg.m.Modifiers) {
+    // Legends 20 has no m.Modifiers: ours go to m.XBE_Modifiers, see ::XBE.legendsModifiers()
+    foreach (mod, value in legends19 ? _bg.m.Modifiers : "XBE_Modifiers" in _bg.m ? _bg.m.XBE_Modifiers : {}) {
         local key = mod == "Gathering" ? "Gather" : mod;
         if (!(key in ::Const.LegendMod.ResourceModifiers)) continue;
         local level = ::Const.LegendMod.ResourceModifiers[key].find(value);
@@ -60,6 +66,16 @@ local expectedTypesAndMods = {
     town_watchman = [["Lowborn"], {Scout = 2, Training = 1}]
 };
 
+// Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, a level lower, as its hunter's
+if (!legends19) foreach (name, data in expectedTypesAndMods) {
+    local mods = data[1];
+    if ("Barter" in mods) mods.Haggle <- delete mods.Barter;
+    if ("Hunting" in mods) {
+        local level = delete mods.Hunting;
+        if (level > 1) mods.Gathering <- ::Math.max("Gathering" in mods ? mods.Gathering : 0, level - 1);
+    }
+}
+
 test("XBE-9: XBE backgrounds' Legends types and camp modifiers", function (t) {
     local farmhandMods = legendsData(::XBET.recruit("farmhand_background").getBackground())[1];
     local got = {};
@@ -74,7 +90,7 @@ test("XBE-9: XBE backgrounds' Legends types and camp modifiers", function (t) {
 });
 
 // expectedTypesAndMods, whole: BackgroundType has no other bits, Modifiers no other changes.
-test("guard: XBE backgrounds' Legends BackgroundType and Modifiers, whole", function (t) {
+if (legends19) test("guard: XBE backgrounds' Legends BackgroundType and Modifiers, whole", function (t) {
     local defaults = ::new("scripts/skills/backgrounds/character_background").m.Modifiers;
     local got = {}, expected = {};
     foreach (path in ::XBET.backgrounds()) {
@@ -90,7 +106,7 @@ test("guard: XBE backgrounds' Legends BackgroundType and Modifiers, whole", func
 });
 
 // The game deep-copies m into each instance: a background writes its own Modifiers, not its class's or a sibling's.
-test("Legends: each background instance has its own m.Modifiers and m.PerkTreeDynamicMins", function (t) {
+if (legends19) test("Legends: each background instance has its own m.Modifiers and m.PerkTreeDynamicMins", function (t) {
     local path = "scripts/skills/backgrounds/hackflows/blacksmith_background";
     local ammo = ::new("scripts/skills/backgrounds/character_background").m.Modifiers.Ammo;
     local a = ::new(path), b = ::new(path), farmhand = ::new("scripts/skills/backgrounds/farmhand_background");
@@ -103,7 +119,16 @@ test("Legends: each background instance has its own m.Modifiers and m.PerkTreeDy
         "PerkTreeDynamicMins.Weapon of [another blacksmith, a farmhand, a blacksmith made after]");
 });
 
-test("XBE-9: an XBE carpenter repairs faster in camp", function (t) {
+// Legends 20 adds a bro's camp modifiers to his properties, which its camp reads
+if (!legends19) test("XBE-9: an XBE carpenter repairs faster in camp", function (t) {
+    local repair = [];
+    foreach (bg in ["hackflows/cartographer_background", "hackflows/carpenter_background"])
+        repair.push(::XBET.recruit(bg).getCurrentProperties().Modifiers.Repair);
+    ::World.getTemporaryRoster().clear();
+    t.eq(repair, [0.0, ::Const.LegendMod.ResourceModifiers.Repair[2]], "Repair of [cartographer, carpenter]");
+});
+
+if (legends19) test("XBE-9: an XBE carpenter repairs faster in camp", function (t) {
     local tent = ::World.Camp.getBuildingByID(::Const.World.CampBuildings.Repair);
     local crafts = [];
     foreach (bg in ["hackflows/cartographer_background", "hackflows/carpenter_background"]) {
@@ -148,6 +173,8 @@ test("XBE's queued functions load after Legends", function (t) {
 
 local categories = {Weapon = "WeaponTrees", Defense = "DefenseTrees", Traits = "TraitsTrees", Enemy = "EnemyTrees",
                     Class = "ClassTrees", Profession = "ProfessionTrees", Magic = "MagicTrees"};
+// Legends 20 has no Enemy and Profession trees
+foreach (cat, list in clone categories) if (!(list in ::Const.Perks)) delete categories[cat];
 local function short(_tree) { return _tree.ID.slice(0, -4); }  // "Tree"
 local function name(_bg) { return _bg.ClassName.slice(0, -11); }  // "_background"
 
@@ -270,6 +297,11 @@ test("XBE-20: XBE backgrounds' Legends perk trees", function (t) {
     ::World.getTemporaryRoster().clear();
     stop();
     t.probe("held trees", drawn);
+    // Trees this Legends version lacks are skipped, see ::XBE.perkTrees()
+    foreach (bg, trees in expected) if (trees != null) foreach (cat, names in clone trees) {
+        local have = names.filter(@(_, n) cat in categories && (n + "Tree") in ::Const.Perks);
+        if (have.len() > 0) trees[cat] = have; else delete trees[cat];
+    }
     t.eq(got, expected, "{background = declared trees}");
     t.eq(lacking, [], "[background, category, perk] declared but not in the built tree");
     t.eq(errors, [], "errors");
