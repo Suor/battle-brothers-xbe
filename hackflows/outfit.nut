@@ -1,12 +1,18 @@
+// Under Legends our artifact naming its base in m.xbe_LegendsBase comes as a layer on it
+local function layered(_item) {
+    if ("Legends" in getroottable() && "xbe_LegendsBase" in _item.m) return ::XBE.artifactOn(_item);
+    return _item;
+}
+
 // Start equipment by vanilla id: under Legends its layered version, as Legends dresses its own backgrounds
 ::XBE.armor <- function (_id) {
-    if ("Legends" in getroottable()) return ::Const.World.Common.pickArmor([[1, _id]]);
-    return ::new("scripts/items/armor/" + _id);
+    if ("Legends" in getroottable() && _id in ::Const.LegendMod.Armors) return ::Const.World.Common.pickArmor([[1, _id]]);
+    return layered(::new("scripts/items/armor/" + _id));
 }
 
 ::XBE.helmet <- function (_id) {
     if ("Legends" in getroottable() && _id in ::Const.LegendMod.Helmets) return ::Const.World.Common.pickHelmet([[1, _id]]);
-    return ::new("scripts/items/helmets/" + _id);
+    return layered(::new("scripts/items/helmets/" + _id));
 }
 
 // Named loot of a lair: under Legends its pick builds the layered ones, as its own lairs do
@@ -36,8 +42,6 @@
 ::XBE.describe <- function (_item, _text) {
     _item.getFlags().set("XBE_Description", _text);
     _item.m.Description = _text;
-    // a Legends layer tells it in the whole armor's tooltip
-    if (::std.Util.isIn("ArmorDescription", _item.m)) _item.m.ArmorDescription = _text;
 }
 
 // The name a stash shows: a Legends layered armor's tells its named layer, its makeName() inherited, so not seen by `in`

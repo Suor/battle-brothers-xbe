@@ -323,10 +323,10 @@ local events = {
                 if (it == null) continue;
                 if (!legends) { if (plain(it.getName()) == name) descs.push([it.getStaminaModifier(), it.m.Description]); continue; }
                 if (::std.Util.isKindOf(it, "legend_armor"))
-                    foreach (u in it.m.Upgrades) if (u != null && u.getName() == name) descs.push([u.getStaminaModifier(), u.m.Description, u.getArmorDescription()]);
+                    foreach (u in it.m.Upgrades) if (u != null && u.getName() == name) descs.push([u.getStaminaModifier(), u.m.Description, u.getArmorDescription() == ::new(::IO.scriptFilenameByHash(u.ClassNameHash)).getArmorDescription()]);
             }
             local text = "A gleaming chestpiece that shimmers brilliantly when worn. The ability to craft armor of this quality was thought to be a lost art, but clearly it is not. It is much lighter than it appears, but provides incredible protection. Truly the work of a master smith!";
-            t.eq(descs, [legends ? [-10, text, text] : [-20, text]], "the masterwork's [fatigue, description] after a load");
+            t.eq(descs, [legends ? [-10, text, true] : [-20, text]], "the masterwork's [fatigue, description, its layer's own line in the armor's] after a load");
         }}
     blacksmith_crafts_masterwork_weapon = {bros = [[m + "blacksmith_background", 8]], day = true, money = 12500, nearTown = smithy,
         check = @(t, d) t.eq([d.money, d.items, d.mood > 0],

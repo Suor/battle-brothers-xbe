@@ -1,5 +1,7 @@
 this.paladin_helmet <- this.inherit("scripts/items/helmets/helmet", {
-	m = {},
+	m = {
+		xbe_LegendsBase = "hood/legend_helmet_chain_hood"  // the Legends base it's a layer on
+	},
 	function create()
 	{
 		this.helmet.create();

@@ -302,6 +302,17 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
 - Fix: `::XBE.describe` keeps the text in the item's flags, which a save keeps, and a hook on `onDeserialize` puts it
   back. Under Legends it goes to the named layer, with the name, also as the line it adds to the whole armor's tooltip.
 
+## XBE-27. Under Legends the paladin's chestplate and helm aren't layered — low under Legends, fixed
+
+- Test: `guard::XBE-27: XBE paladin's chestplate and helm` (vanilla, Reforged, Legends): numbers, effects, tooltip lines,
+  after a load.
+- The Paladin Commander origin equipped vanilla's scripts (`paladin_commander_scenario.nut:55-56` before the fix),
+  which Legends can't take apart or upgrade.
+- Fix: under Legends they are Legends' sets of a gambeson with the chestplate as its plate layer and a mail coif with
+  the helm as its helm layer, to vanilla's 380/−28 and 350/−18; the layer holds vanilla's script and passes it the events; `hackflows/legends.nut` registers them for
+  `::XBE.armor()`/`::XBE.helmet()`. Legends doesn't pass its layers `onMovementFinished`, which the chestplate needs:
+  a hook passes it unless Legends' armor has its own.
+
 ## XBE-28. Under Legends a second Paladin Commander campaign of a session has 9 stash slots less — low under Legends, fixed
 
 - Test: `origins::XBE-28: origin paladin_commander: a second campaign keeps its stash` (Legends 19 and 20).

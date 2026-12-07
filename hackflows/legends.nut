@@ -60,3 +60,87 @@ local function femaleBros() {
         return setStartValuesEx(_backgrounds, _addTraits, _gender, _addEquipment);
     }
 });
+
+// One of our artifacts as a Legends layer: it holds the artifact, shows it and passes it the events
+::XBE.artifactLayer <- function (_base, _artifactBase, _layer) {
+    _layer.m.Inner <- null;
+    // _under: the base it comes on, which the artifact's armor and weight already count
+    _layer.setArtifact <- function (_inner, _under) {
+        this.m.ConditionMax = this.m.Condition = _inner.m.ConditionMax - _under.m.ConditionMax;
+        this.m.StaminaModifier = _inner.m.StaminaModifier - _under.m.StaminaModifier;
+        this.hold(_inner);
+        return this;
+    }
+    _layer.hold <- function (_inner) {
+        this.m.Inner = _inner;
+        foreach (key in ["ID", "Name", "Description", "Value", "ImpactSound", "InventorySound", "Icon"]) this.m[key] = _inner.m[key];
+        this.m.ArmorDescription = _inner.m.Description;
+        this.m.IconLarge = _inner.m.IconLarge != "" ? _inner.m.IconLarge : _inner.m.Icon;
+        this.m.OverlayIcon = this.m.Icon;
+        this.m.OverlayIconLarge = this.m.IconLarge;
+        this.m.ItemType = this.m.ItemType | _inner.m.ItemType & (::Const.Items.ItemType.Named | ::Const.Items.ItemType.Legendary);
+        this.copyLook(_inner);
+        // the layer has the armor and weight, the artifact adds none when passed the events
+        _inner.m.Condition = _inner.m.ConditionMax = 0.0;
+        _inner.m.StaminaModifier = 0;
+    }
+    _layer.artifact <- function () {
+        this.m.Inner.setContainer(this.getContainer());
+        return this.m.Inner;
+    }
+    foreach (name in ["onUpdateProperties", "onBeforeDamageReceived", "onDamageDealt", "onTurnStart", "onMovementFinished",
+                      "onCombatStarted", "onCombatFinished", "onActorDied", "onTotalArmorChanged"]) {
+        _layer[name] <- (@(_name) function (...) {
+            local args = [this];
+            foreach (arg in vargv) args.push(arg);
+            this[_base][_name].acall(args);
+            args[0] = this.artifact();
+            args[0][_name].acall(args);
+        })(name);
+    }
+    // the artifact's own lines, those its plain class doesn't show
+    _layer.artifactTooltip <- function (_result) {
+        local inner = this.artifact(), plain = {};
+        foreach (line in inner[_artifactBase].getTooltip.call(inner)) if ("text" in line) plain[line.text] <- true;
+        foreach (line in inner.getTooltip()) if ("text" in line && !(line.text in plain)) _result.push(line);
+    }
+    _layer.getTooltip <- function () {
+        local result = this[_base].getTooltip();
+        this.artifactTooltip(result);
+        return result;
+    }
+    _layer.onArmorTooltip <- function (_result) {
+        this[_base].onArmorTooltip(_result);
+        this.artifactTooltip(_result);
+    }
+    _layer.onSerialize <- function (_out) {
+        this[_base].onSerialize(_out);
+        _out.writeI32(this.m.Inner.ClassNameHash);
+        this.m.Inner.onSerialize(_out);
+        _out.writeF32(this.m.ConditionMax);
+        _out.writeI16(this.m.StaminaModifier);
+    }
+    _layer.onDeserialize <- function (_in) {
+        this[_base].onDeserialize(_in);
+        local inner = ::new(::IO.scriptFilenameByHash(_in.readI32()));
+        inner.onDeserialize(_in);
+        this.m.ConditionMax = _in.readF32();
+        this.m.StaminaModifier = _in.readI16();
+        this.hold(inner);
+    }
+    return _layer;
+}
+
+// One of our artifacts as Legends' armor or helmet: the plain base it names with the artifact on it as a layer
+::XBE.artifactOn <- function (_item) {
+    local helmet = _item.getSlotType() == ::Const.ItemSlot.Head;
+    local under = ::new("scripts/items/" + (helmet ? "legend_helmets/" : "legend_armor/") + _item.m.xbe_LegendsBase);
+    under.setUpgrade(::new("scripts/hackflows/legends/artifact_" + (helmet ? "helmet" : "armor") + "_layer").setArtifact(_item, under));
+    return under;
+}
+
+// Legends passes its layers an armor's events but the end of a move, which the paladin's chestplate needs
+::mods_hookExactClass("items/legend_armor/legend_armor", function (o) {
+    if (o.rawin("onMovementFinished")) return;
+    o.onMovementFinished <- function () { this.doOnFunction("onMovementFinished"); }
+});

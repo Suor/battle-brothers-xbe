@@ -1,5 +1,7 @@
 this.paladin_chestplate <- this.inherit("scripts/items/armor/armor", {
-	m = {},
+	m = {
+		xbe_LegendsBase = "cloth/legend_armor_gambeson"  // the Legends base it's a layer on
+	},
 	function create()
 	{
 		this.armor.create();

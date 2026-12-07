@@ -52,8 +52,8 @@ this.paladin_commander_scenario <- this.inherit("scripts/scenarios/world/startin
 		items.unequip(items.getItemAtSlot(this.Const.ItemSlot.Head));
 		items.unequip(items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
 		items.unequip(items.getItemAtSlot(this.Const.ItemSlot.Offhand));
-		items.equip(this.new("scripts/items/armor/hackflows/paladin_chestplate"));
-		items.equip(this.new("scripts/items/helmets/hackflows/paladin_helmet"));
+		items.equip(::XBE.armor("hackflows/paladin_chestplate"));
+		items.equip(::XBE.helmet("hackflows/paladin_helmet"));
 		items.equip(this.new("scripts/items/weapons/hackflows/excalibur"));
 
 		this.World.Assets.m.BusinessReputation = 200;

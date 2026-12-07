@@ -96,6 +96,51 @@ test(tag("XBE-24") + "XBE leper's hood", function (t) {
     t.eq([hood.getID(), hood.getVariant()], env() == "legends" ? ["armor.head.legend_helmet_patched_hood", 1] : ["armor.head.hood", 38], "[hood's id, variant]");
 });
 
+// A bro's body and head armor, their paladin parts: under Legends layers
+local function paladinGear(_bro) {
+    local body = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Body), head = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Head);
+    local parts = env() == "legends" ? [body.getUpgrade(::Const.Items.ArmorUpgrades.Plate), head.getUpgrade(::Const.Items.HelmetUpgrades.Helm)] : [body, head];
+    return {body = body, head = head, parts = parts,
+        got = [body.getID(), parts[0].getID(), body.getArmorMax(), body.getStaminaModifier(),
+               head.getID(), parts[1].getID(), head.getArmorMax(), head.getStaminaModifier()]};
+}
+
+local function countMoves(_item) {
+    local count = {n = 0};
+    _item.onMovementFinished = function () { count.n++; };
+    return count;
+}
+
+// Under Legends the paladin's chestplate and helm are layers on a gambeson and a mail coif, to vanilla's numbers and effects.
+test(tag("XBE-27") + "XBE paladin's chestplate and helm", function (t) {
+    local legends = env() == "legends", mental = ::Const.MoraleCheckType.MentalAttack;
+    local bro = ::Tales.hire("hackflows/paladin_commander_background"), id = bro.getID();
+    local resolve = bro.getCurrentProperties().MoraleCheckBraveryMult[mental];
+    ::Tales.equip(bro, ::XBE.armor("hackflows/paladin_chestplate"));
+    ::Tales.equip(bro, ::XBE.helmet("hackflows/paladin_helmet"));
+    local want = legends
+        ? ["legend_armor.body.legend_armor_gambeson", "armor.body.hackflows_paladin_chestplate", 380, -28,
+           "armor.head.legend_helmet_chain_hood", "armor.head.hackflows_paladin_helmet", 350, -18]
+        : ["armor.body.hackflows_paladin_chestplate", "armor.body.hackflows_paladin_chestplate", 380, -28,
+           "armor.head.hackflows_paladin_helmet", "armor.head.hackflows_paladin_helmet", 350, -18];
+    local g = paladinGear(bro);
+    t.eq(g.got, want, "[body, its plate, armor, fatigue, head, its helm, armor, fatigue]");
+    local moved = countMoves(legends ? g.parts[0].m.Inner : g.parts[0]);
+    bro.getItems().onMovementFinished();
+    bro.setMoraleState(::Const.MoraleState.Steady);
+    g.body.onTurnStart();  // as its generic item skill does
+    local special = @(_item, _text) _item.getTooltip().filter(@(_, l) "text" in l && l.text == _text).len();
+    t.eq([moved.n, bro.getMoraleState(), bro.getCurrentProperties().MoraleCheckBraveryMult[mental] / resolve,
+          special(g.body, "Wearer's morale will always be set to Confident at the start of their turn."),
+          special(g.head, "Triples your Resolve if defending against fear and mind control abilities")],
+        [1, ::Const.MoraleState.Confident, 3.0, 1, 1], "[moves told, morale at turn start, resolve mult vs mind, tooltip lines]");
+    t.save("xbe_paladin");
+    yield t.load("xbe_paladin");
+    local loaded = null;
+    foreach (b in ::World.getPlayerRoster().getAll()) if (b.getID() == id) loaded = b;
+    t.eq(paladinGear(loaded).got, want, "the same after a load");
+});
+
 test(tag("XBE-17") + "XBE druid's id", function (t) {
     local id = ::XBET.recruit("hackflows/druid_background").getBackground().getID();
     ::World.getTemporaryRoster().clear();
