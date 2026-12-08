@@ -805,7 +805,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_02.png[/img][M] Amidst the jeering you roar for an explanation. Just then, %hangman% the hangman steps out from behind the tree, brushing his hands and beaming. He speaks. %SPEECH_ON%The boys and I discovered this miserable specimen dragging itself along the ground. Wouldn't do anyone any good to step on the bugger, so we figured we'd have a spot of fun.%SPEECH_OFF%As if in response, the corpse gasps and raises its arms, reaching out as it lets out a snarl choked by the rope tightened around his windpipe. %hangman% laughs. %SPEECH_ON%Look, %otherbro%, I think it wants its papa! Why don't you give him a hug?%SPEECH_OFF%%otherbro% guffaws. %SPEECH_ON%No way the lad can be mine. He's got your massive forehead and cockeye!%SPEECH_OFF%Friendly banter like this passes from brother to brother. Understanding that there is no immediate danger, you return to continue preparing camp."
-        ru = "[img]gfx/ui/events/event_02.png[/img][M] Перекрывая гогот, вы рявкаете, требуя объяснений. Тут из-за дерева выходит %hangman%, палач, отряхивая руки и сияя. Он говорит: %SPEECH_ON%Мы с парнями нашли этого жалкого выродка, он полз себе по земле. Наступить на него — никакого проку, вот мы и решили малость позабавиться.%SPEECH_OFF%Будто в ответ, труп хрипит и вскидывает руки, тянется к ним, рыча сквозь стянутую верёвкой глотку. %hangman% смеётся. %SPEECH_ON%Гляди, %otherbro%, он к папаше просится! Может, обнимешь сынка?%SPEECH_OFF%%otherbro% ржёт. %SPEECH_ON%Да не мой это парень никак. У него твой лобище и косоглазие!%SPEECH_OFF%Подобные шуточки идут от брата к брату. Убедившись, что опасности нет, вы возвращаетесь разбивать лагерь."
+        ru = "[img]gfx/ui/events/event_02.png[/img][M] Перекрывая гогот, вы рявкаете, требуя объяснений. Тут из-за дерева выходит %hangman%, вешатель, отряхивая руки и сияя. Он говорит: %SPEECH_ON%Мы с парнями нашли этого жалкого выродка, он полз себе по земле. Наступить на него — никакого проку, вот мы и решили малость позабавиться.%SPEECH_OFF%Будто в ответ, труп хрипит и вскидывает руки, тянется к ним, рыча сквозь стянутую верёвкой глотку. %hangman% смеётся. %SPEECH_ON%Гляди, %otherbro%, он к папаше просится! Может, обнимешь сынка?%SPEECH_OFF%%otherbro% ржёт. %SPEECH_ON%Да не мой это парень никак. У него твой лобище и косоглазие!%SPEECH_OFF%Подобные шуточки идут от брата к брату. Убедившись, что опасности нет, вы возвращаетесь разбивать лагерь."
     }
     {
         en = "That's definitely one way to relieve stress..."
@@ -820,11 +820,11 @@ local pairs = [
     // FILE: scripts/events/events/hackflows/hangman_vs_criminal_event.nut
     {
         en = "[img]gfx/ui/events/event_26.png[/img][M] After a long day of marching, your men are gathered around the campfire, sharing stories about their past. Soon it is %hangman% the hangman's turn to speak and he simply shrugs. %SPEECH_ON%Not much to say, boys. When I was young our village had a serial rapist. We caught the fucker and had him strung up. Vigilante justice and all that. I had the honor of doinging the stringing...guess folks liked how I did it because soon enough I was doing it for crowns. At some point we even set up a platform with a trapdoor and everything!%SPEECH_OFF%"
-        ru = "[img]gfx/ui/events/event_26.png[/img][M] После долгого дневного перехода люди собрались у костра и травят байки о прошлом. Вскоре черёд говорить доходит до %hangman%, палача, и тот лишь пожимает плечами. %SPEECH_ON%Да рассказывать особо нечего, парни. Когда я был молод, у нас в деревне завёлся насильник. Поймали мы гада и вздёрнули. Самосуд, все дела. Мне выпала честь вязать петлю... видать, народу понравилось, как я это сделал, потому что вскоре я стал делать это за кроны. Дошло до того, что мы и помост с люком соорудили, всё как положено!%SPEECH_OFF%"
+        ru = "[img]gfx/ui/events/event_26.png[/img][M] После долгого дневного перехода люди собрались у костра и травят байки о прошлом. Вскоре черёд говорить доходит до %hangman%, вешателя, и тот лишь пожимает плечами. %SPEECH_ON%Да рассказывать особо нечего, парни. Когда я был молод, у нас в деревне завёлся насильник. Поймали мы гада и вздёрнули. Самосуд, все дела. Мне выпала честь вязать петлю... видать, народу понравилось, как я это сделал, потому что вскоре я стал делать это за кроны. Дошло до того, что мы и помост с люком соорудили, всё как положено!%SPEECH_OFF%"
     }
     {
         en = "[img]gfx/ui/events/event_26.png[/img][M] The other men laugh and guffaw at the absurdity of it all. %hangman% points at %criminal% and continues. %SPEECH_ON%I really did hate that first fucker I executed. But truth is, over the years, it just became a way to keep food on the table. I've pulled the lever on murderers, petty thieves, and captured bandits. Seen the end of graverobbers, poachers, and deserters. Even silenced peasants that spoke up a little too much about the local lords.%SPEECH_OFF%The laughter and mirth stops and a silence falls over the campfire. %hangman% stares at %criminal% with steely eyes, before cracking a smile. %SPEECH_ON%Even as I cut their lives short, I felt nothing like the rush of that first hangin'. I was living an empty life. That's the reason why I'm here. That job was a load of horse shite. It's way more invigoratin' to fight and bleed alongside fuckers like you.%SPEECH_OFF%At this, %criminal% lifts his finger and points back at the hangman. %SPEECH_ON%Same to you, you fuckin' weirdo! Men like us fear the noose, not the man behind it. Crowns are crowns.%SPEECH_OFF%The atmosphere brightens and if anything becomes more positive than before. You get the feeling that this exchange has improved the morale of the men somewhat."
-        ru = "[img]gfx/ui/events/event_26.png[/img][M] Остальные хохочут над нелепостью всей этой истории. %hangman% указывает на %criminal% и продолжает. %SPEECH_ON%Того первого гада я и правда ненавидел. Но по правде, с годами это стало просто способом класть еду на стол. Я дёргал рычаг под убийцами, мелкими воришками и пойманными разбойниками. Провожал на тот свет гробокопателей, браконьеров и дезертиров. Даже затыкал крестьян, которые слишком много болтали про местных господ.%SPEECH_OFF%Смех и веселье стихают, у костра повисает тишина. %hangman% смотрит на %criminal% стальным взглядом, а потом усмехается. %SPEECH_ON%Сколько я ни обрывал чужих жизней, того трепета, что в первый раз, больше не было. Жизнь моя стала пустой. Потому я и здесь. Та работёнка — дерьмо собачье. Куда веселее драться и истекать кровью бок о бок с такими ублюдками, как вы.%SPEECH_OFF%На это %criminal% поднимает палец и тычет в палача. %SPEECH_ON%И тебе того же, чудила! Такие, как мы, боятся петли, а не того, кто её вяжет. Кроны есть кроны.%SPEECH_OFF%Настроение у костра проясняется и становится даже лучше прежнего. У вас есть чувство, что этот разговор изрядно поднял людям дух."
+        ru = "[img]gfx/ui/events/event_26.png[/img][M] Остальные хохочут над нелепостью всей этой истории. %hangman% указывает на %criminal% и продолжает. %SPEECH_ON%Того первого гада я и правда ненавидел. Но по правде, с годами это стало просто способом класть еду на стол. Я дёргал рычаг под убийцами, мелкими воришками и пойманными разбойниками. Провожал на тот свет гробокопателей, браконьеров и дезертиров. Даже затыкал крестьян, которые слишком много болтали про местных господ.%SPEECH_OFF%Смех и веселье стихают, у костра повисает тишина. %hangman% смотрит на %criminal% стальным взглядом, а потом усмехается. %SPEECH_ON%Сколько я ни обрывал чужих жизней, того трепета, что в первый раз, больше не было. Жизнь моя стала пустой. Потому я и здесь. Та работёнка — дерьмо собачье. Куда веселее драться и истекать кровью бок о бок с такими ублюдками, как вы.%SPEECH_OFF%На это %criminal% поднимает палец и тычет в вешателя. %SPEECH_ON%И тебе того же, чудила! Такие, как мы, боятся петли, а не того, кто её вяжет. Кроны есть кроны.%SPEECH_OFF%Настроение у костра проясняется и становится даже лучше прежнего. У вас есть чувство, что этот разговор изрядно поднял людям дух."
     }
     {
         en = "All's well that ends well."
@@ -832,7 +832,7 @@ local pairs = [
     }
     {
         en = "Heard a positive exchange between a hangman brother and another brother"
-        ru = "Слышал добрый разговор палача с другим братом"
+        ru = "Слышал добрый разговор вешателя с другим братом"
     }
     // en = "criminal"
     // FILE: scripts/events/events/hackflows/herbalist_cures_ailing_event.nut
@@ -911,7 +911,7 @@ local pairs = [
     // FILE: scripts/events/events/hackflows/historian_and_cartographer_pinpoint_famed_event.nut
     {
         en = "[img]gfx/ui/events/event_45.png[/img][M] You are in the middle of taking inventory when %cartographer% the cartographer and %historian% the historian both rush in and simultaneously begin chattering excitedly. You roar at them to get a grip and the two abruptly fall silent and look at each other. After a brief pause, %historian% speaks up. %SPEECH_ON%Sir, we have something quite important to report to you. I have been keeping tabs on rumors of named items and combining what I've heard with my personal knowledge and study materials. It was mostly for some idle fun...it certainly beats conversation with most of the brutes in the %companyname%. I didn't expect anything to come of it, until I got to talking with %cartographer% here...%SPEECH_OFF%"
-        ru = "[img]gfx/ui/events/event_45.png[/img][M] Вы как раз пересчитываете припасы, когда врываются %cartographer%, картограф, и %historian%, историк, и наперебой начинают что-то возбуждённо тараторить. Вы рявкаете, чтобы они взяли себя в руки; оба резко умолкают и переглядываются. Помолчав, %historian% начинает: %SPEECH_ON%Сударь, у нас для вас весьма важное известие. Я собирал слухи об именных вещах и сверял услышанное со своими познаниями и записями. Больше от скуки... всё лучше, чем беседовать с большинством увальней из %companyname%. Я и не ждал, что из этого что-то выйдет, пока не разговорился вот с %cartographer%...%SPEECH_OFF%"
+        ru = "[img]gfx/ui/events/event_45.png[/img][M] Вы как раз пересчитываете припасы, когда врываются %cartographer%, картограф, и %historian%, летописец, и наперебой начинают что-то возбуждённо тараторить. Вы рявкаете, чтобы они взяли себя в руки; оба резко умолкают и переглядываются. Помолчав, %historian% начинает: %SPEECH_ON%Сударь, у нас для вас весьма важное известие. Я собирал слухи об именных вещах и сверял услышанное со своими познаниями и записями. Больше от скуки... всё лучше, чем беседовать с большинством увальней из %companyname%. Я и не ждал, что из этого что-то выйдет, пока не разговорился вот с %cartographer%...%SPEECH_OFF%"
     }
     {
         en = "Get to the point."
@@ -919,7 +919,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_45.png[/img][M] The historian continues. %SPEECH_ON%The mapmaker here has also been keeping notes of landmarks and locations to identify some places of interest for us. The two of us are almost certain that there is something around here housing a famous item.%SPEECH_OFF% The cartographer unfurls a map and the historian jabs a finger to a spot. %SPEECH_ON%It could be anything; a piece of armor, a weapon, maybe even a shield or helm. Sadly my information lacks a proper description of what the item is. I'd stake fifty days of wages that if we cleared the area we would find something incredible though!%SPEECH_OFF% The two men grin broadly. As you examine their papers you muse that obtaining famous items would certainly go far towards boosting the strength and renown of %companyname%."
-        ru = "[img]gfx/ui/events/event_45.png[/img][M] Историк продолжает. %SPEECH_ON%Наш картограф тоже отмечал приметные места и урочища, выискивая для нас кое-что любопытное. Мы оба почти уверены: где-то здесь хранится именная вещь.%SPEECH_OFF% Картограф разворачивает карту, а историк тычет пальцем в точку. %SPEECH_ON%Это может быть что угодно: доспех, оружие, а то и щит или шлем. Увы, толкового описания у меня нет. Но я поставлю жалованье за пятьдесят дней, что, зачистив это место, мы найдём нечто невероятное!%SPEECH_OFF% Оба широко улыбаются. Разглядывая их бумаги, вы прикидываете, что именные вещи изрядно прибавили бы %companyname% и силы, и славы."
+        ru = "[img]gfx/ui/events/event_45.png[/img][M] Летописец продолжает. %SPEECH_ON%Наш картограф тоже отмечал приметные места и урочища, выискивая для нас кое-что любопытное. Мы оба почти уверены: где-то здесь хранится именная вещь.%SPEECH_OFF% Картограф разворачивает карту, а летописец тычет пальцем в точку. %SPEECH_ON%Это может быть что угодно: доспех, оружие, а то и щит или шлем. Увы, толкового описания у меня нет. Но я поставлю жалованье за пятьдесят дней, что, зачистив это место, мы найдём нечто невероятное!%SPEECH_OFF% Оба широко улыбаются. Разглядывая их бумаги, вы прикидываете, что именные вещи изрядно прибавили бы %companyname% и силы, и славы."
     }
     {
         en = "What are we waiting for? We go grab it!"
@@ -933,7 +933,7 @@ local pairs = [
     }
     {
         en = "Your historian has tracked down some kind of famed item to this location"
-        ru = "Ваш историк отследил, что здесь хранится какая-то именная вещь"
+        ru = "Ваш летописец отследил, что здесь хранится какая-то именная вещь"
     }
     // en = "historian"
     // FILE: scripts/events/events/hackflows/lancer_gae_buidhe_event.nut
@@ -1172,7 +1172,7 @@ local pairs = [
     // FILE: scripts/events/events/hackflows/scenario/treasure_hunters_intro_event.nut
     {
         en = "[img]gfx/ui/events/event_04.png[/img][M] You and your current companions have been a squad of treasure hunters for the past few years. Many capable and adventurous spirits have come and gone, either to peaceful retirements with their spoils or to unfortunate ends during the team's various escapades. \n\nAfter a particuarly risky and profitable endeavor, most of the squad was either killed or left with enough treasure to last for their entire lives. As they split off to go their separate ways, the spirit of adventure still remains in the four of you; the historian, the cartographer, the falconer, and of course, yourself. You decide to continue searching for treasure using your established system, but also seek glory as a mercenary company. After all, what is the point of adventuring if no one else hears of your exploits?"
-        ru = "[img]gfx/ui/events/event_04.png[/img][M] Вы и ваши нынешние спутники уже несколько лет промышляете охотой за сокровищами. Немало умелых и лихих людей прошло через вашу ватагу: одни ушли на покой с добычей, другие сгинули в очередной вылазке. \n\nПосле особенно опасного и прибыльного дела большая часть отряда либо полегла, либо разжилась добром на всю оставшуюся жизнь. Они разошлись каждый своей дорогой, но в вас четверых — историке, картографе, сокольничем и, само собой, в вас самом — тяга к приключениям не угасла. Вы решаете и дальше искать сокровища по заведённому у вас порядку, но заодно добыть славу наёмного отряда. В конце концов, что толку от приключений, если о них никто не услышит?"
+        ru = "[img]gfx/ui/events/event_04.png[/img][M] Вы и ваши нынешние спутники уже несколько лет промышляете охотой за сокровищами. Немало умелых и лихих людей прошло через вашу ватагу: одни ушли на покой с добычей, другие сгинули в очередной вылазке. \n\nПосле особенно опасного и прибыльного дела большая часть отряда либо полегла, либо разжилась добром на всю оставшуюся жизнь. Они разошлись каждый своей дорогой, но в вас четверых — летописце, картографе, сокольничем и, само собой, в вас самом — тяга к приключениям не угасла. Вы решаете и дальше искать сокровища по заведённому у вас порядку, но заодно добыть славу наёмного отряда. В конце концов, что толку от приключений, если о них никто не услышит?"
     }
     {
         en = "For treasure and glory!"
@@ -1285,7 +1285,7 @@ local pairs = [
     // FILE: scripts/events/events/hackflows/torturer_bestows_bloodthirsty_event.nut
     {
         en = "[img]gfx/ui/events/event_81.png[/img][M] You didn't expect it when %torturer% the torturer joined the company, but it turns out the man is actually quite the talkative type. Evidently chatting genially with his victims was one of %torturer%'s unorthodox ways of keeping the job fresh.\n\n Now the chatterbox is sharing tales of pulling fingernails, breaking bones, and slicing flesh as if he were a drifter describing encounters with passersby on the road. Amazingly enough, the man has garnered somewhat of a fan club, with %otherbro1%, %otherbro2%, and %otherbro3% listening in with growing malicious glee. It seems that your comrades have gotten much more bloodthirsty as of late. You hope that their increased predilection for brutality will translate to fiercer and more efficient combat out on the battlefield."
-        ru = "[img]gfx/ui/events/event_81.png[/img][M] Когда %torturer%, палач-заплечник, пришёл в отряд, вы такого не ждали, но человек оказался изрядно словоохотливым. Судя по всему, добродушная болтовня с жертвами была одним из тех необычных способов, какими %torturer% не давал работе наскучить.\n\n Теперь этот говорун травит байки о вырванных ногтях, переломанных костях и вспоротой плоти так, будто он бродяга, вспоминающий встречных на дороге. И, что удивительно, у него завелись поклонники: %otherbro1%, %otherbro2% и %otherbro3% слушают со всё большим злорадным удовольствием. Похоже, ваши товарищи в последнее время стали куда кровожаднее. Остаётся надеяться, что их тяга к зверству обернётся на поле боя большей яростью и толком."
+        ru = "[img]gfx/ui/events/event_81.png[/img][M] Когда %torturer%, истязатель, пришёл в отряд, вы такого не ждали, но человек оказался изрядно словоохотливым. Судя по всему, добродушная болтовня с жертвами была одним из тех необычных способов, какими %torturer% не давал работе наскучить.\n\n Теперь этот говорун травит байки о вырванных ногтях, переломанных костях и вспоротой плоти так, будто он бродяга, вспоминающий встречных на дороге. И, что удивительно, у него завелись поклонники: %otherbro1%, %otherbro2% и %otherbro3% слушают со всё большим злорадным удовольствием. Похоже, ваши товарищи в последнее время стали куда кровожаднее. Остаётся надеяться, что их тяга к зверству обернётся на поле боя большей яростью и толком."
     }
     {
         en = "Looks like our outfit just got a lot more bloodthirsty."
@@ -1418,11 +1418,11 @@ local pairs = [
     }
     {
         en = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he'd wasted all his money and he laughed. He said he'd purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two."
-        ru = ""
+        ru = "Устав от постоянных сражений, %name%, бывший попрошайка, ушёл из отряда \'%companyname%\'. Вам известно, что он заработал приличное состояние в отряде наёмников, однако, буквально недавно вы видели, как он вновь просил милостыню. Вы поинтересовались, не спустил ли он все деньги, в ответ на что он рассмеялся и рассказал, что купил землю и всё у него отлично. Затем он протянул к вам жестянку и попросил монетку. Вы дали ему две."
     }
     {
         en = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger."
-        ru = ""
+        ru = "Жизнь бойца тяжела, и %name%, бывший попрошайка, счёл нужным отойти от неё, прежде чем она сведёт его в могилу. К сожалению, он вновь стал попрошайничать. Говорят, что какой-то дворянин очистил город от сброда и отправил их маршем на север, несмотря на то, что была зима. Замёрзший и голодный, %name% умер на обочине дороги, с примёрзшей к пальцу жестяной кружкой."
     }
     {
         en = "the Arbalester"
@@ -1442,7 +1442,7 @@ local pairs = [
     }
     {
         en = "{%name%'s father was a bowyer of significant repute, as far as lowly bowmakers could go. In his youth, %name% never doubted that one day he would take up the craft to continue the family's legacy. Sadly, this future was not be. His father was brutally murdered by a nobleman, who upon discovering the superior quality of his order, sought to keep a similar weapon out of his enemy's hands. Seeking revenge, %name% took up the crossbow, swearing an oath that one day he would humiliate the offender by ending him with a crossbow bolt between the eyes. He returns your gaze with a fiery expression, stating that he would never fulfill this aim by keeping watch atop fortress battlements. You silently agree.}"
-        ru = "{Отец %name% был известным мастером-лучником, насколько вообще могли быть известны простые изготовители луков. В юности %name% не сомневался, что однажды продолжит семейное дело. Увы, этому не суждено было сбыться. Его отца жестоко убил дворянин, который, обнаружив превосходное качество своего заказа, решил не допустить появления подобного оружия у врагов. Жаждая мести, %name% взял в руки арбалет, поклявшись однажды унизить обидчика, всадив ему болт между глаз. Он смотрит на тебя пылающим взором, заявляя, что никогда не достигнет этой цели, сторожа на крепостных стенах. Ты молча соглашаешься.}"
+        ru = "{Отец %name% был известным мастером по изготовлению луков, насколько вообще может прославиться простой ремесленник. В юности %name% не сомневался, что однажды продолжит семейное дело. Увы, этому не суждено было сбыться. Его отца жестоко убил дворянин, который, обнаружив превосходное качество своего заказа, решил не допустить появления подобного оружия у врагов. Жаждая мести, %name% взял в руки арбалет, поклявшись однажды унизить обидчика, всадив ему болт между глаз. Он смотрит на вас пылающим взором, заявляя, что никогда не достигнет этой цели, сторожа на крепостных стенах. Вы молча соглашаетесь.}"
     }
     // FILE: scripts/skills/backgrounds/hackflows/atilliator_background.nut
     {
@@ -1451,15 +1451,15 @@ local pairs = [
     }
     {
         en = "Atilliators tend to have some knowledge about how to use the ranged weaponry they used to craft."
-        ru = ""
+        ru = "Оружейники кое-что смыслят в стрелковом оружии, которое когда-то мастерили."
     }
     {
         en = "While at a jousting tournament, a young boy was using an oddly shaped, yet perfectly crafted bow. His aiming hand was shaky, yet the arrows did not wobble upon being loosed. After he won the competition, you inquired about where the boy had gotten such an incredible bow. He stated that a bowyer by the name of %name% had crafted it. Apparently, he's known for making the finest bows in all the land!"
-        ru = ""
+        ru = "Во время рыцарского турнира вы увидели юнца, стрелявшего из лука очень странной формы, но между тем превосходного качества. Наконечники замерших на натянутой тетиве стрел постоянно гуляли из стороны в сторону, но в итоге все они летели прямо в яблочко. После того, как он выиграл соревнование стрелков, вы полюбопытствовали, где же он взял этот потрясающий лук. Он сказал, что его изготовил мастер %name%. И верно, слава о его превосходных луках разлетелась по всей земле!"
     }
     {
         en = "After you left the %companyname%, you sent a letter inquiring about the status of %name% the bowyer. You got word that he had discovered a way to craft the finest bow possible and, instead of giving this secret to the company, he departed to start his own business. He did not get far: whatever he had learned about his trade died with him on a muddy road out {north | south | west | east} of here, his body ironically skewered with what is said to have been a dozen arrows."
-        ru = ""
+        ru = "После того, как вы покинули отряд \'%companyname%\', вы отправили письмо с указанным на нём адресатом \'%name%\', чтобы узнать о состоянии дел мастера. В ответ вы получили весть о том, что он нашёл способ изготовить по-настоящему совершенный лук и, вместо того, чтобы поделиться секретом с отрядом, он ушёл от своих товарищей, чтобы основать своё дело. Но далеко он не ушёл: его секрет умер вместе с ним прямо на грязной дороге. {к северу | к югу | к западу | к востоку} отсюда, его тело по иронии судьбы было прошито по меньшей мере дюжиной стрел."
     }
     {
         en = "the Crossbow Crafter"
@@ -1492,7 +1492,7 @@ local pairs = [
     }
     {
         en = "the Bartender"
-        ru = "Бармен"
+        ru = "Кабатчик"
     }
     {
         en = "the Barkeep"
@@ -1599,11 +1599,11 @@ local pairs = [
     }
     {
         en = "the Metalworker"
-        ru = "Слесарь"
+        ru = "Жестянщик"
     }
     {
         en = "the Forgemaster"
-        ru = "Штамповщик"
+        ru = "Мастер горна"
     }
     {
         en = "the Swordmaker"
@@ -1689,7 +1689,7 @@ local pairs = [
     }
     {
         en = "{The illegitimate son of a hedge knight, %name% was disowned by his father early in life for failing to inherit his 'killer's disposition'. What %name% did inherit, however, was his father's towering physical build. He attracted the attention of a local lord after hearing news of a bear of a man singlehandedly repelling a bandit attack, and was hired on as a personal bodyguard. %name% served him faithfully for many years, until the lord eventually passed peacefully of old age. Because the lord lacked an heir, the succession struggle was messy, and soon %name% turned to mercenary work, in search of other great men to shield from evil.}"
-        ru = "{Будучи незаконным сыном странствующего рыцаря, %name% был рано отвергнут отцом за то, что не унаследовал его 'убийственный нрав'. Зато %name% унаследовал богатырское телосложение отца. Он привлёк внимание местного лорда, когда тот прослышал о медведе-человеке, в одиночку отбившем нападение бандитов. Лорд нанял его личным телохранителем. %name% верно служил ему долгие годы, пока тот не скончался мирно от старости. Поскольку у лорда не было наследника, борьба за престол вышла грязной, и вскоре %name% подался в наёмники, в поисках других великих людей, которых можно защищать от зла.}"
+        ru = "{Будучи незаконным сыном межевого рыцаря, %name% был рано отвергнут отцом за то, что не унаследовал его 'убийственный нрав'. Зато %name% унаследовал богатырское телосложение отца. Он привлёк внимание местного лорда, когда тот прослышал о медведе-человеке, в одиночку отбившем нападение бандитов. Лорд нанял его личным телохранителем. %name% верно служил ему долгие годы, пока тот не скончался мирно от старости. Поскольку у лорда не было наследника, борьба за престол вышла грязной, и вскоре %name% подался в наёмники, в поисках других великих людей, которых можно защищать от зла.}"
     }
     // FILE: scripts/skills/backgrounds/hackflows/bounty_hunter_background.nut
     {
@@ -1738,7 +1738,7 @@ local pairs = [
     }
     {
         en = "{%name%'s past is a mystery, as even those that have worked with him the past have seldom heard more than a few sentences unrelated to the task at hand. What is abundantly clear though, is that just as beast slayers specialize in eliminating the monstrosities of the world, so too does %name% the bounty hunter hunt monstrosities, specializing particularly in those that hide behind the mask of man. His line of work is already quite similar to a mercenary's; forking over the coin for a man like %name% would certainly be worthwhile for any reputable outfit.}"
-        ru = "{О прошлом %name% ничего не известно - даже те, кто работал с ним бок о бок, слышали от него лишь пару фраз о текущем деле. Ясно одно: как истребители чудовищ специализируются на уничтожении монстров, так и %name% охотится за извергами, что прячутся под маской человека. Его ремесло мало чем отличается от работы наемника - такой человек, как %name%, определенно станет ценным приобретением для любой уважающей себя компании.}"
+        ru = "{О прошлом %name% ничего не известно - даже те, кто работал с ним бок о бок, слышали от него лишь пару фраз о текущем деле. Ясно одно: как зверобои специализируются на уничтожении монстров, так и %name% охотится за извергами, что прячутся под маской человека. Его ремесло мало чем отличается от работы наёмника - такой человек, как %name%, определённо станет ценным приобретением для любого уважающего себя отряда.}"
     }
     // FILE: scripts/skills/backgrounds/hackflows/carpenter_background.nut
     {
@@ -1759,7 +1759,7 @@ local pairs = [
     }
     {
         en = "the Woodworker"
-        ru = "Деревщик"
+        ru = "Древодел"
     }
     {
         en = "{From humble beginnings was raised a humble man. %name% the carpenter lived simply, taking up the fine work that his father and his grandfather had before. He and his older brother had made a great team. His brother had a much stronger build, and so chopped the wood that %name% would then cut into workable construction materials. One day %name%'s brother ventured into the forests to chop wood, but never returned in the evening. %name%, seeking answers, small in stature but not in bravery, now seeks to solve the mystery of his older brother once and for all.}"
@@ -1772,7 +1772,7 @@ local pairs = [
     }
     {
         en = "Cartographers specialize in the creation of accurate maps. Unlike historians, they have modest experience outdoors from their time spent travelling with supply caravans to map the landscape."
-        ru = "Картографы специализируются на создании точных карт. В отличие от историков, они имеют некоторый опыт походной жизни, полученный во время путешествий с торговыми караванами для составления карт местности."
+        ru = "Картографы специализируются на создании точных карт. В отличие от летописцев, они имеют некоторый опыт походной жизни, полученный во время путешествий с торговыми караванами для составления карт местности."
     }
     {
         en = "the Studious"
@@ -1809,11 +1809,11 @@ local pairs = [
     }
     {
         en = "A man like %name% would always find a way. The hedge knight eventually, if not inevitably, left the company and set out on his own. Unlike many other brothers, he did not spend his crowns on land or ladders with which to climb the noble life. Instead, he bought himself the finest war horses and the talents of armorers. The behemoth of a man rode from one jousting tournament to the next, winning them all with ease. He's still at it to this day, and you think he won't stop until he's dead. The hedge knight simply knows no other life."
-        ru = ""
+        ru = "Такой человек, как %name%, всегда следует собственному пути. Спустя некоторое время, и это было неизбежно, он оставил отряд и продолжил своё одинокое странствие. Мирная жизнь землевладельца и дворянский титул не привлекали его. Все средства он вложил в великолепных боевых скакунов и таланты оружейников. Человек-гора, облачённый в сияющие доспехи, он странствует по миру, от турнира к турниру, выигрывая все их с лёгкостью. И, похоже, одна лишь смерть сможет уложить его в пыль ристалища. Межевой рыцарь не ведает иной жизни."
     }
     {
         en = "%name% the hedge knight eventually left the company. He traveled the lands, returning to his favorite past time of jousting, which was really a cover for his real favorite past time of lancing men off horses in a shower of splinters and glory. At some point, he was ordered to 'throw' a match against a pitiful and gangly prince to earn the nobleman some prestige. Instead, the hedge knight drove his lance through the man's skull. Furious, the lord of the land ordered the hedge knight killed. They say over a hundred soldiers took to his home and only half returned alive."
-        ru = ""
+        ru = "%name%, межевой рыцарь, покинул отряд, вернувшись к славным полям ристалищ. Треск дерева и скрежет стали, поверженный соперник, рёв толпы и он, в ореоле щепок и славы - вот истинная страсть этого человека. Однажды ему приказали уступить какому-то жалкому, неуклюжему принцу, дабы заработать тому толику славы. Копьё, направленное недрогнувшей рукой, пробило череп несчастного. В ярости, местный лорд приказал убить непокорного рыцаря. Поговаривают, сотня солдат набросилась на него, и только половина из них вернулась живыми."
     }
     {
         en = "the Legendary"
@@ -1882,11 +1882,11 @@ local pairs = [
     }
     {
         en = "the Shoemender"
-        ru = "Ремонт обуви"
+        ru = "Чеботарь"
     }
     {
         en = "the Cordwainer"
-        ru = "Шнур"
+        ru = "Обувщик"
     }
     {
         en = "Bootsmith"
@@ -1907,7 +1907,7 @@ local pairs = [
     }
     {
         en = "Con artists make their living by swindling other folks. Those astute enough to realize when they are pressing their luck often turn to mercenary work to begin anew."
-        ru = "Мошенники зарабатывают на обмане других людей. Те из них, кто достаточно смышлен, чтобы понять, когда пора делать ноги, часто подаются в наемники, чтобы начать всё с чистого листа."
+        ru = "Мошенники зарабатывают на обмане других людей. Те из них, кто достаточно смышлен, чтобы понять, когда пора делать ноги, часто подаются в наёмники, чтобы начать всё с чистого листа."
     }
     {
         en = "the Con Artist"
@@ -1943,7 +1943,7 @@ local pairs = [
     }
     {
         en = "{%name% the con artist eyes you nervously as you approach. Before you can a word out he exclaims that he doesn't owe you any money and that any purchases made were final. As it turns out, the scammer has been on the run for so long and from so many people that for a moment you begin to wonder if he really DOES owe you cash. He has a dangerous, desperate look in his eyes, and is undoubtedly looking for a mercenary crew for some protection. You know little else of his background, but what else is even relevant to know?"
-        ru = "{%name% нервно смотрит на вас, когда вы подходите. Не дав вам и слова сказать, он восклицает, что ничего вам не должен, и все сделки окончательны. Похоже, аферист так долго бегал от стольких людей, что на миг вы сами задумались — а может, он и правда вам что-то должен? В его глазах читается опасное отчаяние, и он явно ищет наемников для защиты. О его прошлом вы знаете мало, но разве это имеет значение?"
+        ru = "{%name% нервно смотрит на вас, когда вы подходите. Не дав вам и слова сказать, он восклицает, что ничего вам не должен, и все сделки окончательны. Похоже, аферист так долго бегал от стольких людей, что на миг вы сами задумались — а может, он и правда вам что-то должен? В его глазах читается опасное отчаяние, и он явно ищет наёмников для защиты. О его прошлом вы знаете мало, но разве это имеет значение?"
     }
     // FILE: scripts/skills/backgrounds/hackflows/cook_background.nut
     {
@@ -2018,7 +2018,7 @@ local pairs = [
     }
     {
         en = "Having enough of all the fighting, %name% the once-drifter retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he'd wasted all his money and he laughed. He said he'd purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two."
-        ru = "Устав от всех сражений, %name% бывший бродяга покинул %companyname%. Ты знаешь, что он неплохо заработал в отряде наёмников, но на днях видел его снова просящим милостыню. Ты спросил, не растратил ли он все деньги, а он рассмеялся. Сказал, что купил земли и у него всё в порядке. Затем протянул свою жестянку и попросил крону. Ты дал ему две."
+        ru = "Устав от всех сражений, %name%, бывший бездомный, покинул %companyname%. Вы знаете, что он неплохо заработал в отряде наёмников, но на днях видели его снова просящим милостыню. Вы спросили, не растратил ли он все деньги, а он рассмеялся. Сказал, что купил земли и у него всё в порядке. Затем протянул свою жестянку и попросил крону. Вы дали ему две."
     }
     {
         en = "the Drifter"
@@ -2042,7 +2042,7 @@ local pairs = [
     }
     {
         en = "the Homeless"
-        ru = "Бомжара"
+        ru = "Бесприютный"
     }
     {
         en = "{The third child born to a modest merchant family, %name% spent much of his early life idly wasting time with trivial pursuits. When his father died, %name%'s older brother took over the family business, leaving %name% with a chunk of change to spend. Lacking direction in his life, %name% has since been wandering around in search of purpose. The man has a bit of an empty gaze. No matter. Your band has seen less able men join the shield wall.}"
@@ -2149,7 +2149,7 @@ local pairs = [
     }
     {
         en = "Fletchers are the counterpart of bowyers, specializing in making and selling arrows."
-        ru = "Стрелоделы - это мастера вроде лучников, но специализирующиеся на изготовлении и продаже стрел."
+        ru = "Стрелоделы делают и продают стрелы."
     }
     {
         en = "the Arrowmaker"
@@ -2166,7 +2166,7 @@ local pairs = [
     // FILE: scripts/skills/backgrounds/hackflows/folk_hero_background.nut
     {
         en = "Folk Hero"
-        ru = "Народный Герой"
+        ru = "Народный герой"
     }
     {
         en = "Folk heroes are commoners that have achieved great heights, earning the admiration of the peasantry and begrudging respect of knights with their mythical deeds."
@@ -2182,7 +2182,7 @@ local pairs = [
     }
     {
         en = "the Folk Hero"
-        ru = "Народный Герой"
+        ru = "Народный герой"
     }
     {
         en = "the Lionhearted"
@@ -2232,19 +2232,19 @@ local pairs = [
     // FILE: scripts/skills/backgrounds/hackflows/hangman_background.nut
     {
         en = "Hangman"
-        ru = "Палач"
+        ru = "Вешатель"
     }
     {
         en = "Hangmen are no strangers to death, but also have not seen it dealt in the myriad of sloppy methods out on the battlefield."
-        ru = "Палачи не понаслышке знакомы со смертью, но не видали её во всём многообразии неуклюжих способов, что встречаются на поле боя."
+        ru = "Вешатели не понаслышке знакомы со смертью, но не видали её во всём многообразии неуклюжих способов, что встречаются на поле боя."
     }
     {
         en = "A former militiaman such as %name% eventually left the %companyname%. He traveled the lands, visiting villages and helping them establish credible militias with which to defend themselves. Finding success in an increasingly dangerous world, %name% eventually came to be a known name, called upon as a sort of 'fixer' to come and ensure these villages would remain safe. Last you heard, he's purchased a plot of land and was raising a family far from the strife of the world."
-        ru = ""
+        ru = "Бывший ополченец, %name%, в итоге покинул отряд \'%companyname%\'. Некоторое время он путешествовал от деревни к деревне, делясь военным опытом и помогая местным общинам организовывать отряды самообороны. В эти смутные времена его навыки оказались как никогда кстати; в народе его уважительно прозвали \'воеводою\'. Последнее, что вы слышали: он удалился от дел, купил участок земли и счастливо растит детей вдали от раздоров и смут внешнего мира. "
     }
     {
         en = "%name% left the collapsing company and returned to his village. Back in the militia, it wasn't long until {greenskins | raiders} attacked and he was called to action. It's said that he stood tall, rallying the defense as he slew through countless enemies before succumbing to mortal wounds. When you visited the village, you found children playfighting beneath a statue made in the militiaman's image."
-        ru = ""
+        ru = "%name% покинул распадающийся отряд, вернулся в родные места и вступил в ряды местного ополчения. Но война следовала за ним по пятам: {зеленокожие | разбойники} атаковали деревню, и он первым призвал к оружию. Говорят, он бился в первых рядах, личным примером вдохновляя защитников, и сразил сотню врагов, пока не пал от тысячи ран. Вы проезжали его деревню и видели, как дети сражаются на палках у подножия памятника, установленного благодарными жителями в его честь. "
     }
     {
         en = "the Hangman"
@@ -2268,7 +2268,7 @@ local pairs = [
     }
     {
         en = "{With a past as a coroner, %name% is and always has been unperturbed by the sight of death. Once, when in his town the local peasantry were looking to lynch a grave robber, %name% volunteered to pull the lever. Transitioning from examining dead bodies to creating them didn't weight heavily on %name%'s conscience, and soon enough he became the town hangman. %name% returns your gaze with a cold expression and the eyes of a dead fish, stating simply that if acting the executioner could not stir his emotions, perhaps the heat of battle would.}"
-        ru = "{Будучи в прошлом коронером, %name% всегда был равнодушен к виду смерти. Однажды, когда местные крестьяне хотели линчевать осквернителя могил, %name% сам вызвался дёрнуть рычаг. Переход от осмотра трупов к их созданию не тяготил совесть %name%, и вскоре он стал городским палачом. %name% смотрит на вас холодным взглядом мёртвой рыбы и просто говорит, что раз роль палача не всколыхнула его чувства, возможно, это сделает пыл битвы.}"
+        ru = "{Будучи в прошлом коронером, %name% всегда был равнодушен к виду смерти. Однажды, когда местные крестьяне хотели линчевать осквернителя могил, %name% сам вызвался дёрнуть рычаг. Переход от осмотра трупов к их созданию не тяготил совесть %name%, и вскоре он стал городским вешателем. %name% смотрит на вас холодным взглядом мёртвой рыбы и просто говорит, что раз роль палача не всколыхнула его чувства, возможно, это сделает пыл битвы.}"
     }
     // FILE: scripts/skills/backgrounds/hackflows/herbalist_background.nut
     {
@@ -2281,11 +2281,11 @@ local pairs = [
     }
     {
         en = "Perhaps one of the sharpest men you've ever met, %name% the apprentice was the quickest learner in the %companyname%. With plenty of crowns stored, he retired from fighting to take his talents to the business world. Last you heard he was doing very well for himself across multiple trades. If you ever have a son, this is the man you'll send him to for apprenticeship."
-        ru = ""
+        ru = "Возможно, один из самых проницательных людей, которых вы когда-либо встречали, подмастерье %name% быстрее всех учился в отряде \'%companyname%\'. Накопив достаточно денег, он ушёл в отставку, чтобы применить свои способности в торговле. По последним услышанным вами новостям, в торговом ремесле он весьма преуспел. Если у вас когда-нибудь будет сын, то именно этому человеку вы отдадите его в ученики."
     }
     {
         en = "%name% the apprentice was, by far, the quickest learner in the %companyname%. Little surprise then that he was also one of the quickest to recognize its inevitable downfall and leave while he still could. Had he been born in a different time he would have gone on to do great things. Instead, many wars, invasions, and plagues spreading across the land ultimately ensured %name% and many other talented men went to total waste."
-        ru = ""
+        ru = "Подмастерье %name% был, безусловно, самым способным учеником в отряде \'%companyname%\'. Не удивительно, что он одним из первых предвидел его неизбежное поражение и ушёл, пока у него была возможность. Родись он в другое время, он бы совершил великие дела. Вместо этого, из-за множества войн, вторжений и болезней, его жизнь, как и жизни многих других талантливых людей, пропала зря."
     }
     {
         en = "the Herbalist"
@@ -2839,11 +2839,11 @@ local pairs = [
     }
     {
         en = "A former raider, %name% fit in well with the %companyname% and proved himself an excellent fighter. Having saved a veritable mountain of crowns, he retired from the company and returned from whence he came. He was last seen sailing a riverboat toward a small village."
-        ru = ""
+        ru = "Бывший разбойник, %name%, показал себя превосходным бойцом. Накопив настоящую гору крон, он покинул отряд \'%companyname%\' и вернулся туда, откуда пришёл. В последний раз его видели, как он плыл на парусной лодке в сторону небольшой деревушки. "
     }
     {
         en = "As the %companyname% speedily declined, %name% the raider departed from the company and went on his own way again. He returned to raiding, taking his greedy violence along the shorelines of river villages. You're not sure if it's true, but word has it that he was impaled with a pitchfork by a stable boy. Word has it that the town hoisted his body parts along the outer walls as a warning to future would-be raiders."
-        ru = ""
+        ru = "Когда отряд \'%companyname%\' один за другим начали покидать люди, %name% был среди них, вернувшись к разбойничьей жизни. Его видели в составе шайки грабителей, разорявшей прибрежные деревеньки. Вы не уверены, что это правда, но, по слухам, однажды его пронзил вилами мальчишка-конюх. Поговаривают, части его тела были подняты на стенах ближайшего города как предупреждение будущим горе-разбойникам. "
     }
     {
         en = "the Cutthroat"
@@ -2896,7 +2896,7 @@ local pairs = [
     }
     {
         en = "the Shingle Layer"
-        ru = "Кровелье"
+        ru = "Гонтарь"
     }
     {
         en = "{%name% spent much of his life following the same trade as his father, inspecting, installing, and replacing roof materials to ensure that the buildings stayed upright and kept the cold out. Sadly, in recent times people have been much more concerned with getting food in their mouths instead of home maintenance. The roofer grumbles that winter will always come and that one day people will regret putting him out of work, but nonetheless until that day arrives he must find a way to get food in HIS mouth.}"
@@ -2925,7 +2925,7 @@ local pairs = [
     }
     {
         en = "{%name% the skirmisher is a member of an emerging class of fighters specializing in midranged combat. Armed only with several packs of throwing weapons, and light armor, %name% has dedicated his life to dealing maximum damage to the enemy while skirting the edge of disaster. You ask %name% how he summons the courage to pursue such an aggressive fighting style. He merely shrugs and tells you that becoming a frontliner wasn't likely to earn him any heavier defensive gear anyway.}"
-        ru = "{%name% налётчик принадлежит к новому поколению бойцов, что специализируются на бое со средней дистанции. Вооружённый лишь парой связок метательного оружия и одетый в лёгкую броню, %name% посвятил жизнь нанесению максимального урона врагу, балансируя на грани катастрофы. Ты спрашиваешь %name%, откуда у него смелость драться в таком агрессивном стиле. Он лишь пожимает плечами и отвечает, что сражаясь в первых рядах он всё равно не разжился бы более крепкой броней.}"
+        ru = "{%name% налётчик принадлежит к новому поколению бойцов, что специализируются на бое со средней дистанции. Вооружённый лишь парой связок метательного оружия и одетый в лёгкую броню, %name% посвятил жизнь нанесению максимального урона врагу, балансируя на грани катастрофы. Вы спрашиваете %name%, откуда у него смелость драться в таком агрессивном стиле. Он лишь пожимает плечами и отвечает, что сражаясь в первых рядах он всё равно не разжился бы более крепкой бронёй.}"
     }
     // FILE: scripts/skills/backgrounds/hackflows/surgeon_background.nut
     {
@@ -2938,7 +2938,7 @@ local pairs = [
     }
     {
         en = "the Surgeon"
-        ru = "Резака"
+        ru = "Живорез"
     }
     {
         en = "the Doc"
@@ -2967,7 +2967,7 @@ local pairs = [
     }
     {
         en = "All noblemen employ torturers, though few would admit it openly. Torturers' personalities vary wildly from cruel detachment to psychotic malice. Nevertheless, they are all brutally efficient at inflcting pain and permanent damage."
-        ru = "Все дворяне держат заплечных дел мастеров, хоть мало кто признается в этом открыто. Характеры у палачей разные: от хладнокровной отрешённости до психотической злобы. Тем не менее, все они чрезвычайно искусны в причинении боли и увечий."
+        ru = "Все дворяне держат заплечных дел мастеров, хоть мало кто признается в этом открыто. Характеры у истязателей разные: от хладнокровной отрешённости до психотической злобы. Тем не менее, все они чрезвычайно искусны в причинении боли и увечий."
     }
     {
         en = "the Psychotic"
@@ -2991,7 +2991,7 @@ local pairs = [
     }
     {
         en = "{Even in his youth, it was clear that %name%'s mind was wired in a sinister way. He reveled in the suffering of the weak, torturing frogs, rabbits, and even cats with perverse glee. It wasn't long before his father begged the local lord to either cure the lad or lock him away. The lord however, sensed talent and did neither; opting instead to hire him as a torturer. You don't know why he is looking for mercenary work now...but you get the feeling that you don't want to know.}"
-        ru = "{Ещё в юности было ясно, что с головой у %name% не всё в порядке. Он упивался страданиями слабых, с извращённым удовольствием мучая лягушек, кроликов и даже кошек. Вскоре его отец умолял местного лорда либо вылечить парня, либо запереть. Но лорд, почуяв талант, не сделал ни того, ни другого, а нанял его палачом. Вы не знаете, почему он теперь ищет работу наёмника... но чувствуете, что лучше вам этого и не знать.}"
+        ru = "{Ещё в юности было ясно, что с головой у %name% не всё в порядке. Он упивался страданиями слабых, с извращённым удовольствием мучая лягушек, кроликов и даже кошек. Вскоре его отец умолял местного лорда либо вылечить парня, либо запереть. Но лорд, почуяв талант, не сделал ни того, ни другого, а нанял его истязателем. Вы не знаете, почему он теперь ищет работу наёмника... но чувствуете, что лучше вам этого и не знать.}"
     }
     // FILE: scripts/skills/backgrounds/hackflows/town_watchman_background.nut
     {
