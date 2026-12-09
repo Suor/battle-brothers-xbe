@@ -1,4 +1,8 @@
 if (!("Rosetta" in getroottable())) return;
+if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.6.0")) {
+    ::logError("XBE's russian pairs need Rosetta 0.6.0 or newer, " + ::Rosetta.Version + " is installed");
+    return;
+}
 
 local rosetta = {
     version = "1.0.0"
@@ -3265,6 +3269,7 @@ local pairs = [
         en = "Has the [Exude Confidence|Perk+perk_rf_exude_confidence] [perk|Concept.Perk] permanently for free"
         ru = "Навсегда и бесплатно получает [навык|Concept.Perk] [Излучающий уверенность|Perk+perk_rf_exude_confidence]"
     }
+    // en = "paladin"
     // FILE: scripts/skills/backgrounds/hackflows/pirate_background.nut
     {
         en = "Pirate"
