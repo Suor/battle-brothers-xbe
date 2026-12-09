@@ -432,10 +432,6 @@ local pairs = [
         ru = "Ваш картограф установил, где находится лагерь"
     }
     {
-        en = "Your cartographer discovered a camp, but you already knew of its existence"
-        ru = "Ваш картограф нашёл лагерь, но вы и так о нём знали"
-    }
-    {
         en = "[img]gfx/ui/events/event_45.png[/img][M] The cartographer furrows his brow in concentration before tapping his stick onto a few different pieces of parchment at particular places. %SPEECH_ON%I used several incomplete local maps and compared the position of major landmarks to the world map I've been drawing up as we travel. By my guess, there should be a tomb or other such undead location around this area...%SPEECH_OFF%The two of you converse more and you take careful notes about the cartographer's discovery."
         ru = "[img]gfx/ui/events/event_45.png[/img][M] Картограф сосредоточенно хмурится и постукивает прутиком по нескольким пергаментам в определённых местах. %SPEECH_ON%Я взял несколько неполных местных карт и сверил приметные места с той картой мира, что черчу в пути. По моим прикидкам, где-то здесь должна быть гробница или другое место, где водятся мертвецы...%SPEECH_OFF%Вы беседуете ещё некоторое время и тщательно записываете всё, что открыл картограф."
     }
@@ -1566,14 +1562,6 @@ local pairs = [
     {
         en = "{It is said that man is born with the wilderness in him, and that he does wrong by turning his back on it. This is a mantra esteemed by those that find refuge in the forests, spurning the filth of civilization and returning to the old ways. However, between the men of the wilderness and the men of civilization, there exists a third class of men that dare to live at the fringes of both. They are called berserkers. %name% is one such man. He is so immense that lesser men appear almost as children; his body is covered in scars and his hair grows unimpeded in every which way. At a quick glance he appears to be a conventional wildman, if indeed there exists such a thing. However, his piercing, intelligent gaze shows that though his body was honed by the cruelties of nature, so too has his mind been honed by the cruelties of man.}"
         ru = "{Говорят, что человек рождается с дикостью внутри, и что он поступает неправильно, отворачиваясь от неё. Это мантра тех, кто находит убежище в лесах, отвергая грязь цивилизации и возвращаясь к старым путям. Однако между людьми дикими и цивилизованными существует третий род — те, кто осмеливается жить на грани обоих миров. Их называют берсерками. %name% — один из таких. Он настолько огромен, что прочие люди кажутся детьми рядом с ним; его тело покрыто шрамами, а волосы беспорядочно растут во все стороны. На первый взгляд он кажется обычным дикарём, если такое вообще возможно. Однако его пронзительный, умный взгляд показывает, что хоть его тело и закалила жестокость природы, разум его отточила жестокость людей.}"
-    }
-    {
-        en = "dirt"
-        ru = ""
-    }
-    {
-        en = "body"
-        ru = ""
     }
 
     // FILE: scripts/skills/backgrounds/hackflows/blacksmith_background.nut
