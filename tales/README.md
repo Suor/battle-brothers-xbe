@@ -13,7 +13,7 @@ cd ~/projects/bbm/bbtales
 
 Exit code 1 while XBE-1 is open.
 
-Vanilla + mod_hooks (+ MSU in core), seed `bbtest-xbe`, `fresh=1`:
+Seed `bbtest-xbe`, `fresh=1`, vanilla + mod_hooks unless a tale names more:
 
 - `tale_smoke.nut` — `::Tales.smokeTests`: the mod registered, a battle, 2 days, save/load (mod_hooks alone).
 - `tale_core.nut` — since 0.8: druids and herbalists in the draft lists of gatherer's huts and herbalist's groves, a
@@ -42,5 +42,3 @@ Vanilla + mod_hooks (+ MSU in core), seed `bbtest-xbe`, `fresh=1`:
 
 On `-r mod_backgrounds_and_events==0.8` the 0.8 bugs fail: no druids at the huts or groves, wage 14, the hangman
 event throws on `candidates_town_watchman`, HackMSU fails at load (`RegistrySystem` missing: queued before MSU).
-
-Not covered: the other 55 events, the 4 origins, the legendary items, Reforged and Legends.
