@@ -1,3 +1,4 @@
+local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
 this.paladin_commander_background <- this.inherit("scripts/skills/backgrounds/character_background", {
 	m = {},
 	function create()
@@ -75,7 +76,7 @@ this.paladin_commander_background <- this.inherit("scripts/skills/backgrounds/ch
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Has the [Exude Confidence|Perk+perk_rf_exude_confidence] [perk|Concept.Perk] permanently for free")
+				text = ::Reforged.Mod.Tooltips.parseString(_("Has the [Exude Confidence|Perk+perk_rf_exude_confidence] [perk|Concept.Perk] permanently for free"))
 			});
 		}
 		return ret;

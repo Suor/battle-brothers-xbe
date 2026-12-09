@@ -9,6 +9,26 @@ local rosetta = {
 local pairs = [
     // FILE: hackflows/helpers.nut
     // en = "background."
+    // en = "Gather"
+    // FILE: hackflows/legends.nut
+    // en = "berserker"
+    // en = "RandomFourGroupABackgrounds"
+    // en = "RandomFourGroupBBackgrounds"
+    // en = "ID"
+    // en = "Name"
+    // en = "Description"
+    // en = "Value"
+    // en = "Icon"
+    // en = "helmet_layer"
+    // en = "armor_layer"
+    // FILE: hackflows/world/attached_locations.nut
+    // en = "inherit"
+    // FILE: hackflows/world/settlements.nut
+    // en = "small"
+    // en = "medium"
+    // en = "large"
+    // FILE: scripts/!mods_preload/mod_backgrounds_and_events.nut
+    // en = "More Backgrounds and Events"
     // FILE: scripts/events/events/hackflows/_add_item3_event.nut
     // en = "A"
     // en = "[img]gfx/ui/events/event_128.png[/img][M] Test Event for adding new items to your stash"
@@ -166,6 +186,7 @@ local pairs = [
     }
     // en = "atilliator"
     // en = "otherbro1"
+    // en = "otherbro2"
     // FILE: scripts/events/events/hackflows/atilliator_upgrades_crossbow_event.nut
     {
         en = "At camp..."
@@ -289,6 +310,12 @@ local pairs = [
         ru = "Создал доспех, достойный героев"
     }
     // en = "blacksmith"
+    {
+        // text = "You spend [color=" + this.Const.UI.Color.NegativeEventValue + "]6,000[/color] Crowns"
+        mode = "pattern"
+        en = "You spend [color=<c:str>]6,000[/color] Crowns"
+        ru = "Вы потратили [color=<c>]6000[/color] крон"
+    }
     // FILE: scripts/events/events/hackflows/blacksmith_crafts_masterwork_weapon_event.nut
     {
         en = "[img]gfx/ui/events/event_82.png[/img][M] Near the town of %townname%, %blacksmith% the blacksmith approaches you while you are managing the company's inventory. He's twiddling his calloused fingers with a nervous energy uncharacteristic of a man of his age and build.\n\n You turn your gaze towards him and wait for several seconds, expecting bad news, until he suddenly blurts out that he's been overcome by inspiration he hasn't felt in years.\n\n He says that given a stack of 6,000 crowns and access to %townname%'s furnaces for the day he can smith a greatsword of legends. \n\n One look at his face tells you that this man means business; that being said, 6,000 crowns is a small fortune that could supply the company with food, tools, and medical supplies for several weeks. \n\n However, something tells you that if you pass up this chance %blacksmith% will never be stricken by this level of weaponsmithing inspiration again."
@@ -450,6 +477,12 @@ local pairs = [
         ru = "Полезно знать, что в тех краях завелись зеленокожие."
     }
     // en = "cartographer"
+    // en = "Bandits"
+    // en = "Barbarians"
+    // en = "Undead"
+    // en = "Zombies"
+    // en = "Orcs"
+    // en = "Goblins"
     // FILE: scripts/events/events/hackflows/cobbler_creates_boots_event.nut
     {
         en = "[img]gfx/ui/events/event_134.png[/img][M] %cobbler% the shoemaker approaches you. %SPEECH_ON%Say, captain. I've been with the company for a good amount of time now, gotten used to fighting, defensive footwork and all that. Managed to spare some time to craft a few pairs of combat boots. Nice and lightweight, sturdy enough for marching in the cold. They cost more than what I used to make in half a year but thanks to this company I've been able to sell a few pairs on the side. Figured as thanks some of our boys deserved some better gear.%SPEECH_OFF% He drops of a few pair of boots of surprising quality. %SPEECH_ON%More where that came from, sir.%SPEECH_OFF% You shake your head as he walks away. Had a lifetime of poverty hidden away this shoemaker's talents?"
@@ -558,6 +591,7 @@ local pairs = [
         en = "Back to work."
         ru = "За работу."
     }
+    // en = "conartist"
     // FILE: scripts/events/events/hackflows/cook_cures_fat_event.nut
     {
         en = "[img]gfx/ui/events/event_61.png[/img][M] It seems that having %cook% around has been having a positive effect on the more...portly members of the company. %fatBro% seems to have slimmed down significantly due to the quality of the meals that %cook% has been meticulously preparing. %cook% beams with pride. %SPEECH_ON%A well balanced meal; a well fed company. These things can win you battles before they even happen, captain!%SPEECH_OFF%"
@@ -1122,6 +1156,12 @@ local pairs = [
         en = "Shared his life story with the captain"
         ru = "Рассказал командиру историю своей жизни"
     }
+    {
+        // text = "You gain [color=" + this.Const.UI.Color.PositiveEventValue + "]6,000[/color] Crowns"
+        mode = "pattern"
+        en = "You gain [color=<c:str>]6,000[/color] Crowns"
+        ru = "Вы получаете [color=<c>]6000[/color] крон"
+    }
     // FILE: scripts/events/events/hackflows/painter_provides_paint_event.nut
     {
         en = "[img]gfx/ui/events/event_128.png[/img][M] You and your company are on the road when %painter% the painter taps your shoulder and asks for a moment. %SPEECH_ON%Hey captain. Last time we stopped by a settlement I was able to get some materials for mixing paints. Had a few friends from back in the day, you see. Might not seem like much, but I managed to mix together some sets in the same colors as our banner. Should be able to paint our shields in company colors now!%SPEECH_OFF% You thank %painter% for his efforts. Gaudy as colors and artwork may be to the average mercenary crew, perhaps the visual unity they would bring to the crew would tighten the bonds between the brothers over time."
@@ -1256,6 +1296,12 @@ local pairs = [
         ru = "Сшил лёгкий доспех исключительного качества"
     }
     // en = "tailor"
+    {
+        // text = "You spend [color=" + this.Const.UI.Color.NegativeEventValue + "]500[/color] Crowns"
+        mode = "pattern"
+        en = "You spend [color=<c:str>]500[/color] Crowns"
+        ru = "Вы потратили [color=<c>]500[/color] крон"
+    }
     // FILE: scripts/events/events/hackflows/tailor_cures_clumsy_event.nut
     {
         en = "[img]gfx/ui/events/event_13.png[/img][M] The %companyname% is on the march. For a band of killers for hire, things are quiet...almost too quiet. Then you realize that you can no longer hear the characteristic clanking of %clumsybro%'s gear as he drops his weapon for the umpteenth fucking time.\n\n As it turns out, %tailor% the tailor has been training the clumsy oaf with a devastatingly simple technique. %clumsybro% now keeps a scrap of purple cloth wrapped tightly around his dominant hand and the grip of his sword. This alone seems to have been enough to allow %clumsybro% to swing his weapon with as much competence as any average man. He still trips over his own two feet occasionally, but at least his sword swings should be less haphazard from here on out."
@@ -1296,6 +1342,7 @@ local pairs = [
         ru = "<name> теперь кровожадный"
     }
     // en = "torturer"
+    // en = "otherbro3"
     // FILE: scripts/events/events/hackflows/torturer_removes_craven_event.nut
     {
         en = "During a Spare Moment..."
@@ -1374,6 +1421,10 @@ local pairs = [
         ru = "Теперь ваш отряд видит дальше при передвижении по карте"
     }
     // en = "townwatchman"
+    // FILE: scripts/hackflows/legends/artifact_armor_layer.nut
+    // en = "armor"
+    // FILE: scripts/hackflows/legends/artifact_helmet_layer.nut
+    // en = "helmet"
     // FILE: scripts/items/ammo/hackflows/huge_quiver_of_arrows.nut
     {
         en = "Fletcher's Quiver of Arrows"
@@ -1383,6 +1434,13 @@ local pairs = [
         en = "A large quiver of arrows, enhanced by the expertise of a fletcher and required to use bows of all kinds. Is automatically refilled after each battle if you have enough ammunition."
         ru = "Вместительный колчан стрел, улучшенный умелым стрелоделом, необходимый для использования любых луков. Пополняется автоматически после каждого сражения, если у вас достаточно боеприпасов."
     }
+    // en = "image"
+    {
+        // text = "Contains [color=" + this.Const.UI.Color.PositiveValue + "]" + this.m.Ammo + "[/color] arrows"
+        mode = "pattern"
+        en = "Contains [color=<c:str>]<n:int>[/color] arrows"
+        ru = "Содержит [color=<c>]<n>[/color] стрел"
+    }
     // FILE: scripts/items/ammo/hackflows/huge_quiver_of_bolts.nut
     {
         en = "Fletcher's Quiver of Bolts"
@@ -1391,6 +1449,117 @@ local pairs = [
     {
         en = "A large quiver of bolts, enhanced by the expertise of a fletcher and required to use crossbows. Is automatically refilled after each battle if you have enough ammunition."
         ru = "Вместительный колчан болтов, улучшенный умелым стрелоделом, необходимый для использования арбалетов. Пополняется автоматически после каждого сражения, если у вас достаточно боеприпасов."
+    }
+    {
+        // text = "Contains [color=" + this.Const.UI.Color.PositiveValue + "]" + this.m.Ammo + "[/color] bolts"
+        mode = "pattern"
+        en = "Contains [color=<c:str>]<n:int>[/color] bolts"
+        ru = "Содержит [color=<c>]<n>[/color] болтов"
+    }
+    // FILE: scripts/items/armor/hackflows/paladin_chestplate.nut
+    {
+        en = "Paladin Chestplate"
+        ru = "Нагрудник паладина"
+    }
+    {
+        en = "A regal chestplate with a navy cloak attached. The wearer feels the warm blessing of the old gods steeling their mentality and granting them tenacity in even the most difficult of times."
+        ru = "Царственный нагрудник с тёмно-синим плащом. Владелец ощущает тёплое благословение старых богов: оно закаляет дух и дарует стойкость даже в самые трудные времена."
+    }
+    {
+        en = "Wearer's morale will always be set to Confident at the start of their turn."
+        ru = "В начале каждого хода боевой дух владельца становится «Решителен»."
+    }
+    // FILE: scripts/items/helmets/hackflows/paladin_helmet.nut
+    {
+        en = "Paladin's Full Helm"
+        ru = "Закрытый шлем паладина"
+    }
+    {
+        en = "Triples your Resolve if defending against fear and mind control abilities"
+        ru = "Утраивает решимость при защите от страха и контроля над сознанием"
+    }
+    // FILE: scripts/items/weapons/hackflows/excalibur.nut
+    {
+        en = "Excalibur"
+        ru = "Экскалибур"
+    }
+    {
+        en = "A legendary blade supposedly bestowed upon the most noble of knights. By some mystical enchantment the weapon has a longer reach than it appears to."
+        ru = "Легендарный клинок, которым, по преданию, наделяют лишь благороднейших из рыцарей. Благодаря некоему мистическому зачарованию он достаёт дальше, чем можно подумать по его виду."
+    }
+    {
+        en = "Sword, Two-Handed"
+        ru = "Меч, двуручное"
+    }
+    // FILE: scripts/items/weapons/hackflows/gae_buidhe.nut
+    {
+        en = "Gae Buidhe"
+        ru = "Гэ Буйде"
+    }
+    {
+        en = "A brilliant golden spear with a refined point that glistens even in the darkness. Wielders of the spear never miss a thrust. It is as if the weapon rewrites fate itself until the strike reaches its intended target. It is the sister spear of the Gae Dearg."
+        ru = "Сверкающее золотое копьё с изящным наконечником, блестящим даже во тьме. Владелец этого копья никогда не промахивается: оружие будто переписывает саму судьбу, пока удар не достигнет цели. Это копьё — сестра Гэ Дерг."
+    }
+    {
+        en = "Spear, One-Handed"
+        ru = "Копьё, одноручное"
+    }
+    {
+        en = "Primary attack has a lower threshold to inflict injuries"
+        ru = "Основная атака наносит травмы легче"
+    }
+    {
+        en = "Never misses a thrust"
+        ru = "Колющий удар никогда не промахивается"
+    }
+    // FILE: scripts/items/weapons/hackflows/masterwork_crossbow.nut
+    {
+        en = "An ornate crossbow built with components of the highest quality. When loaded, the string retains immense potential energy relative to the bow's weight, allowing each shot to pierce even heavy armor with incredible efficiency. Truly the work of a master atilliator."
+        ru = "Богато украшенный арбалет из деталей наивысшего качества. Заряженная тетива хранит огромную силу при скромном весе дуги, и каждый выстрел с поразительной лёгкостью пробивает даже тяжёлую броню. Воистину работа мастера-оружейника."
+    }
+    {
+        en = "Crossbow, Two-Handed"
+        ru = "Арбалет, двуручное"
+    }
+    // FILE: scripts/items/weapons/hackflows/masterwork_greatsword.nut
+    {
+        en = "A greatsword of exceptional make. It is no more difficult to use than an ordinary greatsword, but has the sharpness and weight to deliver much more devastating blows. Truly the work of a master smith!"
+        ru = "Двуручный меч исключительной работы. Обращаться с ним не сложнее, чем с обычным двуручным мечом, но благодаря остроте и весу он наносит куда более сокрушительные удары. Воистину работа мастера-кузнеца!"
+    }
+    // FILE: scripts/scenarios/world/hackflows/fearsome_foursome_scenario.nut
+    {
+        en = "Fearsome Foursome"
+        ru = "Грозная четвёрка"
+    }
+    {
+        en = "[p=c][img]gfx/ui/events/event_134.png[/img][/p][p]You aren't sure how the four of you ended up in the same band. Some of you at least have some battle experience, others have just nothing else to do with their lives.\n\n[color=#bcad8c]Strange Circumstances:[/color] Start with four brothers high and low backgrounds.\n[color=#bcad8c]Thread of Fate:[/color] Start with no renown, but gain renown at 1.25 times the normal rate.[/p]"
+        ru = "[p=c][img]gfx/ui/events/event_134.png[/img][/p][p]Вы и сами не знаете, как вчетвером оказались в одной ватаге. У кого-то из вас есть хоть какой-то боевой опыт, а другим просто больше нечем заняться в жизни.\n\n[color=#bcad8c]Странное стечение обстоятельств:[/color] Начните с четырьмя братьями, знатными и простолюдинами.\n[color=#bcad8c]Нить судьбы:[/color] Начните без известности, но получайте её в 1,25 раза быстрее обычного.[/p]"
+    }
+    // FILE: scripts/scenarios/world/hackflows/paladin_commander_scenario.nut
+    {
+        en = "Champion of Fate"
+        ru = "Избранник судьбы"
+    }
+    {
+        en = "[p=c][img]gfx/ui/events/event_134.png[/img][/p][p]You aren't sure how long you've been fighting on your own. However, a spark of divinity strikes and you are compelled to form your own professional mercenary company.\n\n[color=#bcad8c]Player Character:[/color] Start with a character that represents you. If he dies, game over.\n[color=#bcad8c]A Legend Begins[/color] Start with no renown, but the threads of fate scale the game faster.\n[color=#bcad8c]A Company Unmatched[/color] Deploy up to 16 units in battle, and have 25 roster slots.[/p]"
+        ru = "[p=c][img]gfx/ui/events/event_134.png[/img][/p][p]Вы уже и не помните, сколько сражаетесь в одиночку. Но вас озаряет искра божественного, и вы чувствуете, что должны собрать собственный отряд профессиональных наёмников.\n\n[color=#bcad8c]Персонаж игрока:[/color] Начните с персонажем, который олицетворяет вас. Если он погибнет, игра окончена.\n[color=#bcad8c]Легенда начинается:[/color] Начните без известности, но нити судьбы ускоряют течение игры.\n[color=#bcad8c]Несравненный отряд:[/color] В бою могут участвовать до 16-ти человек, а в отряде 25 мест.[/p]"
+    }
+    {
+        en = "A wandering sellsword. No one knows much, if anything about your past. However, it seems that fate has great things in store for you."
+        ru = "Странствующий наёмник. О вашем прошлом почти ничего не известно. Но, похоже, судьба приготовила вам великие дела."
+    }
+    {
+        en = "the Commander"
+        ru = "Командир"
+    }
+    // FILE: scripts/scenarios/world/hackflows/random_four_scenario.nut
+    {
+        en = "Random Four"
+        ru = "Случайная четвёрка"
+    }
+    {
+        en = "[p=c][img]gfx/ui/events/event_134.png[/img][/p][p]You aren't sure how the four of you ended up in the same band. Nevertheless, now seems as good a time as any for this crew to go pro.\n\n[color=#bcad8c]Strange Circumstances:[/color] Start with four brothers of completely random backgrounds.\n[color=#bcad8c]Thread of Fate:[/color] Start with no renown, but gain renown at 1.25 times the normal rate.[/p]"
+        ru = "[p=c][img]gfx/ui/events/event_134.png[/img][/p][p]Вы и сами не знаете, как вчетвером оказались в одной ватаге. Как бы то ни было, самое время этой компании взяться за дело всерьёз.\n\n[color=#bcad8c]Странное стечение обстоятельств:[/color] Начните с четырьмя братьями совершенно случайных предысторий.\n[color=#bcad8c]Нить судьбы:[/color] Начните без известности, но получайте её в 1,25 раза быстрее обычного.[/p]"
     }
     // FILE: scripts/scenarios/world/hackflows/treasure_hunters_scenario.nut
     {
@@ -1404,6 +1573,83 @@ local pairs = [
     {
         en = "the Heart"
         ru = "Сердце"
+    }
+    {
+        en = "Treasure Hunters"
+        ru = "Охотники за сокровищами"
+    }
+    {
+        en = "[p=c][img]gfx/ui/events/event_04.png[/img][/p][p]You've been hunting for treasure for years. The original squad having split for various reasons, you and a few others decide to seek fame and glory in addition to treasure.\n\n[color=#bcad8c]Treasure Hunters:[/color] Start with a Historian, a Cartographer, and a Falconer.\n[color=#bcad8c]Fabled Three:[/color] You can never have more than 12 men in your roster, and if all of your three starting men should die, your campaign ends.\n[color=#bcad8c]Our Fair Share:[/color] Begin with a famed weapon and some treasure as booty from past adventures.[/p]"
+        ru = "[p=c][img]gfx/ui/events/event_04.png[/img][/p][p]Вы уже много лет охотитесь за сокровищами. Прежняя ватага по разным причинам распалась, и вы с несколькими товарищами решили искать не только сокровищ, но и славы.\n\n[color=#bcad8c]Охотники за сокровищами:[/color] Начните с летописцем, картографом и сокольничим.\n[color=#bcad8c]Легендарная троица:[/color] В вашем отряде не может быть больше 12-ти человек. Если все трое первых бойцов погибнут, то кампания закончится.\n[color=#bcad8c]Наша доля:[/color] Начните с именным оружием и кое-какими сокровищами — добычей прошлых походов.[/p]"
+    }
+    {
+        en = "Eager to begin an adventure as part of a mercenary band"
+        ru = "Рвётся в приключения в составе наёмничьего отряда"
+    }
+    {
+        en = "Once a member of a treasure hunting crew, %name% became known as the Brain. He was sure to be able to identify any items of notable repute. He was also the resident expert for deciphering foreign runes and solving riddles. He hopes to bring these abilities and his modest combat skills to bear for the new company."
+        ru = "Когда-то %name% ходил с ватагой охотников за сокровищами, где его прозвали Мозгом. Он без труда опознавал любую вещь, о которой шла молва, и лучше всех разбирал чужеземные руны и разгадывал загадки. Эти умения, как и скромные боевые навыки, он надеется применить в новом отряде."
+    }
+    {
+        en = "Once a member of a treasure hunting crew, %name% became known as the Heart. Early in life he was a mapmaker, and as a member of the treasure hunters, he helped pinpoint locations of interest. Alongside the Brain, this man was vital in tracking down treasure. And since the brain needs precious blood in order to flow, %name% became the heart. He was a major part of the old crew as well, and his defensive capability was always a cut above the rest...relative to other mapmakers, at least."
+        ru = "Когда-то %name% ходил с ватагой охотников за сокровищами, где его прозвали Сердцем. В юности он был картографом, а среди охотников за сокровищами помогал отыскивать места, достойные внимания. Вместе с Мозгом он был незаменим в поисках сокровищ. А раз мозгу для работы нужна драгоценная кровь, %name% стал сердцем. Он был важной частью старой ватаги и в обороне всегда держался лучше прочих... по крайней мере, лучше других картографов."
+    }
+    {
+        en = "Once a member of a treasure hunting crew, %name% became known as the Eyes. For a treasure hunting squad, it was always imperative to be able to avoid any unnecessary encounters, as well as to be able to get a quick understanding of the landscape. The falconer hopes to bring some much appreciated ranged utility to the new company."
+        ru = "Когда-то %name% ходил с ватагой охотников за сокровищами, где его прозвали Глазами. Охотникам за сокровищами всегда было важно избегать ненужных встреч и быстро разбираться в местности. Сокольничий надеется, что его умения издалека пригодятся новому отряду."
+    }
+    // FILE: scripts/skills/actives/excalibur_split.nut
+    {
+        en = "Divine Split"
+        ru = "Божественное рассекание"
+    }
+    {
+        en = "A wide-swinging overhead attack performed for maximum reach rather than force. Perhaps by some divine blessing, split attacks from the Excalibur reach further than the size of the blade would suggest."
+        ru = "Размашистый удар сверху, нацеленный на дальность, а не на силу. Видимо, по некоему божественному благословению рассекающие удары Экскалибура достают дальше, чем позволяет длина клинка."
+    }
+    {
+        en = "Split in two"
+        ru = "Разрублен надвое"
+    }
+    {
+        en = "Can hit up to 3 targets"
+        ru = "Может поразить до трёх целей"
+    }
+    {
+        // text = "Has [color=" + this.Const.UI.Color.NegativeValue + "]-5%[/color] chance to hit"
+        mode = "pattern"
+        en = "Has <bonus:val_tag> chance to hit"
+        ru = "<bonus> к шансу на попадание"
+    }
+    // FILE: scripts/skills/actives/gae_buidhe_thrust.nut
+    {
+        en = "Fated Thrust"
+        ru = "Предначертанный удар"
+    }
+    {
+        en = "A fated thrust that never misses its intended target."
+        ru = "Предначертанный удар копьём, который никогда не минует свою цель."
+    }
+    {
+        en = "Impaled"
+        ru = "Пронзён"
+    }
+    {
+        en = "Never misses"
+        ru = "Никогда не промахивается"
+    }
+    // FILE: scripts/skills/actives/gae_dearg_thrust.nut
+    {
+        en = "Cursed Thrust"
+        ru = "Проклятый удар"
+    }
+    {
+        en = "A cursed spear thrust that pierces completely through armor."
+        ru = "Проклятый удар копьём, пронзающий броню насквозь."
+    }
+    {
+        en = "Completely ignores armor"
+        ru = "Полностью игнорирует броню"
     }
     // FILE: scripts/skills/backgrounds/hackflows/arbalester_background.nut
     {
@@ -1442,6 +1688,7 @@ local pairs = [
         en = "{%name%'s father was a bowyer of significant repute, as far as lowly bowmakers could go. In his youth, %name% never doubted that one day he would take up the craft to continue the family's legacy. Sadly, this future was not be. His father was brutally murdered by a nobleman, who upon discovering the superior quality of his order, sought to keep a similar weapon out of his enemy's hands. Seeking revenge, %name% took up the crossbow, swearing an oath that one day he would humiliate the offender by ending him with a crossbow bolt between the eyes. He returns your gaze with a fiery expression, stating that he would never fulfill this aim by keeping watch atop fortress battlements. You silently agree.}"
         ru = "{Отец %name% был известным мастером по изготовлению луков, насколько вообще может прославиться простой ремесленник. В юности %name% не сомневался, что однажды продолжит семейное дело. Увы, этому не суждено было сбыться. Его отца жестоко убил дворянин, который, обнаружив превосходное качество своего заказа, решил не допустить появления подобного оружия у врагов. Жаждая мести, %name% взял в руки арбалет, поклявшись однажды унизить обидчика, всадив ему болт между глаз. Он смотрит на вас пылающим взором, заявляя, что никогда не достигнет этой цели, сторожа на крепостных стенах. Вы молча соглашаетесь.}"
     }
+    // en = "gambeson"
     // FILE: scripts/skills/backgrounds/hackflows/atilliator_background.nut
     {
         en = "Atilliator"
@@ -1479,6 +1726,7 @@ local pairs = [
         en = "{With deft fingers and a gift for linking together machinery, %name% actually began his career as an architect for siege engines. However, after his lord's castle was assailed by catapults and trebuchets of %name%'s own design, %name% was forced to flee for his life and undergo a hasty career change. Fortunately for him his gift with machines applies just as well to crossbows as it does rockslingers. Having recently caught wind that his original lord has been on the hunt for him, %name% now seeks a more mobile occupation.}"
         ru = "{Благодаря ловким рукам и таланту к механизмам, %name% начал карьеру как строитель осадных орудий. Однако после того, как замок его лорда был разрушен катапультами и требушетами собственной конструкции %name%, ему пришлось спасаться бегством и спешно менять профессию. К счастью, его дар к механизмам оказался столь же полезен для арбалетов, как и для камнемётов. Недавно прослышав, что его бывший лорд начал охоту за ним, %name% теперь ищет более подвижную работу.}"
     }
+    // en = "apron"
     // FILE: scripts/skills/backgrounds/hackflows/barkeep_background.nut
     {
         en = "Barkeep"
@@ -2225,6 +2473,7 @@ local pairs = [
         en = "{%name% always had a fascination with avian creatures. Little did he know, this fascination would one day become his niche on the battlefield. | %name%'s father was a skilled hunter. Though %name% didn't share quite the same aptitude with the bow, his skill with birds made him an invaluable hunting companion. | Early in his life, %name% liked to traipse about the forests. Once, he chanced upon an injured falcon and took it under his wing. Since then, %name% has become a master of dealing with avian creatures.} {The falconer eventually realized that his knack for scouting for beasts in the forests could be just as easily applied to scouting enemy formations. | When a misplaced target callout led to a fellow woodsman being shot in the neck, %name% knew his career as a conventional falconer was over. | Sadly, a bad hunting season forced the birdmaster into seeking other means of income. | War drove the game out of the forests, and with them, %name%. Now he seeks another line of work.} {Any outfit could use an eagle eye such as this man. | Despite his humble backgrounds, %name% has already proven to be a valuable scout in many a noble war. | %name%'s falcon is perched majestically atop his shoulder. It is clear that the two are extensions of each other. | %name% looks like he has something to prove - his sharp eyes and nimble movements may prove useful on the battlefield yet. | The falcon atop his shoulder has steely eyes; you suspect that it has seen many more battles from above than the average wannabe mercenary.}"
         ru = "{%name% всегда был очарован пернатыми созданиями. Он и не подозревал, что это увлечение однажды станет его козырем на поле боя. | Отец %name% был умелым охотником. Хоть %name% и не унаследовал его талант к стрельбе из лука, его мастерство обращения с птицами сделало его незаменимым спутником на охоте. | В юности %name% любил бродить по лесам. Однажды он наткнулся на раненого сокола и взял его под своё крыло. С тех пор %name% стал мастером в обращении с пернатыми.} {Со временем сокольничий понял, что его умение выслеживать зверей в лесу можно с тем же успехом применять для разведки вражеских построений. | Когда из-за неверного целеуказания стрела попала в шею другому леснику, %name% понял, что с обычной соколиной охотой покончено. | К сожалению, неудачный охотничий сезон вынудил птицелова искать другие источники дохода. | Война выгнала дичь из лесов, а вместе с ней и %name%. Теперь он ищет другое занятие.} {Такой зоркий глаз пригодится любому отряду. | Несмотря на скромное происхождение, %name% уже проявил себя как ценный разведчик во многих благородных войнах. | Сокол %name% величественно восседает на его плече. Видно, что они с хозяином — единое целое. | %name% выглядит так, будто ему есть что доказать — его острый взгляд и ловкие движения ещё пригодятся на поле боя. | У сокола на его плече стальной взгляд; похоже, он видел сверху куда больше битв, чем среднестатистический новоиспеч"
     }
+    // en = "hood"
     // FILE: scripts/skills/backgrounds/hackflows/fletcher_background.nut
     {
         en = "Fletcher"
@@ -2302,6 +2551,10 @@ local pairs = [
     {
         en = "{Some say that men are born into their stations, destined either for great things or utter mediocrity by the circumstances of their birth. %name% is a picture perfect contradiction of this mantra. Towering well over six feet tall, %name% exudes an aura of pure strength, but carries himself with a dignified reserve. Nearby peasants whisper amongst themselves in excited tones. Evidently, despite being born in abject poverty and orphaned early in life, %name% eventually became something of a folk hero, with feats including but not limited to facing a band of 20 brigands on his own and emerging victorious. As you ask him to separate the fact from fiction of this particular myth, without looking up from his mug, he merely replies, '25'.}"
         ru = "{Говорят, что люди рождаются каждый в своём положении, и обстоятельства рождения предопределяют их судьбу - быть великими или прозябать в посредственности. %name% - живое опровержение этой мантры. Возвышаясь далеко за шесть футов, %name% излучает ауру чистой силы, но держится с достойной сдержанностью. Крестьяне вокруг взволнованно перешёптываются. Очевидно, что несмотря на рождение в крайней нищете и раннее сиротство, %name% со временем стал народным героем, чьи подвиги включают, помимо прочего, победу над бандой из 20 разбойников в одиночку. Когда вы просите его отделить правду от вымысла в этом конкретном мифе, он, не поднимая глаз от кружки, лишь отвечает: '25'.}"
+    }
+    {
+        en = "Has access to the [Battle Fervor|Perk+perk_battle_fervor] [perk|Concept.Perk] at tier 1 of the perk tree"
+        ru = "Получает доступ к [навыку|Concept.Perk] [Боевой пыл|Perk+perk_battle_fervor] на 1-м уровне дерева навыков"
     }
     // FILE: scripts/skills/backgrounds/hackflows/gardener_background.nut
     {
@@ -2469,6 +2722,10 @@ local pairs = [
         en = "{Having received special combat training in his youth, %name% used his spear proficiency to earn his living by entering and winning jousting tournaments. Yet as time went on the lancer felt the glory in the jousting ring to be incomplete. Now he seeks to make a name for himself in no holds barred combat.}"
         ru = "{Получив особую боевую подготовку в юности, %name% использовал своё мастерство владения копьём, чтобы зарабатывать на жизнь участием и победами в рыцарских турнирах. Но со временем копейщик почувствовал, что славы на турнирной арене недостаточно. Теперь он стремится сделать себе имя в настоящих боях без правил.}"
     }
+    {
+        en = "Has the [Polearm Mastery|Perk+perk_mastery_polearm] [perk|Concept.Perk] permanently for free"
+        ru = "Навсегда и бесплатно получает [навык|Concept.Perk] [Мастерство древкового оружия|Perk+perk_mastery_polearm]"
+    }
     // FILE: scripts/skills/backgrounds/hackflows/leper_background.nut
     {
         en = "Leper"
@@ -2599,6 +2856,10 @@ local pairs = [
     {
         en = "{%name% is considered to be one of the most dangerous bowmen to walk the earth. Legends say that once, he slew 20 men at range in as many seconds, and that subdivisions of noble spy networks would be dedicated to tracking his movements. Sadly, as time went on his old age has deteriorated the most important sense for an archer: sight. Suspecting that if he settled down eventually someone would seek to kill him, %name% now seeks to keep his skills sharp out on the battlefield.}"
         ru = "{%name% считается одним из самых опасных лучников на земле. Легенды гласят, что однажды он уложил 20 человек за столько же секунд, а благородные шпионские сети выделяли целые подразделения, чтобы следить за его перемещениями. К несчастью, время взяло своё, и старость ослабила самое важное для лучника чувство: зрение. Подозревая, что оседлая жизнь рано или поздно приведёт убийц к его порогу, %name% теперь поддерживает свои навыки острыми на поле боя.}"
+    }
+    {
+        en = "Has either [Bow Mastery|Perk+perk_mastery_bow] or [Crossbow Mastery|Perk+perk_mastery_crossbow] permanently for free"
+        ru = "Навсегда и бесплатно получает навык [Мастерство лука|Perk+perk_mastery_bow] или [Мастерство арбалета|Perk+perk_mastery_crossbow]"
     }
     // FILE: scripts/skills/backgrounds/hackflows/myrmidon_background.nut
     {
@@ -2999,6 +3260,10 @@ local pairs = [
     {
         en = "{A popular saying states, there are two types of men: good men, and powerful ones. %name% is a true diamond in the rough, his very existence perfectly contradicting the idiom. Peasants herald the man as a hero, for wherever he goes monster attacks invariably lessen, and then disappear, in intensity. You ask why he is even looking for a mercenary company. He merely tells you that he knows of dens of monsters that even he cannot handle alone. His exorbitant asking salary is simply to cover his services for non monster related contracts in the meantime.}"
         ru = "{Есть такая поговорка: бывают люди хорошие и люди могущественные. %name% — настоящий самородок, само существование которого противоречит этой присказке. Крестьяне славят его как героя, ведь где бы он ни появился, нападения чудовищ неизменно становятся реже, а потом и вовсе прекращаются. На вопрос, зачем ему наниматься в отряд наёмников, он отвечает лишь, что знает о логовах монстров, с которыми даже ему не справиться в одиночку. А его баснословное жалование — всего лишь плата за участие в обычных походах между делом.}"
+    }
+    {
+        en = "Has the [Exude Confidence|Perk+perk_rf_exude_confidence] [perk|Concept.Perk] permanently for free"
+        ru = "Навсегда и бесплатно получает [навык|Concept.Perk] [Излучающий уверенность|Perk+perk_rf_exude_confidence]"
     }
     // FILE: scripts/skills/backgrounds/hackflows/pirate_background.nut
     {

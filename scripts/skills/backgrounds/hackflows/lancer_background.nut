@@ -1,3 +1,4 @@
+local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
 this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_background", {
 	m = {},
 	function create()
@@ -58,7 +59,7 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Has the [Polearm Mastery|Perk+perk_mastery_polearm] [perk|Concept.Perk] permanently for free")
+				text = ::Reforged.Mod.Tooltips.parseString(_("Has the [Polearm Mastery|Perk+perk_mastery_polearm] [perk|Concept.Perk] permanently for free"))
 			});
 		}
 		return ret;

@@ -1,3 +1,4 @@
+local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
 this.folk_hero_background <- this.inherit("scripts/skills/backgrounds/character_background", {
 	m = {},
 	function create()
@@ -64,7 +65,7 @@ this.folk_hero_background <- this.inherit("scripts/skills/backgrounds/character_
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Has access to the [Battle Fervor|Perk+perk_battle_fervor] [perk|Concept.Perk] at tier 1 of the perk tree")
+				text = ::Reforged.Mod.Tooltips.parseString(_("Has access to the [Battle Fervor|Perk+perk_battle_fervor] [perk|Concept.Perk] at tier 1 of the perk tree"))
 			});
 		}
 		return ret;
