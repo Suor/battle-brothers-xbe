@@ -1,5 +1,3 @@
-if (!("Rosetta" in getroottable())) return;
-
 local rosetta = {
     version = "1.0.0"
     mod = {id = ::XBE.ID, version = ::XBE.Version}
@@ -7,8 +5,11 @@ local rosetta = {
     lang = "ru"
     min_rosetta = "0.6.0"
 }
-if ("checkVersion" in ::Rosetta ? !::Rosetta.checkVersion(rosetta)
-        : ::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
+
+if (!("Rosetta" in getroottable())) return;
+if ("checkVersion" in ::Rosetta) { if (!::Rosetta.checkVersion(rosetta)) return }
+else if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
+
 local pairs = [
     // FILE: hackflows/helpers.nut
     // en = "background."
