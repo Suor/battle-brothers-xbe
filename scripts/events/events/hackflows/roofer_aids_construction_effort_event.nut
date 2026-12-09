@@ -10,7 +10,7 @@ this.roofer_aids_construction_effort_event <- this.inherit("scripts/events/event
 		this.m.Cooldown = 30.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_77.png[/img][M] While near the town of %townname%, your mercenary troop is approached by what appears to be a village elder and some desperate looking peasants. They look harmless enough, so you and your men leave your weapons sheathed and hear them out. The elder is the first to speak. %SPEECH_ON%Good day to you gents. I see that you are a crew of tough men with worldy knowledge about yourselves.%SPEECH_OFF% You tell the man to get to the point. %SPEECH_ON%Situation\'s like this, sir. One of our storehouse rooves collapsed just this morn. We\'ve no shortage of strong men or timber, but we lack a man with the ability to lay out roof tiles. Perhaps...?%SPEECH_OFF%",
+			Text = "[img]gfx/ui/events/event_77.png[/img][M] While near the town of %townname%, your mercenary troop is approached by what appears to be a village elder and some desperate looking peasants. They look harmless enough, so you and your men leave your weapons sheathed and hear them out. The elder is the first to speak. %SPEECH_ON%Good day to you gents. I see that you are a crew of tough men with worldly knowledge about yourselves.%SPEECH_OFF% You tell the man to get to the point. %SPEECH_ON%Situation\'s like this, sir. One of our storehouse rooves collapsed just this morn. We\'ve no shortage of strong men or timber, but we lack a man with the ability to lay out roof tiles. Perhaps...?%SPEECH_OFF%",
 			Image = "",
 			List = [],
 			Characters = [],

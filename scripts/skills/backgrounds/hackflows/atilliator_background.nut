@@ -34,7 +34,7 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 
 	function onBuildDescription()
 	{
-		return "{With deft fingers and a gift for linking together machinery, %name% actually began his career as an architect for siege engines. However, after his lord\'s castle was assailed by catapaults and trebuchets of %name%\'s own design, %name% was forced to flee for his life and undergo a hasty career change. Fortunately for him his gift with machines applies just as well to crossbows as it does rockslingers. Having recently caught wind that his original lord has been on the hunt for him, %name% now seeks a more mobile occupation.}";
+		return "{With deft fingers and a gift for linking together machinery, %name% actually began his career as an architect for siege engines. However, after his lord\'s castle was assailed by catapults and trebuchets of %name%\'s own design, %name% was forced to flee for his life and undergo a hasty career change. Fortunately for him his gift with machines applies just as well to crossbows as it does rockslingers. Having recently caught wind that his original lord has been on the hunt for him, %name% now seeks a more mobile occupation.}";
 	}
 
 	function onChangeAttributes()

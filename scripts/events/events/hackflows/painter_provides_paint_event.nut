@@ -9,7 +9,7 @@ this.painter_provides_paint_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 25.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_128.png[/img][M] You and your company are on the road when %painter% the painter taps your shoulder and asks for a moment. %SPEECH_ON%Hey captain. Last time we stopped by a settlement I was able to get some materials for mixing paints. Had a few friends from back in the day, you see. Might not seem like much, but I managed to mix together some sets in the same colors as our banner. Should be able to paint our shields in company colors now!%SPEECH_OFF% You thank %painter% for his efforts. Gaudy as colors and artwork may be to the average mercenary crew, perhaps the visual unity they would bring to the crew would tigthen the bonds between the brothers over time.",
+			Text = "[img]gfx/ui/events/event_128.png[/img][M] You and your company are on the road when %painter% the painter taps your shoulder and asks for a moment. %SPEECH_ON%Hey captain. Last time we stopped by a settlement I was able to get some materials for mixing paints. Had a few friends from back in the day, you see. Might not seem like much, but I managed to mix together some sets in the same colors as our banner. Should be able to paint our shields in company colors now!%SPEECH_OFF% You thank %painter% for his efforts. Gaudy as colors and artwork may be to the average mercenary crew, perhaps the visual unity they would bring to the crew would tighten the bonds between the brothers over time.",
 			Image = "",
 			List = [],
 			Characters = [],

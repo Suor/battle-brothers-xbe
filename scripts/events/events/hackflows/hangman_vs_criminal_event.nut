@@ -10,7 +10,7 @@ this.hangman_vs_criminal_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 30.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_26.png[/img][M] After a long day of marching, your men are gathered around the campfire, sharing stories about their past. Soon it is %hangman% the hangman\'s turn to speak and he simply shrugs. %SPEECH_ON%Not much to say, boys. When I was young our village had a serial rapist. We caught the fucker and had him strung up. Vigilante justice and all that. I had the honor of doinging the stringing...guess folks liked how I did it because soon enough I was doing it for crowns. At some point we even set up a platform with a trapdoor and everything!%SPEECH_OFF%",
+			Text = "[img]gfx/ui/events/event_26.png[/img][M] After a long day of marching, your men are gathered around the campfire, sharing stories about their past. Soon it is %hangman% the hangman\'s turn to speak and he simply shrugs. %SPEECH_ON%Not much to say, boys. When I was young our village had a serial rapist. We caught the fucker and had him strung up. Vigilante justice and all that. I had the honor of doing the stringing...guess folks liked how I did it because soon enough I was doing it for crowns. At some point we even set up a platform with a trapdoor and everything!%SPEECH_OFF%",
 			Image = "",
 			List = [],
 			Characters = [],

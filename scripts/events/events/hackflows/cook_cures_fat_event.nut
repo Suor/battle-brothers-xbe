@@ -16,7 +16,7 @@ this.cook_cures_fat_event <- this.inherit("scripts/events/event", {
 			Characters = [],
 			Options = [
 				{
-					Text = "We\'re lucky to have an cook with us.",
+					Text = "We\'re lucky to have a cook with us.",
 					function getResult( _event )
 					{
 						return 0;

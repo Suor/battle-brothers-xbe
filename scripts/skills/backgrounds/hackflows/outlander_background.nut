@@ -49,7 +49,7 @@ this.outlander_background <- this.inherit("scripts/skills/backgrounds/character_
 			"Maksim"
 			"Ivan"
 			"Vladislav"
-			"Vladmir"
+			"Vladimir"
 			"Yaroslav"
 			"Bogdan"
 			"Miroslav"

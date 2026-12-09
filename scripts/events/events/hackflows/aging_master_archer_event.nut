@@ -9,7 +9,7 @@ this.aging_master_archer_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 30.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_17.png[/img][M] You find %master_archer% sitting hunched on a tree stump, bow slung over his back. You watch as he squints hard into the distance, clenching and unclenching both outstretched hands with an agonzing slowness. He does not seem to be gazing at a physical target, but rather the concept of a time long past, a prize unrecognized until it became impossible to attain. %master_archer% closes his eyes and sighs, bringing his calloused left hand to his eyelids and gently massaging them. %SPEECH_ON%Don\'t need to look to tell that someone is watching, captain. That ability, at least, hasn\'t left me yet.%SPEECH_OFF%",
+			Text = "[img]gfx/ui/events/event_17.png[/img][M] You find %master_archer% sitting hunched on a tree stump, bow slung over his back. You watch as he squints hard into the distance, clenching and unclenching both outstretched hands with an agonizing slowness. He does not seem to be gazing at a physical target, but rather the concept of a time long past, a prize unrecognized until it became impossible to attain. %master_archer% closes his eyes and sighs, bringing his calloused left hand to his eyelids and gently massaging them. %SPEECH_ON%Don\'t need to look to tell that someone is watching, captain. That ability, at least, hasn\'t left me yet.%SPEECH_OFF%",
 			Image = "",
 			List = [],
 			Characters = [],
