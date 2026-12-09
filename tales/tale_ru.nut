@@ -20,7 +20,7 @@ test("hangman vs criminal reads in Russian", function (t) {
     t.eq(texts(ev), {title = "Во время привала...",
         text = ("[img]gfx/ui/events/event_26.png[/img][M] После долгого дневного перехода люди собрались у костра").slice(0, 60),
         buttons = ["..."]}, "screen A");
-    local text = ev.m.ActiveScreen.Text, at = text.find("доходит до "), want = "доходит до " + name + ", палача";
+    local text = ev.m.ActiveScreen.Text, at = text.find("доходит до "), want = "доходит до " + name + ", вешателя";
     t.eq(at == null ? null : text.slice(at, at + want.len()), want, "the name in it");
     ::World.Events.processInput(0);
     t.eq(texts(ev), {title = "Во время привала...",
@@ -33,5 +33,5 @@ test("hangman vs criminal reads in Russian", function (t) {
 test("XBE backgrounds are named in Russian", function (t) {
     local names = ["hackflows/hangman_background", "hackflows/druid_background", "hackflows/herbalist_background", "hackflows/surgeon_background"]
         .map(@(bg) ::Tales.hire(bg).getBackground().getNameOnly());
-    t.eq(names, ["Палач", "Друид", "Травник", "Военный лекарь"]);
+    t.eq(names, ["Вешатель", "Друид", "Травник", "Военный лекарь"]);
 });
