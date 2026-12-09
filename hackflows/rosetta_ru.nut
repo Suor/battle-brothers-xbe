@@ -8,7 +8,7 @@ local rosetta = {
 }
 local pairs = [
     // FILE: hackflows/helpers.nut
-    // en = "<::Legends.BackgroundModifiers[::Legends.Backgrounds.findById(background. + levels.Terrain).Const].Terrain>"
+    // en = "background."
     // FILE: scripts/events/events/hackflows/_add_item3_event.nut
     // en = "A"
     // en = "[img]gfx/ui/events/event_128.png[/img][M] Test Event for adding new items to your stash"
