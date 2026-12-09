@@ -7,7 +7,7 @@ working tree. Tests named `XBE-<n>: ...` describe correct behaviour and fail whi
 ```bash
 cd ~/projects/bbm/bbtales
 ./bbtales.py -j 6 ../xbe/tales                                    # en: 472 tests
-./bbtales.py -j 6 --lang en,ru ../xbe/tales                       # both languages: 940 runs
+./bbtales.py -j 6 --lang en,ru ../xbe/tales                       # both languages: 905 runs
 ./bbtales.py -r mod_backgrounds_and_events==0.8 ../xbe/tales/tale_core.nut   # the 0.8 release: its bugs fail
 ```
 

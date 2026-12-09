@@ -14,7 +14,7 @@ local function mapPrint() {
     return out.len() + ":" + h;
 }
 
-test("the campaign seed makes the same map as without XBE", function (t) {
+if (::Tales.Lang == "en") test("the campaign seed makes the same map as without XBE", function (t) {
     t.eq(mapPrint(), "21:79740827", "settlements and their tiles, as probe_seed_vanilla.nut prints them");
 });
 

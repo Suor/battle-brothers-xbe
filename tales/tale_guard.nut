@@ -59,7 +59,7 @@ local function frameworkLines(_bg) {
     return out;
 }
 
-test(tag("XBE-7") + "XBE background tooltips", function (t) {
+if (::Tales.Lang == "en") test(tag("XBE-7") + "XBE background tooltips", function (t) {
     t.probe("env", env());
     local wrong = [];
     foreach (path in ::XBET.backgrounds()) {

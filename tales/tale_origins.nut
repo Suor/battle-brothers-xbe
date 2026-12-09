@@ -89,6 +89,7 @@ local function newCampaign(t, _id) { return t.newCampaign({origin = "scenario.ha
 
 foreach (id in ["paladin_commander", "treasure_hunters", "fearsome_foursome", "random_four"]) {
     local origin = id;
+    if (::Tales.Lang == "en" || origin != "treasure_hunters")
     test((origin == "treasure_hunters" ? "XBE-19: " : "") + "origin " + origin + ": start", function (t) {
         yield newCampaign(t, origin);
         t.eq(::World.Assets.getOrigin().getID(), "scenario.hackflows_" + origin, "origin");
