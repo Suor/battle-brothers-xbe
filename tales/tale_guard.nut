@@ -36,7 +36,7 @@ local function extraLines(_bg) {
         text = "[color=" + ::Const.UI.Color.PositiveValue + "]+10%[/color] Experience Gain"}];
     if (env() != "reforged") return [];
     local texts = {
-        folk_hero_background = "Has access to the [Battle Fervor|Perk+perk_battle_fervor] [perk|Concept.Perk] at tier 1 of the perk tree"
+        folk_hero_background = "Has access to the [Battle Fervor|Perk+perk_rf_battle_fervor] [perk|Concept.Perk] at tier 1 of the perk tree"
         lancer_background = "Has the [Polearm Mastery|Perk+perk_mastery_polearm] [perk|Concept.Perk] permanently for free"
         master_archer_background = "Has either [Bow Mastery|Perk+perk_mastery_bow] or [Crossbow Mastery|Perk+perk_mastery_crossbow] permanently for free"
         paladin_commander_background = "Has the [Exude Confidence|Perk+perk_rf_exude_confidence] [perk|Concept.Perk] permanently for free"
