@@ -1,14 +1,14 @@
 if (!("Rosetta" in getroottable())) return;
-if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.6.0")) {
-    ::logError("XBE's russian pairs need Rosetta 0.6.0 or newer, " + ::Rosetta.Version + " is installed");
-    return;
-}
 
 local rosetta = {
     version = "1.0.0"
     mod = {id = ::XBE.ID, version = ::XBE.Version}
     author = "hackflow"
     lang = "ru"
+}
+if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.6.0")) {
+    ::logError(rosetta.mod.id + " " + rosetta.lang + " pairs need Rosetta 0.6.0 or newer, " + ::Rosetta.Version + " is installed");
+    return;
 }
 local pairs = [
     // FILE: hackflows/helpers.nut
