@@ -7,11 +7,8 @@ local rosetta = {
     lang = "ru"
     min_rosetta = "0.6.0"
 }
-if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) {
-    ::logError(rosetta.mod.id + " " + rosetta.lang + " pairs need Rosetta " + rosetta.min_rosetta + " or newer, "
-        + ::Rosetta.Version + " is installed");
-    return;
-}
+if ("checkVersion" in ::Rosetta ? !::Rosetta.checkVersion(rosetta)
+        : ::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
 local pairs = [
     // FILE: hackflows/helpers.nut
     // en = "background."
