@@ -7,8 +7,8 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Name = "Lancer";
 		this.m.Icon = "ui/backgrounds/background_lancer.png";
 		this.m.BackgroundDescription = "Lancers, true to their namesake, are extremely proficient with lances and polearms. Though they perform well in jousting tournaments, in terms of general combat hardiness they fall short of true knights.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the lancer left the %companyname% having found the glory the jousting ring never gave him. He returned to the tournaments anyway, and now rides with such skill that few knights are willing to face him. Noble houses pay him handsomely to ride under their colors, and the heralds announce him as the lance of the %companyname%.";
+		this.m.BadEnding = "With the %companyname% in decline, %name% the lancer went back to the tournaments. His heart was no longer in it, and he had grown careless. A splintered lance caught him through the visor in front of a cheering crowd, and he was carried from the lists on his own shield.";
 		this.m.HiringCost = 30;
 		this.m.DailyCost = 22;
 		this.m.Excluded = [

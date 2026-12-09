@@ -7,8 +7,8 @@ this.outlander_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Name = "Outlander";
 		this.m.Icon = "ui/backgrounds/background_outlander.png";
 		this.m.BackgroundDescription = "Outlanders come from faraway lands that take months or even years to reach by ship. They are hard to read at the best of times, but especially so in combat.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the outlander left the %companyname% as mysteriously as he arrived. One day he simply bought passage on a ship bound for distant shores, with a chest full of crowns and a smile no one had ever seen on him before. Months later a parcel came for you, holding a strange carved figure and a letter in a script no scholar can read.";
+		this.m.BadEnding = "%name% the outlander left the declining %companyname% and tried to find his way home. He never did. His accent and strange ways made folk suspicious wherever he went, and in %randomtown% a mob took him for a spy. You never learned his true story, and now you never will.";
 		this.m.HiringCost = 30;
 		this.m.DailyCost = 24;
 		this.m.Excluded = [

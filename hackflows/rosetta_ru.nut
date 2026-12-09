@@ -1415,12 +1415,12 @@ local pairs = [
         ru = "Арбалетчики служили профессиональными стрелками из арбалета в прошлом."
     }
     {
-        en = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he'd wasted all his money and he laughed. He said he'd purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two."
-        ru = "Устав от постоянных сражений, %name%, бывший попрошайка, ушёл из отряда \'%companyname%\'. Вам известно, что он заработал приличное состояние в отряде наёмников, однако, буквально недавно вы видели, как он вновь просил милостыню. Вы поинтересовались, не спустил ли он все деньги, в ответ на что он рассмеялся и рассказал, что купил землю и всё у него отлично. Затем он протянул к вам жестянку и попросил монетку. Вы дали ему две."
+        en = "When the fame of the %companyname% was at its height, %name% the arbalester finally took his leave. Rumor has it that he tracked down the nobleman who had murdered his father and, true to his oath, put a bolt between the man's eyes from three hundred paces. He was never caught. These days he keeps a small workshop in %randomtown%, making bows as fine as his father's once were."
+        ru = "Когда слава отряда «%companyname%» была в зените, арбалетчик %name% наконец попрощался с товарищами. Говорят, он выследил вельможу, убившего его отца, и, верный клятве, всадил ему болт точно между глаз с трёхсот шагов. Его так и не поймали. Теперь у него небольшая мастерская в %randomtown%, где он делает луки не хуже отцовских."
     }
     {
-        en = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger."
-        ru = "Жизнь бойца тяжела, и %name%, бывший попрошайка, счёл нужным отойти от неё, прежде чем она сведёт его в могилу. К сожалению, он вновь стал попрошайничать. Говорят, что какой-то дворянин очистил город от сброда и отправил их маршем на север, несмотря на то, что была зима. Замёрзший и голодный, %name% умер на обочине дороги, с примёрзшей к пальцу жестяной кружкой."
+        en = "%name% the arbalester left the crumbling %companyname% to fulfill the oath he had sworn as a boy. He found the nobleman who had murdered his father, but his hands shook as he took aim and the bolt went wide. The guards dragged him into the courtyard and hanged him from the very battlements he had once refused to stand watch on."
+        ru = "Арбалетчик %name% покинул разваливающийся отряд «%companyname%», чтобы исполнить клятву, данную ещё мальчишкой. Он нашёл вельможу, убившего его отца, но, когда он прицелился, руки его дрогнули, и болт ушёл мимо. Стража выволокла его во двор и повесила на тех самых крепостных стенах, на которых он когда-то отказался стоять в дозоре."
     }
     {
         en = "the Arbalester"
@@ -1452,12 +1452,12 @@ local pairs = [
         ru = "Оружейники кое-что смыслят в стрелковом оружии, которое когда-то мастерили."
     }
     {
-        en = "While at a jousting tournament, a young boy was using an oddly shaped, yet perfectly crafted bow. His aiming hand was shaky, yet the arrows did not wobble upon being loosed. After he won the competition, you inquired about where the boy had gotten such an incredible bow. He stated that a bowyer by the name of %name% had crafted it. Apparently, he's known for making the finest bows in all the land!"
-        ru = "Во время рыцарского турнира вы увидели юнца, стрелявшего из лука очень странной формы, но между тем превосходного качества. Наконечники замерших на натянутой тетиве стрел постоянно гуляли из стороны в сторону, но в итоге все они летели прямо в яблочко. После того, как он выиграл соревнование стрелков, вы полюбопытствовали, где же он взял этот потрясающий лук. Он сказал, что его изготовил мастер %name%. И верно, слава о его превосходных луках разлетелась по всей земле!"
+        en = "%name% the atilliator retired from the %companyname% a wealthy man. Tired of hiding from his old lord, he sold his services to the lord's rivals and built them siege engines the likes of which the land had never seen. His former master's castle fell within a fortnight. Last you heard, %name% was an honored guest at the court of a great noble house, tinkering with a crossbow that loads itself."
+        ru = "Оружейник %name% ушёл из отряда «%companyname%» богатым человеком. Устав прятаться от бывшего господина, он предложил свои услуги его соперникам и построил им осадные машины, каких эти земли ещё не видывали. Замок бывшего хозяина пал за две недели. По последним слухам, %name% живёт почётным гостем при дворе одного из знатных домов и мастерит арбалет, который заряжается сам."
     }
     {
-        en = "After you left the %companyname%, you sent a letter inquiring about the status of %name% the bowyer. You got word that he had discovered a way to craft the finest bow possible and, instead of giving this secret to the company, he departed to start his own business. He did not get far: whatever he had learned about his trade died with him on a muddy road out {north | south | west | east} of here, his body ironically skewered with what is said to have been a dozen arrows."
-        ru = "После того, как вы покинули отряд \'%companyname%\', вы отправили письмо с указанным на нём адресатом \'%name%\', чтобы узнать о состоянии дел мастера. В ответ вы получили весть о том, что он нашёл способ изготовить по-настоящему совершенный лук и, вместо того, чтобы поделиться секретом с отрядом, он ушёл от своих товарищей, чтобы основать своё дело. Но далеко он не ушёл: его секрет умер вместе с ним прямо на грязной дороге. {к северу | к югу | к западу | к востоку} отсюда, его тело по иронии судьбы было прошито по меньшей мере дюжиной стрел."
+        en = "As the %companyname% fell apart, %name% the atilliator slipped away, hoping to vanish into some quiet workshop. His old lord's men found him there within a year. They say the lord had him strapped to one of the catapults of his own design and hurled at the walls of a rebel town. Nobody claimed what was left."
+        ru = "Когда отряд «%companyname%» начал разваливаться, оружейник %name% тихо ушёл, надеясь затеряться в какой-нибудь неприметной мастерской. Люди бывшего господина нашли его меньше чем через год. Говорят, лорд велел привязать его к одной из катапульт его же собственной конструкции и швырнуть на стены мятежного города. Останки так никто и не забрал."
     }
     {
         en = "the Crossbow Crafter"
@@ -1487,6 +1487,14 @@ local pairs = [
     {
         en = "Barkeeps have some brawling experience from breaking up fights at the taverns they work in."
         ru = "Трактирщики имеют опыт в драках, ведь им часто приходится разнимать потасовки в своих заведениях."
+    }
+    {
+        en = "%name% the barkeep put his share of the %companyname%'s coin into a tavern of his own in %randomtown%. The place is always full: the brawls are short, the beer is honest and the stories are the best in the land, since half of them are about the %companyname%. An old mercenary's axe hangs above the bar, and nobody has ever made him take it down."
+        ru = "Трактирщик %name% вложил свою долю из казны отряда «%companyname%» в собственную таверну в %randomtown%. Там всегда полно народу: драки короткие, пиво честное, а байки лучшие во всём краю — ведь половина из них про отряд «%companyname%». Над стойкой висит старый наёмничий топор, и никто ещё не заставил хозяина его снять."
+    }
+    {
+        en = "When the %companyname% began to crumble, %name% the barkeep went back to pouring drinks. He never lacked for patrons, but drank most of his stock himself, telling the same old war stories to anyone who would listen and to many who would not. One winter night he broke up one fight too many and was found in the snow behind the tavern with a knife in his back."
+        ru = "Когда отряд «%companyname%» начал рушиться, трактирщик %name% вернулся за стойку. В посетителях недостатка не было, но львиную долю запасов он выпивал сам, пересказывая одни и те же военные истории всем, кто готов был слушать, и многим, кто не был. Однажды зимней ночью он разнял на одну драку больше, чем следовало, и наутро его нашли в снегу за таверной с ножом в спине."
     }
     {
         en = "the Bartender"
@@ -1530,12 +1538,12 @@ local pairs = [
         ru = "Убей или умри. Берсерки — люди, закалённые жестокими испытаниями с рождения, и потому являются бесстрашными воинами от природы."
     }
     {
-        en = "While the %companyname% visited a town for rest and recuperation, a local princess took a shine to %name% the wildman. He was 'purchased' for a large sum of gold and given to the noblewoman. You went and visited the man recently. For dinner, he sat at a kingly table, grinning goofily and mimicking the nobles around him as best he could. His new and inexplicable wife adored him, and him her. When you said your goodbyes, he offered you a heavy golden crown off the top of his head. It weighed heavy with traditions and ancient histories. You said it'd be best if he kept it. The wildman shrugged and walked off, spinning the circlet around a finger."
-        ru = "Когда %companyname% остановилась в городе для отдыха, местная принцесса положила глаз на %name% дикаря. Его 'купили' за кругленькую сумму и отдали знатной даме. Недавно вы навестили его. За королевским столом он сидел с глуповатой улыбкой, изо всех сил подражая окружающим дворянам. Его новая и неожиданная жена обожала его, а он её. Прощаясь, он предложил вам тяжёлую золотую корону со своей головы. Она была полна традиций и древней истории. Вы сказали, что ему лучше оставить её себе. Дикарь пожал плечами и ушёл, крутя венец на пальце."
+        en = "%name% the berserker never quite fit in a world of walls and coin, yet he stayed with the %companyname% long enough to see it rise to glory. Then one morning his bedroll was empty. Woodsmen still speak of a scarred giant in the deep forests who guards them from beasts and asks nothing in return but a share of the meat."
+        ru = "Берсерку %name% так и не нашлось места в мире стен и монет, но он оставался в отряде «%companyname%», пока тот не достиг славы. А потом однажды утром его лежанка оказалась пуста. Лесорубы до сих пор рассказывают об исполосованном шрамами великане из глухой чащи, который защищает их от зверья и просит взамен лишь долю мяса."
     }
     {
-        en = "%name% the wildman stayed with the fragmenting %companyname% for a time and then, just like that, he was gone. The company went out looking for him in a forest, eventually finding some sort of crude note: an enormous pile of crowns next to a dirt-drawing of the %companyname% and some of its members, all of them being hugged by a big, literal stick figure with a goofy smile on its face. There was also an offering of a dead, half-eaten rabbit."
-        ru = "%name% дикарь пробыл с разваливающейся %companyname% некоторое время, а потом просто исчез. Отряд отправился искать его в лесу и в итоге нашёл странную записку: огромную кучу корон рядом с рисунком на земле, изображавшим %companyname% и некоторых её членов, которых обнимала большая, буквально палочная фигура с глуповатой улыбкой. Рядом также лежал подарок — мёртвый, наполовину съеденный кролик."
+        en = "As the %companyname% fell apart, %name% the berserker found nothing left to fight for and went looking for something to fight instead. He threw himself at a greenskin warband alone, roaring, and it took them the better part of an hour to bring him down. The orcs are said to have kept his skull as a trophy, and to fear it still."
+        ru = "Когда отряд «%companyname%» распался, берсерку %name% стало не за что сражаться, и он отправился искать, с кем бы сразиться. В одиночку, с рёвом, он бросился на банду зеленокожих, и им понадобился почти целый час, чтобы его свалить. Говорят, орки забрали его череп как трофей и боятся его до сих пор."
     }
     {
         en = "the Berserker"
@@ -1574,6 +1582,14 @@ local pairs = [
     {
         en = "The endurance and precision needed to forge weapons of war gives blacksmiths a head start in becoming combat ready."
         ru = "Выносливость и точность, необходимые для ковки боевого оружия, дают кузнецам преимущество в освоении боевых искусств."
+    }
+    {
+        en = "Having had his fill of battle, %name% the blacksmith retired from the %companyname% and opened a forge in %randomtown%. Word of the masterworks he made for the company spread far, and now knights wait months for one of his blades. He still mends the arms of passing sellswords for free, as long as they can tell him a good story about the %companyname%."
+        ru = "Навоевавшись вдоволь, кузнец %name% ушёл из отряда «%companyname%» и открыл кузню в %randomtown%. Слава о шедеврах, что он ковал для отряда, разошлась далеко, и теперь рыцари месяцами ждут его клинков. Проходящим наёмникам он до сих пор чинит оружие даром — если те расскажут ему хорошую историю об отряде «%companyname%»."
+    }
+    {
+        en = "%name% the blacksmith left the declining %companyname% and went back to his anvil. Times were hard and he took any work he could get, even forging blades for a band of brigands. When the lord's men stormed their camp, they found the smith among them and hanged him alongside the rest, his own swords piled beneath the gallows."
+        ru = "Кузнец %name% покинул угасающий отряд «%companyname%» и вернулся к наковальне. Времена были тяжёлые, и он брался за любую работу — даже ковал клинки для шайки разбойников. Когда люди лорда взяли их лагерь штурмом, кузнеца нашли среди бандитов и повесили вместе со всеми, а под виселицей свалили в кучу его же мечи."
     }
     {
         en = "the Smith"
@@ -1624,6 +1640,14 @@ local pairs = [
     {
         en = "Bodyguards are burly men that specialize in keeping people of interest from being killed."
         ru = "Телохранители — крепкие мужчины, которые специализируются на защите важных персон от смерти."
+    }
+    {
+        en = "%name% the bodyguard left the %companyname% with a fortune and a name. Before long he was shielding a powerful duke, and it is said that three assassins have already died at his hands. The duke trusts him like a brother, and this time there is an heir for him to watch over as well."
+        ru = "Телохранитель %name% ушёл из отряда «%companyname%» с состоянием и громким именем. Вскоре он уже охранял могущественного герцога, и говорят, от его руки пали уже три убийцы. Герцог доверяет ему как брату, и на этот раз есть ещё и наследник, за которым нужно приглядывать."
+    }
+    {
+        en = "%name% the bodyguard left the collapsing %companyname% and sold his shield to a merchant prince. When the assassins came one night, he stood in the doorway and held them back until the arrows found him. The merchant had slipped out the back long before, and never paid his widow a crown."
+        ru = "Телохранитель %name% покинул рушащийся отряд «%companyname%» и нанялся охранять богатого купца. Когда однажды ночью пришли убийцы, он встал в дверях и сдерживал их, пока его не нашли стрелы. Купец к тому времени давно сбежал через чёрный ход и так и не заплатил его вдове ни кроны."
     }
     {
         en = "the Bodyguard"
@@ -1691,6 +1715,14 @@ local pairs = [
         ru = "Главное - упорство. Охотникам за головами хорошо платят за поимку любого человека, живым или мертвым."
     }
     {
+        en = "%name% the bounty hunter left the %companyname% as quietly as he had joined it. A few seasons later, wanted posters across the land began to come down one after another. They say he has bagged half the outlaws in the realm and the other half have fled overseas. When you once asked him what he meant to do with all that coin, he only shrugged and said he would do more of the same."
+        ru = "Охотник за головами %name% ушёл из отряда «%companyname%» так же тихо, как когда-то пришёл. Через несколько сезонов по всему краю одно за другим начали исчезать объявления о розыске. Говорят, он переловил половину разбойников королевства, а вторая половина бежала за море. Когда вы однажды спросили, что он собирается делать со всеми этими деньгами, он лишь пожал плечами и ответил, что продолжит в том же духе."
+    }
+    {
+        en = "After the %companyname% fell apart, %name% the bounty hunter went back to chasing heads. One of them was worth more than the rest: an outlaw who had once ridden with the company. %name% caught him, but the man's friends caught %name%. His body was hung at a crossroads with his own bounty poster nailed to his chest."
+        ru = "После распада отряда «%companyname%» охотник за головами %name% вернулся к прежнему ремеслу. Одна голова стоила дороже прочих — разбойник, когда-то ходивший с отрядом. %name% его поймал, но дружки разбойника поймали самого охотника. Его тело повесили на перекрёстке, прибив к груди объявление о награде за его собственную голову."
+    }
+    {
         en = "the Hunter"
         ru = "Охотник"
     }
@@ -1740,6 +1772,14 @@ local pairs = [
         ru = "Плотников часто можно встретить в лесных поселениях, где они занимаются важным делом превращения бревен в качественные доски."
     }
     {
+        en = "%name% the carpenter retired from the %companyname% with enough crowns to open a workshop of his own. On one trip into the forest he finally learned what had become of his older brother, though he never told anyone what he found. He now makes the finest furniture in %randomtown%, and every piece bears a small carving of two brothers chopping wood."
+        ru = "Плотник %name% ушёл из отряда «%companyname%», скопив достаточно крон на собственную мастерскую. Во время одного из походов в лес он наконец узнал, что случилось с его старшим братом, но так никому и не рассказал, что нашёл. Теперь он делает лучшую мебель в %randomtown%, и на каждой его вещи вырезаны два брата, рубящие дрова."
+    }
+    {
+        en = "With the %companyname% falling apart, %name% the carpenter went back into the forest to learn the fate of his lost brother once and for all. He never came back either. Woodsmen speak of two axes found buried side by side in an old stump, and of whispers among the trees at dusk."
+        ru = "Когда отряд «%companyname%» начал разваливаться, плотник %name% снова ушёл в лес, чтобы раз и навсегда узнать судьбу пропавшего брата. Он тоже не вернулся. Лесорубы рассказывают о двух топорах, вбитых бок о бок в старый пень, и о шёпоте среди деревьев в сумерках."
+    }
+    {
         en = "the Craftsman"
         ru = "Мастеровой"
     }
@@ -1763,6 +1803,14 @@ local pairs = [
     {
         en = "Cartographers specialize in the creation of accurate maps. Unlike historians, they have modest experience outdoors from their time spent travelling with supply caravans to map the landscape."
         ru = "Картографы специализируются на создании точных карт. В отличие от летописцев, они имеют некоторый опыт походной жизни, полученный во время путешествий с торговыми караванами для составления карт местности."
+    }
+    {
+        en = "%name% the cartographer left the %companyname% to chart the lands beyond the edges of every known map. The maps he sends back are so accurate that noble houses fight over the copies. The sickly boy his hometown once scorned now has a mountain pass named after him."
+        ru = "Картограф %name% ушёл из отряда «%companyname%», чтобы нанести на карту земли за краем всех известных карт. Присылаемые им карты так точны, что знатные дома дерутся за их копии. Именем болезненного мальчишки, которого когда-то презирал родной город, теперь назван горный перевал."
+    }
+    {
+        en = "%name% the cartographer left the failing %companyname% to map a stretch of wilderness no one had charted before. His frail health gave out somewhere in the marshes. A trapper found his body months later, curled around a satchel of maps, the last one ending abruptly halfway across the page."
+        ru = "Картограф %name% покинул слабеющий отряд «%companyname%», чтобы составить карту глуши, куда ещё никто не забирался. Слабое здоровье подвело его где-то среди болот. Спустя несколько месяцев охотник нашёл его тело, свернувшееся вокруг сумки с картами; последняя из них обрывалась на середине листа."
     }
     {
         en = "the Studious"
@@ -1799,12 +1847,12 @@ local pairs = [
         ru = "Чемпионы — это рыцари, прославившиеся как бойцы один на один. Такие именитые воины обычно служат знатным домам и редко ищут работу наёмника."
     }
     {
-        en = "A man like %name% would always find a way. The hedge knight eventually, if not inevitably, left the company and set out on his own. Unlike many other brothers, he did not spend his crowns on land or ladders with which to climb the noble life. Instead, he bought himself the finest war horses and the talents of armorers. The behemoth of a man rode from one jousting tournament to the next, winning them all with ease. He's still at it to this day, and you think he won't stop until he's dead. The hedge knight simply knows no other life."
-        ru = "Такой человек, как %name%, всегда следует собственному пути. Спустя некоторое время, и это было неизбежно, он оставил отряд и продолжил своё одинокое странствие. Мирная жизнь землевладельца и дворянский титул не привлекали его. Все средства он вложил в великолепных боевых скакунов и таланты оружейников. Человек-гора, облачённый в сияющие доспехи, он странствует по миру, от турнира к турниру, выигрывая все их с лёгкостью. И, похоже, одна лишь смерть сможет уложить его в пыль ристалища. Межевой рыцарь не ведает иной жизни."
+        en = "%name% the champion left the %companyname% having found all the adventure he ever wanted. He returned to the training hall, but now noble houses send their heirs to him from across the land and pay a fortune for the privilege. Not one of his pupils has lost a duel, and %name% himself has yet to lose one."
+        ru = "Чемпион %name% ушёл из отряда «%companyname%», вдоволь насытившись приключениями. Он вернулся в учебный зал, но теперь знатные дома со всего края присылают к нему своих наследников и платят за это целое состояние. Ни один из его учеников не проиграл поединка, да и сам %name% пока не проиграл ни одного."
     }
     {
-        en = "%name% the hedge knight eventually left the company. He traveled the lands, returning to his favorite past time of jousting, which was really a cover for his real favorite past time of lancing men off horses in a shower of splinters and glory. At some point, he was ordered to 'throw' a match against a pitiful and gangly prince to earn the nobleman some prestige. Instead, the hedge knight drove his lance through the man's skull. Furious, the lord of the land ordered the hedge knight killed. They say over a hundred soldiers took to his home and only half returned alive."
-        ru = "%name%, межевой рыцарь, покинул отряд, вернувшись к славным полям ристалищ. Треск дерева и скрежет стали, поверженный соперник, рёв толпы и он, в ореоле щепок и славы - вот истинная страсть этого человека. Однажды ему приказали уступить какому-то жалкому, неуклюжему принцу, дабы заработать тому толику славы. Копьё, направленное недрогнувшей рукой, пробило череп несчастного. В ярости, местный лорд приказал убить непокорного рыцаря. Поговаривают, сотня солдат набросилась на него, и только половина из них вернулась живыми."
+        en = "When the %companyname% fell into decline, %name% the champion took to dueling for coin. He won every bout until a nobleman who had lost a fortune betting against him had his wine poisoned before a match. %name% fought anyway and won, then collapsed in the sand and never rose again."
+        ru = "Когда отряд «%companyname%» пришёл в упадок, чемпион %name% стал драться на поединках за деньги. Он выигрывал каждый бой, пока один вельможа, проигравший на ставках против него целое состояние, не велел подсыпать ему яду в вино перед схваткой. %name% всё равно вышел на бой и победил, а потом рухнул на песок и больше не поднялся."
     }
     {
         en = "the Legendary"
@@ -1864,6 +1912,14 @@ local pairs = [
         ru = "Сапожники — скромные люди, зарабатывающие на жизнь изготовлением обуви всех видов."
     }
     {
+        en = "%name% the cobbler retired from the %companyname% with far more coin than shoemaking ever earned him. He opened a shop in %randomtown% and still makes boots, but now only for those who can afford them. Sellswords get a discount, provided they have heard of the %companyname%."
+        ru = "Сапожник %name% ушёл из отряда «%companyname%» с такими деньгами, каких сапожное ремесло ему никогда не приносило. Он открыл лавку в %randomtown% и по-прежнему шьёт сапоги, но теперь только тем, кому они по карману. Наёмникам — скидка, если они слыхали об отряде «%companyname%»."
+    }
+    {
+        en = "%name% the cobbler left the collapsing %companyname% and went back to his last and awl. The war had left plenty of men in need of boots and few with coin to pay for them. Last you heard, he was mending shoes for scraps of bread, his own worn through."
+        ru = "Сапожник %name% покинул рушащийся отряд «%companyname%» и вернулся к колодке и шилу. Война оставила много людей, которым нужны сапоги, и мало тех, кому есть чем за них заплатить. По последним слухам, он чинит обувь за корку хлеба, а его собственные сапоги давно прохудились."
+    }
+    {
         en = "the Shoemaker"
         ru = "Башмачник"
     }
@@ -1899,6 +1955,14 @@ local pairs = [
     {
         en = "Con artists make their living by swindling other folks. Those astute enough to realize when they are pressing their luck often turn to mercenary work to begin anew."
         ru = "Мошенники зарабатывают на обмане других людей. Те из них, кто достаточно смышлен, чтобы понять, когда пора делать ноги, часто подаются в наёмники, чтобы начать всё с чистого листа."
+    }
+    {
+        en = "%name% the con artist retired from the %companyname% with a heavy purse, most of it even earned honestly. He bought himself a new name and a minor title, and now dines at the table of a great noble house. You sometimes wonder whether the title is real, and suspect even he no longer remembers."
+        ru = "Мошенник %name% ушёл из отряда «%companyname%» с тугим кошельком, и почти всё в нём было даже заработано честно. Он купил себе новое имя и скромный титул и теперь обедает за столом одного из знатных домов. Порой вы гадаете, настоящий ли у него титул, и подозреваете, что он и сам этого уже не помнит."
+    }
+    {
+        en = "%name% the con artist left the declining %companyname% before anyone could ask about the missing crowns. He went back to swindling, but without sellswords at his back his luck soon ran out. In %randomtown% he tried his shell game on the wrong man, and the townsfolk tarred and feathered him and ran him out of town."
+        ru = "Мошенник %name% покинул угасающий отряд «%companyname%», пока никто не успел спросить о пропавших кронах. Он вернулся к надувательству, но без наёмников за спиной удача быстро от него отвернулась. В %randomtown% он сыграл в напёрстки не с тем человеком, и горожане вываляли его в смоле и перьях и выгнали прочь."
     }
     {
         en = "the Con Artist"
@@ -1946,6 +2010,14 @@ local pairs = [
         ru = "Повара редко имеют боевой опыт или опыт путешествий, проведя большую часть карьеры на кухне, готовя изысканные блюда для местной знати."
     }
     {
+        en = "%name% the cook retired from the %companyname% and opened an inn whose kitchen became famous across the land. Lords travel for days to taste his stews, and on holidays he still sends a cart of food to the poor, as a lord once did for him. He is never hungry anymore, and judging by his waistline, he never will be again."
+        ru = "Повар %name% ушёл из отряда «%companyname%» и открыл постоялый двор, кухня которого прославилась на весь край. Лорды едут по нескольку дней, чтобы отведать его похлёбки, а по праздникам он, как когда-то один лорд для него, отправляет беднякам телегу угощений. Голодать ему больше не приходится, и, судя по его талии, уже не придётся."
+    }
+    {
+        en = "%name% the cook left the declining %companyname% and found work in a nobleman's kitchen once more. Old habits die hard: when famine struck, he was caught in the larder again, this time with a whole ham under his arm. The lord had his hands cut off, and you hear he now begs at the gates of %randomtown%."
+        ru = "Повар %name% покинул угасающий отряд «%companyname%» и снова устроился на кухню к вельможе. Старые привычки живучи: когда пришёл голод, его опять поймали в кладовой, на этот раз с целым окороком под мышкой. Лорд велел отрубить ему руки, и, говорят, теперь он просит милостыню у городских ворот в %randomtown%."
+    }
+    {
         en = "the Cook"
         ru = "Повар"
     }
@@ -1973,6 +2045,14 @@ local pairs = [
     {
         en = "Dissenters have trouble keeping their mouths shut, seeking mercenary work as a means to escape a grisly end at the hands of goons hired by the targets of their denunciations."
         ru = "Смутьяны не держат язык за зубами и ищут работу наёмника, чтобы избежать жестокой расправы от головорезов, нанятых теми, кого они обличают."
+    }
+    {
+        en = "%name% the dissenter left the %companyname% with a purse full of crowns and spent every last one on pamphlets, scribes and bribes. At last his words found ears: the peasants of %randomtown% rose up and drove out their lord. %name% refused the seat they offered him, saying only that no man should hold it."
+        ru = "Смутьян %name% ушёл из отряда «%companyname%» с полным кошельком и потратил всё до последней кроны на листовки, писцов и взятки. Наконец его слова были услышаны: крестьяне в %randomtown% восстали и изгнали своего лорда. %name% отказался от места, которое ему предложили, сказав лишь, что никто не должен его занимать."
+    }
+    {
+        en = "%name% the dissenter left the crumbling %companyname% and went back to shouting in town squares. Without the company to protect him, someone finally decided he was a threat after all. He was hanged without trial on a charge no one bothered to name, just as his father had been."
+        ru = "Смутьян %name% покинул разваливающийся отряд «%companyname%» и снова принялся кричать на площадях. Без защиты отряда кто-то всё же счёл его угрозой. Его повесили без суда по обвинению, которое никто даже не потрудился назвать, — так же, как когда-то его отца."
     }
     {
         en = "the Dissenter"
@@ -2008,8 +2088,12 @@ local pairs = [
         ru = "По разным причинам бродяги не имеют города, который могли бы назвать домом, скитаясь от места к месту и берясь за случайную работу, чтобы не умереть с голоду."
     }
     {
-        en = "Having enough of all the fighting, %name% the once-drifter retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he'd wasted all his money and he laughed. He said he'd purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two."
-        ru = "Устав от всех сражений, %name%, бывший бездомный, покинул %companyname%. Вы знаете, что он неплохо заработал в отряде наёмников, но на днях видели его снова просящим милостыню. Вы спросили, не растратил ли он все деньги, а он рассмеялся. Сказал, что купил земли и у него всё в порядке. Затем протянул свою жестянку и попросил крону. Вы дали ему две."
+        en = "%name% the drifter found in the %companyname% the purpose he had sought all his life. When he finally retired, he did not drift for long: he bought a farm, married and settled down. Every year, on the day he joined the company, he raises a cup to its name."
+        ru = "Бездомный %name% обрёл в отряде «%companyname%» цель, которую искал всю жизнь. Уйдя на покой, он недолго скитался: купил ферму, женился и осел. Каждый год в тот день, когда он вступил в отряд, он поднимает кружку за его имя."
+    }
+    {
+        en = "After the %companyname% fell apart, %name% the drifter went back to wandering, as aimless as the day you met him. Each town found him a little poorer and a little emptier. Last you heard, he was seen walking north into the snow, and no one saw him walk back."
+        ru = "После распада отряда «%companyname%» бездомный %name% снова пустился в скитания, такой же потерянный, как в день вашей встречи. В каждом новом городе он был чуть беднее и чуть опустошённее. Последний раз его видели уходящим на север, в снега, и обратно его никто не видел."
     }
     {
         en = "the Drifter"
@@ -2047,6 +2131,14 @@ local pairs = [
     {
         en = "Druids are men that are more in tune with mystic forces than the average layman."
         ru = "Друиды - это люди, более чуткие к мистическим силам, чем обычные смертные."
+    }
+    {
+        en = "%name% the druid left the %companyname%, saying the prophecy was fulfilled and the horrors held back, at least for this age. He returned to the wild and now tends a sacred grove where villagers come to ask blessings for their crops. Children whisper that the trees there move at night."
+        ru = "Друид %name% ушёл из отряда «%companyname%», сказав, что пророчество исполнилось и ужасы отброшены — по крайней мере, в этот век. Он вернулся в дикие земли и теперь хранит священную рощу, куда крестьяне приходят просить благословения для урожая. Дети шепчутся, что по ночам деревья там ходят."
+    }
+    {
+        en = "As the %companyname% declined, %name% the druid grew restless, muttering that the prophecy was not yet done and that the company had failed it. One night he walked into the forest painted head to toe in runes. Hunters later found a ring of blood-stained stones, but not a trace of the druid."
+        ru = "По мере того как отряд «%companyname%» угасал, друид %name% становился всё беспокойнее и бормотал, что пророчество ещё не исполнено и что отряд его подвёл. Однажды ночью он ушёл в лес, с головы до ног покрытый рунами. Позже охотники нашли круг из окровавленных камней, но от самого друида не осталось и следа."
     }
     {
         en = "the Druid"
@@ -2143,6 +2235,14 @@ local pairs = [
         ru = "Стрелоделы делают и продают стрелы."
     }
     {
+        en = "%name% the fletcher left the %companyname% after his arrows had won it more battles than anyone could count. He opened a workshop in %randomtown% and became the supplier of every archer worth his bowstring. Somewhere in the history books, between the kings and the battles, there is a short line about the fletcher who armed them."
+        ru = "Стрелодел %name% ушёл из отряда «%companyname%» после того, как его стрелы принесли отряду больше побед, чем можно сосчитать. Он открыл мастерскую в %randomtown% и стал снабжать каждого лучника, который чего-то стоит. Где-то в летописях, между королями и битвами, есть короткая строчка о мастере, который их вооружал."
+    }
+    {
+        en = "%name% the fletcher left the dwindling %companyname% and went back to his workshop. The war brought plenty of orders, but also plenty of buyers who never paid. In the end a lord's quartermaster called him a thief for asking for his due, and %name% was thrown into a dungeon, where they say he remains to this day."
+        ru = "Стрелодел %name% покинул редеющий отряд «%companyname%» и вернулся в мастерскую. Война принесла много заказов, но и много покупателей, которые не платили. В конце концов интендант одного лорда объявил его вором за то, что тот потребовал своё, и %name% бросили в темницу, где он, говорят, сидит по сей день."
+    }
+    {
         en = "the Arrowmaker"
         ru = "Стрелодел"
     }
@@ -2162,6 +2262,14 @@ local pairs = [
     {
         en = "Folk heroes are commoners that have achieved great heights, earning the admiration of the peasantry and begrudging respect of knights with their mythical deeds."
         ru = "Народные герои - простолюдины, достигшие небывалых высот, заслужившие восхищение крестьян и неохотное уважение рыцарей своими легендарными подвигами."
+    }
+    {
+        en = "%name% the folk hero left the %companyname% and returned to the common folk who first sang his praises. He spent his crowns building walls and training militias in villages across the land, and now there are songs about him in every tavern. Knights still grumble when his name comes up, but none of them would dare face him."
+        ru = "Народный герой %name% ушёл из отряда «%companyname%» и вернулся к простым людям, которые первыми воспели его подвиги. Свои кроны он тратил на стены и ополчения для деревень по всему краю, и теперь о нём поют в каждой таверне. Рыцари по-прежнему ворчат, когда речь заходит о нём, но ни один не осмелился бы выйти против него."
+    }
+    {
+        en = "When the %companyname% fell, %name% the folk hero returned to the village where he was born. Brigands came the next spring, twenty or more, just like in the old tale. He faced them alone again, and this time the tale ended differently. The villagers buried him beneath the oak where children now play at being him."
+        ru = "Когда отряд «%companyname%» пал, народный герой %name% вернулся в родную деревню. Следующей весной пришли разбойники — двадцать, а то и больше, совсем как в старой байке. Он снова вышел против них один, но на этот раз байка закончилась иначе. Крестьяне похоронили его под дубом, где теперь дети играют, изображая его."
     }
     {
         en = "the Hero"
@@ -2205,6 +2313,14 @@ local pairs = [
         ru = "Садовники - это люди с врождённым талантом к растениям, которых часто нанимают дворяне для ухода за роскошными садами - символами статуса."
     }
     {
+        en = "%name% the gardener left the %companyname% with enough coin to buy a small estate of his own. The gardens he planted there soon outshone those of the castle he once fled, and noblemen now pay to stroll through them. Once the very lord whose household had accused him came to visit and did not recognize him. %name% had the courtesy not to remind him."
+        ru = "Садовник %name% ушёл из отряда «%companyname%», скопив на небольшое собственное поместье. Сады, которые он там разбил, вскоре затмили сады замка, откуда он когда-то бежал, и теперь знать платит за прогулку по ним. Однажды к нему наведался тот самый лорд, чьи домочадцы когда-то его оклеветали, и не узнал его. %name% из вежливости не стал ему напоминать."
+    }
+    {
+        en = "%name% the gardener left the falling %companyname% and sought work tending gardens once more. He was hired at a castle not far from the one he had fled, and it did not take long for someone to recognize him. The old lord, still nursing his grudge, had him buried alive in his own flowerbed."
+        ru = "Садовник %name% покинул рушащийся отряд «%companyname%» и снова стал искать работу в садах. Его наняли в замок неподалёку от того, откуда он бежал, и вскоре кто-то его узнал. Старый лорд, так и не забывший обиды, велел закопать его заживо в его же цветнике."
+    }
+    {
         en = "the Gardener"
         ru = "Садовник"
     }
@@ -2231,12 +2347,12 @@ local pairs = [
         ru = "Вешатели не понаслышке знакомы со смертью, но не видали её во всём многообразии неуклюжих способов, что встречаются на поле боя."
     }
     {
-        en = "A former militiaman such as %name% eventually left the %companyname%. He traveled the lands, visiting villages and helping them establish credible militias with which to defend themselves. Finding success in an increasingly dangerous world, %name% eventually came to be a known name, called upon as a sort of 'fixer' to come and ensure these villages would remain safe. Last you heard, he's purchased a plot of land and was raising a family far from the strife of the world."
-        ru = "Бывший ополченец, %name%, в итоге покинул отряд \'%companyname%\'. Некоторое время он путешествовал от деревни к деревне, делясь военным опытом и помогая местным общинам организовывать отряды самообороны. В эти смутные времена его навыки оказались как никогда кстати; в народе его уважительно прозвали \'воеводою\'. Последнее, что вы слышали: он удалился от дел, купил участок земли и счастливо растит детей вдали от раздоров и смут внешнего мира. "
+        en = "%name% the hangman retired from the %companyname% and went back to the gallows, now as a lord's chief executioner, with a stone house and a fat salary. He is as cold as ever. Still, the townsfolk swear they once saw him smile at a child's joke, and they argue about it to this day."
+        ru = "Вешатель %name% ушёл из отряда «%companyname%» и вернулся к виселице — теперь главным палачом при лорде, с каменным домом и щедрым жалованьем. Он всё так же холоден. И всё же горожане клянутся, что однажды видели, как он улыбнулся детской шутке, и спорят об этом до сих пор."
     }
     {
-        en = "%name% left the collapsing company and returned to his village. Back in the militia, it wasn't long until {greenskins | raiders} attacked and he was called to action. It's said that he stood tall, rallying the defense as he slew through countless enemies before succumbing to mortal wounds. When you visited the village, you found children playfighting beneath a statue made in the militiaman's image."
-        ru = "%name% покинул распадающийся отряд, вернулся в родные места и вступил в ряды местного ополчения. Но война следовала за ним по пятам: {зеленокожие | разбойники} атаковали деревню, и он первым призвал к оружию. Говорят, он бился в первых рядах, личным примером вдохновляя защитников, и сразил сотню врагов, пока не пал от тысячи ран. Вы проезжали его деревню и видели, как дети сражаются на палках у подножия памятника, установленного благодарными жителями в его честь. "
+        en = "%name% the hangman left the dying %companyname% and returned to his post at the gallows. One day the townsfolk brought him a grave robber to hang, much like the first man he ever executed. The rope snapped, the crowd turned, and before the day was out it was %name% who swung from the beam, staring at them with the same dead eyes."
+        ru = "Вешатель %name% покинул гибнущий отряд «%companyname%» и вернулся к своей виселице. Однажды горожане привели к нему на казнь расхитителя могил — совсем как первого человека, которого он казнил. Верёвка лопнула, толпа обернулась против вешателя, и ещё до заката на перекладине болтался уже сам %name%, глядя на них всё теми же мёртвыми глазами."
     }
     {
         en = "the Hangman"
@@ -2272,12 +2388,12 @@ local pairs = [
         ru = "Травники способны распознавать целебные свойства многочисленных растений. Они создают мази и кремы, облегчающие боль и дискомфорт."
     }
     {
-        en = "Perhaps one of the sharpest men you've ever met, %name% the apprentice was the quickest learner in the %companyname%. With plenty of crowns stored, he retired from fighting to take his talents to the business world. Last you heard he was doing very well for himself across multiple trades. If you ever have a son, this is the man you'll send him to for apprenticeship."
-        ru = "Возможно, один из самых проницательных людей, которых вы когда-либо встречали, подмастерье %name% быстрее всех учился в отряде \'%companyname%\'. Накопив достаточно денег, он ушёл в отставку, чтобы применить свои способности в торговле. По последним услышанным вами новостям, в торговом ремесле он весьма преуспел. Если у вас когда-нибудь будет сын, то именно этому человеку вы отдадите его в ученики."
+        en = "%name% the herbalist left the %companyname% knowing his salves had kept more men alive than any shield. The tales he hoped for came true: folk speak of a company whose men could not be killed. He now keeps an apothecary in %randomtown%, and has finally written down his mother's remedies so that they will never be lost."
+        ru = "Травник %name% ушёл из отряда «%companyname%», зная, что его мази сберегли больше жизней, чем любой щит. Байки, о которых он мечтал, стали явью: люди рассказывают об отряде, чьих бойцов невозможно убить. Теперь у него аптекарская лавка в %randomtown%, и он наконец записал материнские рецепты, чтобы они никогда не забылись."
     }
     {
-        en = "%name% the apprentice was, by far, the quickest learner in the %companyname%. Little surprise then that he was also one of the quickest to recognize its inevitable downfall and leave while he still could. Had he been born in a different time he would have gone on to do great things. Instead, many wars, invasions, and plagues spreading across the land ultimately ensured %name% and many other talented men went to total waste."
-        ru = "Подмастерье %name% был, безусловно, самым способным учеником в отряде \'%companyname%\'. Не удивительно, что он одним из первых предвидел его неизбежное поражение и ушёл, пока у него была возможность. Родись он в другое время, он бы совершил великие дела. Вместо этого, из-за множества войн, вторжений и болезней, его жизнь, как и жизни многих других талантливых людей, пропала зря."
+        en = "%name% the herbalist left the dying %companyname%, his salves no longer enough to keep its men alive. He took to selling remedies from town to town, but when plague swept the land, his cures failed like everyone else's. A frightened mob in %randomtown% called him a poisoner and burned his cart with him in it."
+        ru = "Травник %name% покинул гибнущий отряд «%companyname%», когда его мазей уже не хватало, чтобы сберечь его бойцов. Он стал торговать снадобьями, переезжая из города в город, но когда по земле прокатилась чума, его лекарства оказались так же бессильны, как и все прочие. Перепуганная толпа в %randomtown% объявила его отравителем и сожгла его телегу вместе с ним."
     }
     {
         en = "the Herbalist"
@@ -2318,6 +2434,14 @@ local pairs = [
         ru = "Копейщики, верные своему призванию, чрезвычайно умелы в обращении с копьями и древковым оружием. Хоть они и преуспевают на рыцарских турнирах, в плане боевой выносливости они уступают истинным рыцарям."
     }
     {
+        en = "%name% the lancer left the %companyname% having found the glory the jousting ring never gave him. He returned to the tournaments anyway, and now rides with such skill that few knights are willing to face him. Noble houses pay him handsomely to ride under their colors, and the heralds announce him as the lance of the %companyname%."
+        ru = "Копейщик %name% ушёл из отряда «%companyname%», обретя славу, которой ему так и не дало ристалище. И всё же он вернулся на турниры и теперь держится в седле так, что мало кто из рыцарей решается выйти против него. Знатные дома щедро платят ему, чтобы он выступал под их цветами, а герольды объявляют его копьём отряда «%companyname%»."
+    }
+    {
+        en = "With the %companyname% in decline, %name% the lancer went back to the tournaments. His heart was no longer in it, and he had grown careless. A splintered lance caught him through the visor in front of a cheering crowd, and he was carried from the lists on his own shield."
+        ru = "Когда отряд «%companyname%» пришёл в упадок, копейщик %name% вернулся на турниры. Душа у него к этому больше не лежала, и он стал беспечен. Под крики ликующей толпы обломок копья вошёл ему в смотровую щель шлема, и с ристалища его унесли на собственном щите."
+    }
+    {
         en = "the Lancer"
         ru = "Копейщик"
     }
@@ -2353,6 +2477,14 @@ local pairs = [
     {
         en = "Lepers are shunned from society for their ghastly appearance, but also benefit from a general lack of sensation."
         ru = "Прокажённых сторонится общество из-за их жуткого вида, но они также имеют преимущество в виде общего отсутствия чувствительности."
+    }
+    {
+        en = "%name% the leper left the %companyname% rich and, to everyone's surprise, still alive. He built a hospice where the sick and the shunned are cared for. Folk who once fled at the sight of him now bow as he passes. He still feels nothing in his fingers, but you suspect he feels a great deal in his heart."
+        ru = "Прокажённый %name% покинул отряд «%companyname%» богатым и, ко всеобщему удивлению, живым. Он выстроил приют, где ухаживают за больными и отверженными. Люди, которые когда-то разбегались при виде его, теперь кланяются, когда он проходит мимо. Пальцами он по-прежнему ничего не чувствует, но вы подозреваете, что сердцем он чувствует очень многое."
+    }
+    {
+        en = "%name% the leper left the dwindling %companyname% and wandered the land, driven away from every town he came to. The disease took him slowly, piece by piece, and he never felt a thing. They say he died alone in a leper colony, his name forgotten by all but you."
+        ru = "Прокажённый %name% покинул редеющий отряд «%companyname%» и бродил по свету, изгоняемый из каждого города, куда приходил. Болезнь забирала его медленно, по кусочку, а он ничего не чувствовал. Говорят, он умер в одиночестве в лепрозории, и его имя не помнит никто, кроме вас."
     }
     {
         en = "the Leper"
@@ -2392,6 +2524,14 @@ local pairs = [
         ru = "Взломщики - полезные ребята, когда одной грубой силы не хватает, чтобы вскрыть дверь, катакомбы или сундук с сокровищами."
     }
     {
+        en = "%name% the locksmith left the %companyname% with a fortune from all the vaults and chests he cracked open on its behalf. Now he makes locks instead of breaking them, and his are said to be the only ones no thief can pick. Noble houses pay any price for them, though some wonder whether %name% keeps a spare key for himself."
+        ru = "Взломщик %name% ушёл из отряда «%companyname%» с состоянием, добытым из всех хранилищ и сундуков, что он вскрыл для отряда. Теперь он не взламывает замки, а делает их, и говорят, что его замки — единственные, которые не открыть ни одному вору. Знатные дома платят за них любую цену, хотя кое-кто гадает, не оставляет ли %name% запасной ключ себе."
+    }
+    {
+        en = "%name% the locksmith left the declining %companyname% to hunt for treasure on his own. He found an ancient vault deep in the wilds and set to work on its door. The traps beyond it were older and cleverer than any lock he had known. No one knows exactly what happened, but the door has stayed shut ever since."
+        ru = "Взломщик %name% покинул угасающий отряд «%companyname%», чтобы искать сокровища в одиночку. Глубоко в глуши он нашёл древнее хранилище и взялся за его дверь. Ловушки за ней оказались старше и хитрее любого замка, что ему встречался. Никто толком не знает, что произошло, но с тех пор дверь снова заперта."
+    }
+    {
         en = "the Keymaster"
         ru = "Ключник"
     }
@@ -2429,6 +2569,14 @@ local pairs = [
         ru = "Мастера-лучники посвятили жизнь оттачиванию своего мастерства. Хоть они и невероятно метко стреляют, в ближнем бою от них толку мало."
     }
     {
+        en = "%name% the master archer retired from the %companyname% when his eyes could no longer find a target. He did not fade away quietly: he opened an archery school and trained a new generation of bowmen, some of whom are said to be better than he ever was. %name% only laughs at that, saying he wouldn't know, since he can't see them shoot."
+        ru = "Мастер-лучник %name% ушёл из отряда «%companyname%», когда глаза перестали находить цель. Но тихо угасать он не стал: открыл школу стрельбы и вырастил новое поколение лучников, и говорят, некоторые из них уже лучше, чем был он сам. %name% над этим лишь смеётся: откуда ему знать, если он не видит, как они стреляют."
+    }
+    {
+        en = "As the %companyname% fell apart, %name% the master archer could no longer hide that his eyes had failed him. His old enemies had not forgotten him. An assassin found him in a quiet inn, and %name% heard him coming but could not see where to shoot. They say his last arrow is still lodged in the doorframe, a hand's breadth from where the killer stood."
+        ru = "Когда отряд «%companyname%» распался, мастер-лучник %name% больше не мог скрывать, что зрение его подвело. Старые враги о нём не забыли. Убийца настиг его в тихой таверне; %name% слышал, как тот приближается, но не видел, куда стрелять. Говорят, его последняя стрела до сих пор торчит в дверном косяке, в ладони от того места, где стоял убийца."
+    }
+    {
         en = "the Master Marksman"
         ru = "Меткий Стрелок"
     }
@@ -2462,6 +2610,14 @@ local pairs = [
         ru = "Недостаточно сильны, чтобы быть разбойниками, недостаточно хитры, чтобы быть ворами - мирмидоны компенсируют отсутствие выдающихся талантов готовностью на любые бесчестные поступки."
     }
     {
+        en = "%name% the myrmidon left the %companyname% with more coin than he ever made robbing caravans. He bought a tavern by the road where he once ambushed merchants, and now he feeds and guards them for a modest fee. Some say it's still robbery, only with soup."
+        ru = "Мирмидон %name% ушёл из отряда «%companyname%» с такими деньгами, каких никогда не добывал, грабя караваны. Он купил таверну у той самой дороги, где когда-то устраивал засады на купцов, и теперь кормит и охраняет их за скромную плату. Некоторые говорят, что это всё тот же грабёж, только с похлёбкой."
+    }
+    {
+        en = "%name% the myrmidon left the failing %companyname% and drifted back to the only other life he knew. He became a right hand man once more, to a brigand leader even crueler than his last. When the lord's men came, it was %name% who had sold out the camp this time, but they hanged him with the rest anyway."
+        ru = "Мирмидон %name% покинул слабеющий отряд «%companyname%» и вернулся к единственной другой жизни, которую знал. Он снова стал правой рукой главаря разбойников, ещё более жестокого, чем прежний. Когда пришли люди лорда, на этот раз лагерь выдал сам %name%, но его всё равно повесили вместе со всеми."
+    }
+    {
         en = "the Rat"
         ru = "Крыса"
     }
@@ -2493,6 +2649,14 @@ local pairs = [
     {
         en = "Outlanders come from faraway lands that take months or even years to reach by ship. They are hard to read at the best of times, but especially so in combat."
         ru = "Чужеземцы прибывают из далёких краёв, до которых месяцы или даже годы пути по морю. Их трудно понять в обычной жизни, а уж в бою и подавно."
+    }
+    {
+        en = "%name% the outlander left the %companyname% as mysteriously as he arrived. One day he simply bought passage on a ship bound for distant shores, with a chest full of crowns and a smile no one had ever seen on him before. Months later a parcel came for you, holding a strange carved figure and a letter in a script no scholar can read."
+        ru = "Чужеземец %name% ушёл из отряда «%companyname%» так же загадочно, как появился. Однажды он просто купил место на корабле, идущем к далёким берегам, с сундуком крон и улыбкой, какой у него никто прежде не видел. Через несколько месяцев вам пришла посылка: странная резная фигурка и письмо, которое не может прочесть ни один учёный."
+    }
+    {
+        en = "%name% the outlander left the declining %companyname% and tried to find his way home. He never did. His accent and strange ways made folk suspicious wherever he went, and in %randomtown% a mob took him for a spy. You never learned his true story, and now you never will."
+        ru = "Чужеземец %name% покинул угасающий отряд «%companyname%» и попытался найти дорогу домой. Он её так и не нашёл. Его выговор и странные привычки повсюду вызывали подозрения, и в %randomtown% толпа приняла его за шпиона. Вы так и не узнали его истории — и теперь уже не узнаете."
     }
     {
         en = "the Outsider"
@@ -2756,6 +2920,14 @@ local pairs = [
         ru = "Не приспособленные к тяготам боя и реальности в целом, художники всё же создают прекрасные произведения, способные ненадолго отогнать мрачность жизни."
     }
     {
+        en = "%name% the painter retired from the %companyname% and went back to his easel. His paintings of the company's battles caused quite a stir, and collectors now pay fortunes for them. A great mural of the %companyname% hangs in the hall of a noble house, and if you look closely you'll find a frail-looking man with a brush tucked in among the fighters."
+        ru = "Художник %name% ушёл из отряда «%companyname%» и вернулся к мольберту. Его картины о битвах отряда наделали много шуму, и теперь собиратели платят за них целые состояния. В зале одного знатного дома висит огромная фреска с отрядом «%companyname%», и если присмотреться, среди бойцов можно найти щуплого человечка с кистью в руке."
+    }
+    {
+        en = "%name% the painter left the dying %companyname% and tried to sell his paintings once more. Nobody wanted pictures of war in a land already full of it. He spent his last days painting the same battle over and over in a cold garret, and died penniless among canvases no one will ever see."
+        ru = "Художник %name% покинул гибнущий отряд «%companyname%» и снова попытался продавать картины. Никому не нужны были изображения войны в краю, где её и так хватало. Последние дни он провёл в холодной каморке под крышей, раз за разом рисуя одну и ту же битву, и умер нищим среди холстов, которых никто никогда не увидит."
+    }
+    {
         en = "the Artist"
         ru = "Артист"
     }
@@ -2783,6 +2955,14 @@ local pairs = [
     {
         en = "Paladins are men whose deeds have achieved legendary status. It is a rare sight to see one for hire, and rarer still for a mercenary group to be able to afford one."
         ru = "Паладины — люди, чьи подвиги стали легендарными. Редко встретишь такого наёмника, и ещё реже найдётся отряд, способный его нанять."
+    }
+    {
+        en = "Long after the %companyname% won its place in history, %name% the paladin hung up his armor, though never his sword. They say Excalibur still glows whenever darkness stirs. Peasants across the land swear that when monsters gather, a lone knight rides out of the dawn, and by dusk the monsters are gone."
+        ru = "Спустя долгое время после того, как отряд «%companyname%» вошёл в историю, паладин %name% снял доспехи, но не меч. Говорят, Экскалибур по-прежнему сияет, стоит тьме зашевелиться. Крестьяне по всему краю клянутся, что, когда собираются чудовища, на рассвете появляется одинокий рыцарь, и к закату чудовищ уже нет."
+    }
+    {
+        en = "As the %companyname% faded, %name% the paladin rode out against the monster dens he had always known he could not clear alone. He went anyway. His body was found at the mouth of a cave among the slain, but the sword was gone. Some say it returned to wherever it came from, to wait for someone worthier."
+        ru = "Когда отряд «%companyname%» угас, паладин %name% выступил против логовищ чудовищ, которые, как он всегда знал, ему не одолеть в одиночку. Он всё равно пошёл. Его тело нашли у входа в пещеру среди поверженных тварей, но меча при нём не было. Говорят, тот вернулся туда, откуда пришёл, — ждать кого-то достойнее."
     }
     {
         en = "the Paladin"
@@ -2830,12 +3010,12 @@ local pairs = [
         ru = "Хоть навыки мореплавания и бесполезны на суше, боевые умения всегда при деле. Пираты привычны к жестокости битвы."
     }
     {
-        en = "A former raider, %name% fit in well with the %companyname% and proved himself an excellent fighter. Having saved a veritable mountain of crowns, he retired from the company and returned from whence he came. He was last seen sailing a riverboat toward a small village."
-        ru = "Бывший разбойник, %name%, показал себя превосходным бойцом. Накопив настоящую гору крон, он покинул отряд \'%companyname%\' и вернулся туда, откуда пришёл. В последний раз его видели, как он плыл на парусной лодке в сторону небольшой деревушки. "
+        en = "%name% the pirate retired from the %companyname% and finally went back to sea. With his share of the company's coin he bought a ship of his own, and these days he sails as an honest merchant. Mostly honest, at least: some say treasure fleets still give his sails a wide berth."
+        ru = "Пират %name% ушёл из отряда «%companyname%» и наконец вернулся в море. На свою долю он купил собственный корабль и теперь ходит под парусом честным купцом. Ну, почти честным: говорят, корабли с сокровищами до сих пор обходят его паруса стороной."
     }
     {
-        en = "As the %companyname% speedily declined, %name% the raider departed from the company and went on his own way again. He returned to raiding, taking his greedy violence along the shorelines of river villages. You're not sure if it's true, but word has it that he was impaled with a pitchfork by a stable boy. Word has it that the town hoisted his body parts along the outer walls as a warning to future would-be raiders."
-        ru = "Когда отряд \'%companyname%\' один за другим начали покидать люди, %name% был среди них, вернувшись к разбойничьей жизни. Его видели в составе шайки грабителей, разорявшей прибрежные деревеньки. Вы не уверены, что это правда, но, по слухам, однажды его пронзил вилами мальчишка-конюх. Поговаривают, части его тела были подняты на стенах ближайшего города как предупреждение будущим горе-разбойникам. "
+        en = "As the %companyname% declined, %name% the pirate gave up on dry land and returned to piracy. His luck at sea was worse than ever. A noble fleet caught his ship off the coast, and %name% was hanged from his own mast and left there for the gulls as a warning to every other sea dog."
+        ru = "Когда отряд «%companyname%» пришёл в упадок, пират %name% махнул рукой на сушу и вернулся к морскому разбою. Удача отвернулась от него как никогда. Корабли знатного дома настигли его судно у берега, и %name% повесили на его же мачте и оставили там на поживу чайкам, в назидание всем прочим морским волкам."
     }
     {
         en = "the Cutthroat"
@@ -2875,6 +3055,14 @@ local pairs = [
         ru = "Благодаря времени, проведённому на лестницах и высоте по долгу службы, кровельщики уверенно держат равновесие и не боятся высоты."
     }
     {
+        en = "%name% the roofer left the %companyname% and went back to his trade just as the long winters came, exactly as he always said they would. With the coin he saved he now employs a whole crew, and half the roofs in %randomtown% have been mended by his hands. He never tires of reminding his customers that he told them so."
+        ru = "Кровельщик %name% ушёл из отряда «%companyname%» и вернулся к своему ремеслу как раз тогда, когда пришли долгие зимы, — в точности как он всегда и говорил. На скопленные деньги он теперь держит целую артель, и половину крыш в %randomtown% чинили его руки. Он не устаёт напоминать заказчикам, что предупреждал их."
+    }
+    {
+        en = "%name% the roofer left the failing %companyname% and went back to climbing roofs for whatever folk could pay. One icy morning his sure feet finally failed him. He fell from a temple roof in %randomtown% and broke his neck on the cobblestones. The roof, at least, never leaked again."
+        ru = "Кровельщик %name% покинул слабеющий отряд «%companyname%» и снова полез на крыши за ту плату, что могли дать люди. Однажды морозным утром его уверенные ноги всё-таки подвели. Он сорвался с крыши храма в %randomtown% и сломал шею о булыжную мостовую. Крыша, по крайней мере, больше не протекала."
+    }
+    {
         en = "the Roofer"
         ru = "Кровельщик"
     }
@@ -2904,6 +3092,14 @@ local pairs = [
         ru = "Налётчики — лёгкие бойцы, специализирующиеся на изматывании больших групп хорошо бронированных солдат. Они способны нанести неожиданно большой урон, но не подходят для прямого столкновения."
     }
     {
+        en = "%name% the skirmisher left the %companyname% and trained a band of light fighters of his own, who were soon sought after across the land. Armies once laughed at a few men with javelins. They stopped laughing when his skirmishers began cutting their knights to pieces before they ever reached the battle line."
+        ru = "Налётчик %name% ушёл из отряда «%companyname%» и обучил собственную ватагу лёгких бойцов, за которыми вскоре стали охотиться наниматели по всему краю. Когда-то армии смеялись над горсткой людей с дротиками. Смеяться они перестали, когда его налётчики начали изрубать их рыцарей ещё до того, как те добирались до строя."
+    }
+    {
+        en = "%name% the skirmisher left the dying %companyname% and kept selling his throwing arm to anyone who would pay. Skirting the edge of disaster finally caught up with him: in some nameless skirmish he ran out of javelins with a line of heavy horsemen bearing down on him, and there was no shield wall to hide behind."
+        ru = "Налётчик %name% покинул гибнущий отряд «%companyname%» и продолжал продавать свою метательную руку всякому, кто платил. Хождение по краю в конце концов его подвело: в какой-то безымянной стычке у него кончились дротики, когда на него неслась тяжёлая конница, а укрыться за стеной щитов было негде."
+    }
+    {
         en = "the Skirmisher"
         ru = "Налётчик"
     }
@@ -2927,6 +3123,14 @@ local pairs = [
     {
         en = "Capable surgeons are a rare find, and often have their hands full with patching up wounded soldiers and villagers alike. They are used to the sight of blood and have operated in high stress situations, but are below average combatants."
         ru = "Умелые лекари - редкая находка, и они обычно по горло заняты, латая как раненых солдат, так и крестьян. Они привыкли к виду крови и умеют работать в стрессовых ситуациях, но не очень хороши в бою."
+    }
+    {
+        en = "%name% the war surgeon retired from the %companyname% having saved more lives than he could count. Word reached the noble armies that had once cast him out, and they came begging for his return. %name% declined. Instead he founded a school of medicine in %randomtown%, so that no surgeon would ever again have to work his miracles alone."
+        ru = "Военный лекарь %name% ушёл из отряда «%companyname%», спасши больше жизней, чем мог сосчитать. Слухи дошли до знатных армий, когда-то изгнавших его, и те пришли умолять его вернуться. %name% отказался. Вместо этого он основал в %randomtown% школу врачевания, чтобы ни одному лекарю больше не приходилось творить чудеса в одиночку."
+    }
+    {
+        en = "%name% the war surgeon left the declining %companyname% and offered his skills to any army that would have him. In the chaos of a lost battle he refused to leave the wounded behind. The enemy found him still stitching up a dying boy when they overran the camp, and spared neither of them."
+        ru = "Военный лекарь %name% покинул угасающий отряд «%companyname%» и предложил своё искусство любой армии, которая его примет. В неразберихе проигранной битвы он отказался бросить раненых. Враги, ворвавшиеся в лагерь, застали его за зашиванием ран умирающего мальчишки и не пощадили ни того, ни другого."
     }
     {
         en = "the Surgeon"
@@ -2962,6 +3166,14 @@ local pairs = [
         ru = "Все дворяне держат заплечных дел мастеров, хоть мало кто признается в этом открыто. Характеры у истязателей разные: от хладнокровной отрешённости до психотической злобы. Тем не менее, все они чрезвычайно искусны в причинении боли и увечий."
     }
     {
+        en = "%name% the torturer left the %companyname% with a fortune, and no one dared ask where he spent it. Rumor has it he serves a noble house once more, drawing secrets out of its enemies in a deep, quiet cellar. The lord's rivals have been unusually well-behaved ever since. You do not ask for details. You still don't want to know."
+        ru = "Истязатель %name% ушёл из отряда «%companyname%» с состоянием, и никто не осмелился спросить, на что он его потратил. Ходят слухи, что он снова служит знатному дому, вытягивая секреты из его врагов в глубоком тихом подвале. С тех пор соперники этого лорда ведут себя на удивление прилично. Подробностей вы не спрашиваете. Вы по-прежнему не хотите их знать."
+    }
+    {
+        en = "%name% the torturer left the failing %companyname% and found work in a nobleman's dungeon again. When the house fell, its new lord handed the old torturer over to the townsfolk. They say they lined up to take their turns at him, and that he screamed for three days. He of all people should have appreciated the irony."
+        ru = "Истязатель %name% покинул слабеющий отряд «%companyname%» и снова нашёл работу в темнице одного вельможи. Когда тот дом пал, новый лорд отдал старого истязателя горожанам. Говорят, они выстроились в очередь, чтобы приложить к нему руку, и он кричал три дня. Уж кто-кто, а он должен был оценить иронию."
+    }
+    {
         en = "the Psychotic"
         ru = "Психопат"
     }
@@ -2993,6 +3205,14 @@ local pairs = [
     {
         en = "Town Watchmen are hired by burgomeisters to keep the peace and identify early threats to a town."
         ru = "Стражники нанимаются бургомистрами для поддержания порядка и раннего выявления угроз городу."
+    }
+    {
+        en = "%name% the town watchman left the %companyname% and went back to guarding a town, this time as captain of its watch. He has not touched a drop since. Brigands soon learned to give the place a wide berth, and the townsfolk sleep soundly, knowing that %name% never does."
+        ru = "Стражник %name% ушёл из отряда «%companyname%» и снова стал охранять город, на этот раз как начальник стражи. С тех пор он не берёт в рот ни капли. Разбойники быстро научились обходить это место стороной, и горожане спят спокойно, зная, что %name% не спит никогда."
+    }
+    {
+        en = "%name% the town watchman left the declining %companyname% and returned home, hoping to make up for the night that drove him away. But the guilt had never left him, and he drowned it in drink once more. When brigands came again, they found the watchtower empty and %name% asleep in a ditch beside it."
+        ru = "Стражник %name% покинул угасающий отряд «%companyname%» и вернулся домой, надеясь искупить ту ночь, из-за которой когда-то ушёл. Но чувство вины так его и не отпустило, и он снова стал топить его в вине. Когда разбойники пришли опять, сторожевая башня пустовала, а %name% спал в канаве рядом с ней."
     }
     {
         en = "the Overseer"

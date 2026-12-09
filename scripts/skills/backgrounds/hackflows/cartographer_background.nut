@@ -7,8 +7,8 @@ this.cartographer_background <- this.inherit("scripts/skills/backgrounds/charact
 		this.m.Name = "Cartographer";
 		this.m.Icon = "ui/backgrounds/background_cartographer.png";
 		this.m.BackgroundDescription = "Cartographers specialize in the creation of accurate maps. Unlike historians, they have modest experience outdoors from their time spent travelling with supply caravans to map the landscape.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the cartographer left the %companyname% to chart the lands beyond the edges of every known map. The maps he sends back are so accurate that noble houses fight over the copies. The sickly boy his hometown once scorned now has a mountain pass named after him.";
+		this.m.BadEnding = "%name% the cartographer left the failing %companyname% to map a stretch of wilderness no one had charted before. His frail health gave out somewhere in the marshes. A trapper found his body months later, curled around a satchel of maps, the last one ending abruptly halfway across the page.";
 		this.m.HiringCost = 30;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

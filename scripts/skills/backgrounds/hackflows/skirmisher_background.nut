@@ -7,8 +7,8 @@ this.skirmisher_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Name = "Skirmisher";
 		this.m.Icon = "ui/backgrounds/background_skirmisher.png";
 		this.m.BackgroundDescription = "Skirmishers are light combatants that specialize in harassing larger groups of heavily armored soldiers. They can do a surprising amount of damage, but are unsuited to direct confrontation.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the skirmisher left the %companyname% and trained a band of light fighters of his own, who were soon sought after across the land. Armies once laughed at a few men with javelins. They stopped laughing when his skirmishers began cutting their knights to pieces before they ever reached the battle line.";
+		this.m.BadEnding = "%name% the skirmisher left the dying %companyname% and kept selling his throwing arm to anyone who would pay. Skirting the edge of disaster finally caught up with him: in some nameless skirmish he ran out of javelins with a line of heavy horsemen bearing down on him, and there was no shield wall to hide behind.";
 		this.m.HiringCost = 330;
 		this.m.DailyCost = 10;
 		this.m.Excluded = [

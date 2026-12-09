@@ -7,8 +7,8 @@ this.painter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Name = "Painter";
 		this.m.Icon = "ui/backgrounds/background_painter.png";
 		this.m.BackgroundDescription = "Unsuited to the hardships of both combat and reality as a whole, painters nevertheless create beautiful artwork capable of briefly staving off the bleakness of life.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the painter retired from the %companyname% and went back to his easel. His paintings of the company\'s battles caused quite a stir, and collectors now pay fortunes for them. A great mural of the %companyname% hangs in the hall of a noble house, and if you look closely you\'ll find a frail-looking man with a brush tucked in among the fighters.";
+		this.m.BadEnding = "%name% the painter left the dying %companyname% and tried to sell his paintings once more. Nobody wanted pictures of war in a land already full of it. He spent his last days painting the same battle over and over in a cold garret, and died penniless among canvases no one will ever see.";
 		this.m.HiringCost = 140;
 		this.m.DailyCost = 9;
 		this.m.Excluded = [

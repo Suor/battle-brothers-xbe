@@ -7,8 +7,8 @@ this.herbalist_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Name = "Herbalist";
 		this.m.Icon = "ui/backgrounds/background_herbalist.png";
 		this.m.BackgroundDescription = "Herbalists are capable of recognizing the medicinal properties of a plethora of plant life. They produce salves and creams that relieve pain and discomfort.";
-		this.m.GoodEnding = "Perhaps one of the sharpest men you\'ve ever met, %name% the apprentice was the quickest learner in the %companyname%. With plenty of crowns stored, he retired from fighting to take his talents to the business world. Last you heard he was doing very well for himself across multiple trades. If you ever have a son, this is the man you\'ll send him to for apprenticeship.";
-		this.m.BadEnding = "%name% the apprentice was, by far, the quickest learner in the %companyname%. Little surprise then that he was also one of the quickest to recognize its inevitable downfall and leave while he still could. Had he been born in a different time he would have gone on to do great things. Instead, many wars, invasions, and plagues spreading across the land ultimately ensured %name% and many other talented men went to total waste.";
+		this.m.GoodEnding = "%name% the herbalist left the %companyname% knowing his salves had kept more men alive than any shield. The tales he hoped for came true: folk speak of a company whose men could not be killed. He now keeps an apothecary in %randomtown%, and has finally written down his mother\'s remedies so that they will never be lost.";
+		this.m.BadEnding = "%name% the herbalist left the dying %companyname%, his salves no longer enough to keep its men alive. He took to selling remedies from town to town, but when plague swept the land, his cures failed like everyone else\'s. A frightened mob in %randomtown% called him a poisoner and burned his cart with him in it.";
 		this.m.HiringCost = 90;
 		this.m.DailyCost = 7;
 		this.m.Excluded = [

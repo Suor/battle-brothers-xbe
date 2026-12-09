@@ -7,8 +7,8 @@ this.barkeep_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Name = "Barkeep";
 		this.m.Icon = "ui/backgrounds/background_barkeep.png";
 		this.m.BackgroundDescription = "Barkeeps have some brawling experience from breaking up fights at the taverns they work in.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the barkeep put his share of the %companyname%\'s coin into a tavern of his own in %randomtown%. The place is always full: the brawls are short, the beer is honest and the stories are the best in the land, since half of them are about the %companyname%. An old mercenary\'s axe hangs above the bar, and nobody has ever made him take it down.";
+		this.m.BadEnding = "When the %companyname% began to crumble, %name% the barkeep went back to pouring drinks. He never lacked for patrons, but drank most of his stock himself, telling the same old war stories to anyone who would listen and to many who would not. One winter night he broke up one fight too many and was found in the snow behind the tavern with a knife in his back.";
 		this.m.HiringCost = 130;
 		this.m.DailyCost = 8;
 		// TODO: allow drunkard, and make it higher chance???

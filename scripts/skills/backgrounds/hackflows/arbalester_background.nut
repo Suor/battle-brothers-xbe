@@ -7,8 +7,8 @@ this.arbalester_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Name = "Arbalester";
 		this.m.Icon = "ui/backgrounds/background_arbalester.png";
 		this.m.BackgroundDescription = "Arbalesters have served as professional crossbowmen at some point in their lives.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "When the fame of the %companyname% was at its height, %name% the arbalester finally took his leave. Rumor has it that he tracked down the nobleman who had murdered his father and, true to his oath, put a bolt between the man\'s eyes from three hundred paces. He was never caught. These days he keeps a small workshop in %randomtown%, making bows as fine as his father\'s once were.";
+		this.m.BadEnding = "%name% the arbalester left the crumbling %companyname% to fulfill the oath he had sworn as a boy. He found the nobleman who had murdered his father, but his hands shook as he took aim and the bolt went wide. The guards dragged him into the courtyard and hanged him from the very battlements he had once refused to stand watch on.";
 		this.m.HiringCost = 30;
 		this.m.DailyCost = 20;
 		this.m.Excluded = [

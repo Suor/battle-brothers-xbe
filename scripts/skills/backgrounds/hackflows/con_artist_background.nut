@@ -7,8 +7,8 @@ this.con_artist_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Name = "Con Artist";
 		this.m.Icon = "ui/backgrounds/background_con_artist.png";
 		this.m.BackgroundDescription = "Con artists make their living by swindling other folks. Those astute enough to realize when they are pressing their luck often turn to mercenary work to begin anew.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the con artist retired from the %companyname% with a heavy purse, most of it even earned honestly. He bought himself a new name and a minor title, and now dines at the table of a great noble house. You sometimes wonder whether the title is real, and suspect even he no longer remembers.";
+		this.m.BadEnding = "%name% the con artist left the declining %companyname% before anyone could ask about the missing crowns. He went back to swindling, but without sellswords at his back his luck soon ran out. In %randomtown% he tried his shell game on the wrong man, and the townsfolk tarred and feathered him and ran him out of town.";
 		this.m.HiringCost = 90;
 		this.m.DailyCost = 6;
 		this.m.Excluded = [

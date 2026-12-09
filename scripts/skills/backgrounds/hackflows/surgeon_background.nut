@@ -7,8 +7,8 @@ this.surgeon_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Name = "War Surgeon";
 		this.m.Icon = "ui/backgrounds/background_surgeon.png";
 		this.m.BackgroundDescription = "Capable surgeons are a rare find, and often have their hands full with patching up wounded soldiers and villagers alike. They are used to the sight of blood and have operated in high stress situations, but are below average combatants.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the war surgeon retired from the %companyname% having saved more lives than he could count. Word reached the noble armies that had once cast him out, and they came begging for his return. %name% declined. Instead he founded a school of medicine in %randomtown%, so that no surgeon would ever again have to work his miracles alone.";
+		this.m.BadEnding = "%name% the war surgeon left the declining %companyname% and offered his skills to any army that would have him. In the chaos of a lost battle he refused to leave the wounded behind. The enemy found him still stitching up a dying boy when they overran the camp, and spared neither of them.";
 		this.m.HiringCost = 100;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

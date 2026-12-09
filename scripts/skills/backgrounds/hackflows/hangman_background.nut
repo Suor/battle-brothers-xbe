@@ -7,8 +7,8 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Name = "Hangman";
 		this.m.Icon = "ui/backgrounds/background_hangman.png";
 		this.m.BackgroundDescription = "Hangmen are no strangers to death, but also have not seen it dealt in the myriad of sloppy methods out on the battlefield.";
-		this.m.GoodEnding = "A former militiaman such as %name% eventually left the %companyname%. He traveled the lands, visiting villages and helping them establish credible militias with which to defend themselves. Finding success in an increasingly dangerous world, %name% eventually came to be a known name, called upon as a sort of \'fixer\' to come and ensure these villages would remain safe. Last you heard, he\'s purchased a plot of land and was raising a family far from the strife of the world.";
-		this.m.BadEnding = "%name% left the collapsing company and returned to his village. Back in the militia, it wasn\'t long until {greenskins | raiders} attacked and he was called to action. It\'s said that he stood tall, rallying the defense as he slew through countless enemies before succumbing to mortal wounds. When you visited the village, you found children playfighting beneath a statue made in the militiaman\'s image.";
+		this.m.GoodEnding = "%name% the hangman retired from the %companyname% and went back to the gallows, now as a lord\'s chief executioner, with a stone house and a fat salary. He is as cold as ever. Still, the townsfolk swear they once saw him smile at a child\'s joke, and they argue about it to this day.";
+		this.m.BadEnding = "%name% the hangman left the dying %companyname% and returned to his post at the gallows. One day the townsfolk brought him a grave robber to hang, much like the first man he ever executed. The rope snapped, the crowd turned, and before the day was out it was %name% who swung from the beam, staring at them with the same dead eyes.";
 		this.m.HiringCost = 85;
 		this.m.DailyCost = 7;
 		this.m.Excluded = [

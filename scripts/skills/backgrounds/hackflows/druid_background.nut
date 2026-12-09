@@ -9,8 +9,8 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Name = "Druid";
 		this.m.Icon = "ui/backgrounds/background_druid.png";
 		this.m.BackgroundDescription = "Druids are men that are more in tune with mystic forces than the average layman.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the druid left the %companyname%, saying the prophecy was fulfilled and the horrors held back, at least for this age. He returned to the wild and now tends a sacred grove where villagers come to ask blessings for their crops. Children whisper that the trees there move at night.";
+		this.m.BadEnding = "As the %companyname% declined, %name% the druid grew restless, muttering that the prophecy was not yet done and that the company had failed it. One night he walked into the forest painted head to toe in runes. Hunters later found a ring of blood-stained stones, but not a trace of the druid.";
 		this.m.HiringCost = 330;
 		this.m.DailyCost = 9;
 		this.m.Excluded = [

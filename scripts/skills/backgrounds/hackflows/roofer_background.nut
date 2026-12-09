@@ -7,8 +7,8 @@ this.roofer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Name = "Roofer";
 		this.m.Icon = "ui/backgrounds/background_roofer.png";
 		this.m.BackgroundDescription = "Due to the time spent atop ladders and in high places for their profession, roofers are sure-footed and have no issue maintaining their balance.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the roofer left the %companyname% and went back to his trade just as the long winters came, exactly as he always said they would. With the coin he saved he now employs a whole crew, and half the roofs in %randomtown% have been mended by his hands. He never tires of reminding his customers that he told them so.";
+		this.m.BadEnding = "%name% the roofer left the failing %companyname% and went back to climbing roofs for whatever folk could pay. One icy morning his sure feet finally failed him. He fell from a temple roof in %randomtown% and broke his neck on the cobblestones. The roof, at least, never leaked again.";
 		this.m.HiringCost = 330;
 		this.m.DailyCost = 6;
 		this.m.Excluded = [

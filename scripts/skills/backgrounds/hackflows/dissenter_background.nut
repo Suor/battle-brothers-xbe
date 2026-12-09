@@ -7,8 +7,8 @@ this.dissenter_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Name = "Dissenter";
 		this.m.Icon = "ui/backgrounds/background_dissenter.png";
 		this.m.BackgroundDescription = "Dissenters have trouble keeping their mouths shut, seeking mercenary work as a means to escape a grisly end at the hands of goons hired by the targets of their denunciations.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the dissenter left the %companyname% with a purse full of crowns and spent every last one on pamphlets, scribes and bribes. At last his words found ears: the peasants of %randomtown% rose up and drove out their lord. %name% refused the seat they offered him, saying only that no man should hold it.";
+		this.m.BadEnding = "%name% the dissenter left the crumbling %companyname% and went back to shouting in town squares. Without the company to protect him, someone finally decided he was a threat after all. He was hanged without trial on a charge no one bothered to name, just as his father had been.";
 		this.m.HiringCost = 80;
 		this.m.DailyCost = 5;
 		this.m.Excluded = [

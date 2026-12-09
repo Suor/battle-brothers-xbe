@@ -7,8 +7,8 @@ this.cook_background <- this.inherit("scripts/skills/backgrounds/character_backg
 		this.m.Name = "Cook";
 		this.m.Icon = "ui/backgrounds/background_cook.png";
 		this.m.BackgroundDescription = "Cooks have little combat or travel experience, having spent most of their careers indoors preparing delicious meals for the local nobility.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the cook retired from the %companyname% and opened an inn whose kitchen became famous across the land. Lords travel for days to taste his stews, and on holidays he still sends a cart of food to the poor, as a lord once did for him. He is never hungry anymore, and judging by his waistline, he never will be again.";
+		this.m.BadEnding = "%name% the cook left the declining %companyname% and found work in a nobleman\'s kitchen once more. Old habits die hard: when famine struck, he was caught in the larder again, this time with a whole ham under his arm. The lord had his hands cut off, and you hear he now begs at the gates of %randomtown%.";
 		this.m.HiringCost = 150;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

@@ -7,8 +7,8 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Name = "Leper";
 		this.m.Icon = "ui/backgrounds/background_leper.png";
 		this.m.BackgroundDescription = "Lepers are shunned from society for their ghastly appearance, but also benefit from a general lack of sensation.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the leper left the %companyname% rich and, to everyone\'s surprise, still alive. He built a hospice where the sick and the shunned are cared for. Folk who once fled at the sight of him now bow as he passes. He still feels nothing in his fingers, but you suspect he feels a great deal in his heart.";
+		this.m.BadEnding = "%name% the leper left the dwindling %companyname% and wandered the land, driven away from every town he came to. The disease took him slowly, piece by piece, and he never felt a thing. They say he died alone in a leper colony, his name forgotten by all but you.";
 		this.m.HiringCost = 30;
 		this.m.DailyCost = 3;
 		this.m.Excluded = [

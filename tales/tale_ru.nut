@@ -35,3 +35,16 @@ test("XBE backgrounds are named in Russian", function (t) {
         .map(@(bg) ::Tales.hire(bg).getBackground().getNameOnly());
     t.eq(names, ["Вешатель", "Друид", "Травник", "Военный лекарь"]);
 });
+
+test("XBE background endings read in Russian", function (t) {
+    local english = [];
+    foreach (bg in ::XBET.backgrounds()) {
+        local bro = ::XBET.recruit(bg);
+        foreach (good in [true, false]) {
+            local text = ::World.Assets.addBrotherEnding([bro], [], good);
+            if (text == "" || text.find(" the ") != null) english.push(bg + (good ? " good" : " bad"));
+        }
+    }
+    ::World.getTemporaryRoster().clear();
+    t.eq(english, [], "endings left in English or empty");
+});

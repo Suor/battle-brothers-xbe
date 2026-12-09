@@ -7,8 +7,8 @@ this.master_archer_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Name = "Master Archer";
 		this.m.Icon = "ui/backgrounds/background_master_archer.png";
 		this.m.BackgroundDescription = "Master archers have spent their lives honing their abilities. Though they are extremely talented marksmen, they are incompetent melee fighters.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the master archer retired from the %companyname% when his eyes could no longer find a target. He did not fade away quietly: he opened an archery school and trained a new generation of bowmen, some of whom are said to be better than he ever was. %name% only laughs at that, saying he wouldn\'t know, since he can\'t see them shoot.";
+		this.m.BadEnding = "As the %companyname% fell apart, %name% the master archer could no longer hide that his eyes had failed him. His old enemies had not forgotten him. An assassin found him in a quiet inn, and %name% heard him coming but could not see where to shoot. They say his last arrow is still lodged in the doorframe, a hand\'s breadth from where the killer stood.";
 		this.m.HiringCost = 100;
 		this.m.DailyCost = 35;
 		this.m.Excluded = [

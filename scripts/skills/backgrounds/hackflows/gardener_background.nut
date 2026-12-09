@@ -7,8 +7,8 @@ this.gardener_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Name = "Gardener";
 		this.m.Icon = "ui/backgrounds/background_gardener.png";
 		this.m.BackgroundDescription = "Gardeners are men with green thumbs often hired by noblemen to maintain extravagant gardens as status symbols.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the gardener left the %companyname% with enough coin to buy a small estate of his own. The gardens he planted there soon outshone those of the castle he once fled, and noblemen now pay to stroll through them. Once the very lord whose household had accused him came to visit and did not recognize him. %name% had the courtesy not to remind him.";
+		this.m.BadEnding = "%name% the gardener left the falling %companyname% and sought work tending gardens once more. He was hired at a castle not far from the one he had fled, and it did not take long for someone to recognize him. The old lord, still nursing his grudge, had him buried alive in his own flowerbed.";
 		this.m.HiringCost = 80;
 		this.m.DailyCost = 9;
 		this.m.Excluded = [

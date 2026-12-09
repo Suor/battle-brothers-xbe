@@ -8,8 +8,8 @@ this.drifter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Icon = "ui/backgrounds/background_drifter.png";
 		this.m.BackgroundDescription = "For one reason or another, drifters lack any city to call home, finding themselves wandering from place to place and doing odd jobs to keep themselves fed.";
 		// TODO: update these
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-drifter retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the drifter found in the %companyname% the purpose he had sought all his life. When he finally retired, he did not drift for long: he bought a farm, married and settled down. Every year, on the day he joined the company, he raises a cup to its name.";
+		this.m.BadEnding = "After the %companyname% fell apart, %name% the drifter went back to wandering, as aimless as the day you met him. Each town found him a little poorer and a little emptier. Last you heard, he was seen walking north into the snow, and no one saw him walk back.";
 		this.m.HiringCost = 90;
 		this.m.DailyCost = 6;
 		this.m.Excluded = [

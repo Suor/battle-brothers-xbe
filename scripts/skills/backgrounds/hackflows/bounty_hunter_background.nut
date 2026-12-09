@@ -7,8 +7,8 @@ this.bounty_hunter_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Name = "Bounty Hunter";
 		this.m.Icon = "ui/backgrounds/background_bounty_hunter.png";
 		this.m.BackgroundDescription = "Persistence is key. Bounty hunters are paid good coin to recover any human target, dead or alive.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the bounty hunter left the %companyname% as quietly as he had joined it. A few seasons later, wanted posters across the land began to come down one after another. They say he has bagged half the outlaws in the realm and the other half have fled overseas. When you once asked him what he meant to do with all that coin, he only shrugged and said he would do more of the same.";
+		this.m.BadEnding = "After the %companyname% fell apart, %name% the bounty hunter went back to chasing heads. One of them was worth more than the rest: an outlaw who had once ridden with the company. %name% caught him, but the man\'s friends caught %name%. His body was hung at a crossroads with his own bounty poster nailed to his chest.";
 		this.m.HiringCost = 30;
 		this.m.DailyCost = 31;
 		this.m.Excluded = [

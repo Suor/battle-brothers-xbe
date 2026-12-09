@@ -7,8 +7,8 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Name = "Pirate";
 		this.m.Icon = "ui/backgrounds/background_pirate.png";
 		this.m.BackgroundDescription = "Though sailing skills aren\'t applicable on dry land, fighting skills are. Pirates are used to the savagery of combat.";
-		this.m.GoodEnding = "A former raider, %name% fit in well with the %companyname% and proved himself an excellent fighter. Having saved a veritable mountain of crowns, he retired from the company and returned from whence he came. He was last seen sailing a riverboat toward a small village.";
-		this.m.BadEnding = "As the %companyname% speedily declined, %name% the raider departed from the company and went on his own way again. He returned to raiding, taking his greedy violence along the shorelines of river villages. You\'re not sure if it\'s true, but word has it that he was impaled with a pitchfork by a stable boy. Word has it that the town hoisted his body parts along the outer walls as a warning to future would-be raiders.";
+		this.m.GoodEnding = "%name% the pirate retired from the %companyname% and finally went back to sea. With his share of the company\'s coin he bought a ship of his own, and these days he sails as an honest merchant. Mostly honest, at least: some say treasure fleets still give his sails a wide berth.";
+		this.m.BadEnding = "As the %companyname% declined, %name% the pirate gave up on dry land and returned to piracy. His luck at sea was worse than ever. A noble fleet caught his ship off the coast, and %name% was hanged from his own mast and left there for the gulls as a warning to every other sea dog.";
 		this.m.HiringCost = 10;
 		this.m.DailyCost = 21;
 		this.m.Excluded = [

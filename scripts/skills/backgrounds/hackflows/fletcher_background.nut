@@ -7,8 +7,8 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Name = "Fletcher";
 		this.m.Icon = "ui/backgrounds/background_fletcher.png";
 		this.m.BackgroundDescription = "Fletchers are the counterpart of bowyers, specializing in making and selling arrows.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the fletcher left the %companyname% after his arrows had won it more battles than anyone could count. He opened a workshop in %randomtown% and became the supplier of every archer worth his bowstring. Somewhere in the history books, between the kings and the battles, there is a short line about the fletcher who armed them.";
+		this.m.BadEnding = "%name% the fletcher left the dwindling %companyname% and went back to his workshop. The war brought plenty of orders, but also plenty of buyers who never paid. In the end a lord\'s quartermaster called him a thief for asking for his due, and %name% was thrown into a dungeon, where they say he remains to this day.";
 		this.m.HiringCost = 150;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

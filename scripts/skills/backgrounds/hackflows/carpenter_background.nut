@@ -7,8 +7,8 @@ this.carpenter_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Name = "Carpenter";
 		this.m.Icon = "ui/backgrounds/background_carpenter.png";
 		this.m.BackgroundDescription = "Carpenters can often be found in forest settlements, doing the critical work of converting logs to high quality planks.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the carpenter retired from the %companyname% with enough crowns to open a workshop of his own. On one trip into the forest he finally learned what had become of his older brother, though he never told anyone what he found. He now makes the finest furniture in %randomtown%, and every piece bears a small carving of two brothers chopping wood.";
+		this.m.BadEnding = "With the %companyname% falling apart, %name% the carpenter went back into the forest to learn the fate of his lost brother once and for all. He never came back either. Woodsmen speak of two axes found buried side by side in an old stump, and of whispers among the trees at dusk.";
 		this.m.HiringCost = 70;
 		this.m.DailyCost = 7;
 		this.m.Excluded = [

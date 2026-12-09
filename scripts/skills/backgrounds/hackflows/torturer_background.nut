@@ -7,8 +7,8 @@ this.torturer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Name = "Torturer";
 		this.m.Icon = "ui/backgrounds/background_torturer.png";
 		this.m.BackgroundDescription = "All noblemen employ torturers, though few would admit it openly. Torturers\' personalities vary wildly from cruel detachment to psychotic malice. Nevertheless, they are all brutally efficient at inflicting pain and permanent damage.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "%name% the torturer left the %companyname% with a fortune, and no one dared ask where he spent it. Rumor has it he serves a noble house once more, drawing secrets out of its enemies in a deep, quiet cellar. The lord\'s rivals have been unusually well-behaved ever since. You do not ask for details. You still don\'t want to know.";
+		this.m.BadEnding = "%name% the torturer left the failing %companyname% and found work in a nobleman\'s dungeon again. When the house fell, its new lord handed the old torturer over to the townsfolk. They say they lined up to take their turns at him, and that he screamed for three days. He of all people should have appreciated the irony.";
 		this.m.HiringCost = 200;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

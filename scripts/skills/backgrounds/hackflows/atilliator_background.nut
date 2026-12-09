@@ -7,8 +7,8 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Name = "Atilliator";
 		this.m.Icon = "ui/backgrounds/background_atilliator.png";
 		this.m.BackgroundDescription = "Atilliators tend to have some knowledge about how to use the ranged weaponry they used to craft.";
-		this.m.GoodEnding = "While at a jousting tournament, a young boy was using an oddly shaped, yet perfectly crafted bow. His aiming hand was shaky, yet the arrows did not wobble upon being loosed. After he won the competition, you inquired about where the boy had gotten such an incredible bow. He stated that a bowyer by the name of %name% had crafted it. Apparently, he\'s known for making the finest bows in all the land!";
-		this.m.BadEnding = "After you left the %companyname%, you sent a letter inquiring about the status of %name% the bowyer. You got word that he had discovered a way to craft the finest bow possible and, instead of giving this secret to the company, he departed to start his own business. He did not get far: whatever he had learned about his trade died with him on a muddy road out {north | south | west | east} of here, his body ironically skewered with what is said to have been a dozen arrows.";
+		this.m.GoodEnding = "%name% the atilliator retired from the %companyname% a wealthy man. Tired of hiding from his old lord, he sold his services to the lord\'s rivals and built them siege engines the likes of which the land had never seen. His former master\'s castle fell within a fortnight. Last you heard, %name% was an honored guest at the court of a great noble house, tinkering with a crossbow that loads itself.";
+		this.m.BadEnding = "As the %companyname% fell apart, %name% the atilliator slipped away, hoping to vanish into some quiet workshop. His old lord\'s men found him there within a year. They say the lord had him strapped to one of the catapults of his own design and hurled at the walls of a rebel town. Nobody claimed what was left.";
 		this.m.HiringCost = 80;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

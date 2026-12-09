@@ -7,8 +7,8 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Name = "Town Watchman";
 		this.m.Icon = "ui/backgrounds/background_town_watchman.png";
 		this.m.BackgroundDescription = "Town Watchmen are hired by burgomeisters to keep the peace and identify early threats to a town.";
-		this.m.GoodEnding = "A former militiaman such as %name% eventually left the %companyname%. He traveled the lands, visiting villages and helping them establish credible militias with which to defend themselves. Finding success in an increasingly dangerous world, %name% eventually came to be a known name, called upon as a sort of \'fixer\' to come and ensure these villages would remain safe. Last you heard, he\'s purchased a plot of land and was raising a family far from the strife of the world.";
-		this.m.BadEnding = "%name% left the collapsing company and returned to his village. Back in the militia, it wasn\'t long until {greenskins | raiders} attacked and he was called to action. It\'s said that he stood tall, rallying the defense as he slew through countless enemies before succumbing to mortal wounds. When you visited the village, you found children playfighting beneath a statue made in the militiaman\'s image.";
+		this.m.GoodEnding = "%name% the town watchman left the %companyname% and went back to guarding a town, this time as captain of its watch. He has not touched a drop since. Brigands soon learned to give the place a wide berth, and the townsfolk sleep soundly, knowing that %name% never does.";
+		this.m.BadEnding = "%name% the town watchman left the declining %companyname% and returned home, hoping to make up for the night that drove him away. But the guilt had never left him, and he drowned it in drink once more. When brigands came again, they found the watchtower empty and %name% asleep in a ditch beside it.";
 		this.m.HiringCost = 75;
 		this.m.DailyCost = 8;
 		this.m.Excluded = [

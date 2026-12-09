@@ -7,8 +7,8 @@ this.blacksmith_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Name = "Blacksmith";
 		this.m.Icon = "ui/backgrounds/background_blacksmith.png";
 		this.m.BackgroundDescription = "The endurance and precision needed to forge weapons of war gives blacksmiths a head start in becoming combat ready.";
-		this.m.GoodEnding = "Having enough of all the fighting, %name% the once-beggar retired from the %companyname%. You know the man made a pretty crown in his time with the mercenary company, yet the other day you saw him out begging again. You asked if he\'d wasted all his money and he laughed. He said he\'d purchased land and was doing just fine. Then he held out his little tin and asked for a crown. You gave him two.";
-		this.m.BadEnding = "The fighting life is a rough one, and %name% the once-beggar saw fit to retire from it before it became a deadly one. Unfortunately, he went back to beggaring. Word has it that a nobleman cleaned a city of riff-raff and sent them marching north despite it being winter. Cold and hungry, %name% died on the side of a road, a tin cup frozen to his finger.";
+		this.m.GoodEnding = "Having had his fill of battle, %name% the blacksmith retired from the %companyname% and opened a forge in %randomtown%. Word of the masterworks he made for the company spread far, and now knights wait months for one of his blades. He still mends the arms of passing sellswords for free, as long as they can tell him a good story about the %companyname%.";
+		this.m.BadEnding = "%name% the blacksmith left the declining %companyname% and went back to his anvil. Times were hard and he took any work he could get, even forging blades for a band of brigands. When the lord\'s men stormed their camp, they found the smith among them and hanged him alongside the rest, his own swords piled beneath the gallows.";
 		this.m.HiringCost = 1000;
 		this.m.DailyCost = 11;
 		this.m.Excluded = [
