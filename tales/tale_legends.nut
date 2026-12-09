@@ -102,8 +102,8 @@ local expectedTerrain = {
                Mountains = 0.01, Farmland = 0.01, Badlands = 0.02, Tundra = 0.02, Steppe = 0.02}
     // LegendNightwatch
     town_watchman = {Plains = 0.015, Hills = 0.01, Farmland = 0.015, Badlands = 0.01, Tundra = 0.01}
-    // Paladin, which Legends 19 lacks
-    paladin_commander = legends19 ? {} : {Plains = 0.05, Farmland = 0.03, Badlands = 0.01, Tundra = 0.01}
+    // Paladin
+    paladin_commander = {Plains = 0.05, Farmland = 0.03, Badlands = 0.01, Tundra = 0.01}
     // LegendHorserider, Legends 19's isn't found by ::XBE.legendsModifiers()
     lancer = legends19 ? {} : {Plains = 0.05, Swamp = 0.01, Hills = 0.01, Forest = 0.01, SnowyForest = 0.01,
                                LeaveForest = 0.01, AutumnForest = 0.01, Mountains = 0.01, Farmland = 0.05, Snow = 0.015,
