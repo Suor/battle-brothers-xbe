@@ -6,8 +6,8 @@ working tree. Tests named `XBE-<n>: ...` describe correct behaviour and fail whi
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 6 ../xbe/tales                                    # en: 471 tests
-./bbtales.py -j 6 --lang en,ru ../xbe/tales                       # both languages: 939 runs
+./bbtales.py -j 6 ../xbe/tales                                    # en: 472 tests
+./bbtales.py -j 6 --lang en,ru ../xbe/tales                       # both languages: 940 runs
 ./bbtales.py -r mod_backgrounds_and_events==0.8 ../xbe/tales/tale_core.nut   # the 0.8 release: its bugs fail
 ```
 
@@ -22,7 +22,7 @@ Seed `bbtest-xbe`, `fresh=1`, vanilla + mod_hooks unless a tale names more:
   XBE's GitHub URL and a newer tag becomes an update. Every XBE background recruits with its own background, its
   Excluded are real trait ids, 30 recruits each roll none of them. XBE-1.
 - `tale_ru.nut` (`langs: ru`, Rosetta) — the hangman event's title, texts and buttons in Russian, XBE background names,
-  every XBE background's good and bad ending.
+  every XBE background's good and bad ending, the fallen to XBE weapons' skills.
 - `tale_seed.nut` — the campaign seed makes the same map as without XBE (`probe_seed_vanilla.nut` prints it), towns
   get XBE's backgrounds.
 - `tale_reforged.nut` (Reforged 0.9.3) — XBE backgrounds' tailored Reforged perk trees.

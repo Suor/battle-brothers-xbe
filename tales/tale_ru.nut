@@ -36,6 +36,15 @@ test("XBE backgrounds are named in Russian", function (t) {
     t.eq(names, ["Вешатель", "Друид", "Травник", "Военный лекарь"]);
 });
 
+test("the fallen to XBE weapons' skills are killed in Russian", function (t) {
+    local bro = ::Tales.hire("farmhand_background"), killer = ::Tales.hire("farmhand_background");
+    local how = ["excalibur_split", "gae_buidhe_thrust", "gae_dearg_thrust"].map(function (_id) {
+        local by = bro.getObituaryInfo(::new("scripts/skills/actives/" + _id), killer, ::Const.FatalityType.None).KilledBy;
+        return by.slice(0, by.find(" / "));
+    });
+    t.eq(how, ["Разрублен надвое", "Пронзён", "Пронзён"]);
+});
+
 test("XBE background endings read in Russian", function (t) {
     local english = [];
     foreach (bg in ::XBET.backgrounds()) {
