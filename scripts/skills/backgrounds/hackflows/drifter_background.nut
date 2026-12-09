@@ -86,7 +86,7 @@ this.drifter_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Outlaw;
-		::XBE.legendsModifiers(this, {Stash = 1, Scout = 1, Gathering = 1});
+		::XBE.legendsModifiers(this, {Stash = 1, Scout = 1, Gathering = 1, Terrain = "legend_pilgrim"});
 		this.m.PerkTreeDynamicMins.Defense = 1;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["DaggerTree", "PolearmTree", "CleaverTree", "SlingTree", "ThrowingTree"],

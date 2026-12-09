@@ -168,7 +168,7 @@ this.outlander_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Noble;
-		::XBE.legendsModifiers(this, {Scout = 1, Training = 2});
+		::XBE.legendsModifiers(this, {Scout = 1, Training = 2, Terrain = "legend_muladi"});
 		this.m.PerkTreeDynamicMins.Weapon = 9;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["SwordTree", "CleaverTree", "SpearTree", "BowTree"],

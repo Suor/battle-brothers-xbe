@@ -162,7 +162,7 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
-		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Training = 1});
+		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Training = 1, Terrain = "caravan_hand"});
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["SwordTree", "AxeTree", "DaggerTree", "SpearTree", "ThrowingTree"],
 			Defense = ["LightArmorTree"],

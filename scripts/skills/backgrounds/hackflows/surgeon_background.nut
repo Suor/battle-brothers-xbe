@@ -61,7 +61,7 @@ this.surgeon_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Educated;
-		::XBE.legendsModifiers(this, {Meds = 3, Healing = 3, Injury = 3, MedConsumption = 2});
+		::XBE.legendsModifiers(this, {Meds = 3, Healing = 3, Injury = 3, MedConsumption = 2, Terrain = "legend_legion_auxiliary"});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Defense = 1;
 		this.m.PerkTreeDynamicMins.Traits = 9;

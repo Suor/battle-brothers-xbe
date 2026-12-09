@@ -180,7 +180,10 @@ this.paladin_commander_background <- this.inherit("scripts/skills/backgrounds/ch
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader;
-		::XBE.legendsModifiers(this, {ArmorParts = 2, Repair = 2, Salvage = 1, ToolConsumption = 1, Training = 3});
+		local levels = {ArmorParts = 2, Repair = 2, Salvage = 1, ToolConsumption = 1, Training = 3};
+		// Legends 19 has no paladin background
+		if ("BackgroundModifiers" in ::Legends) levels.Terrain <- "paladin";
+		::XBE.legendsModifiers(this, levels);
 		this.m.PerkTreeDynamicMins.Weapon = 10;
 		this.m.PerkTreeDynamicMins.Traits = 9;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({

@@ -165,7 +165,7 @@ this.folk_hero_background <- this.inherit("scripts/skills/backgrounds/character_
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Crusader;
-		::XBE.legendsModifiers(this, {Stash = 1, Scout = 1, Training = 2});
+		::XBE.legendsModifiers(this, {Stash = 1, Scout = 1, Training = 2, Terrain = "legend_legion_auxiliary"});
 		this.m.PerkTreeDynamicMins.Weapon = 10;
 		this.m.PerkTreeDynamicMins.Defense = 3;
 		this.m.PerkTreeDynamicMins.Traits = 9;

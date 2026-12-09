@@ -97,7 +97,33 @@ local expectedTerrain = {
                     Steppe = 0.1, Desert = 0.03, Oasis = 0.1}
     // Farmhand
     gardener = {Farmland = 0.025}
+    // LegendPilgrim
+    drifter = {Plains = 0.01, Hills = 0.02, Forest = 0.02, SnowyForest = 0.02, LeaveForest = 0.02, AutumnForest = 0.02,
+               Mountains = 0.01, Farmland = 0.01, Badlands = 0.02, Tundra = 0.02, Steppe = 0.02}
+    // LegendNightwatch
+    town_watchman = {Plains = 0.015, Hills = 0.01, Farmland = 0.015, Badlands = 0.01, Tundra = 0.01}
+    // Paladin, which Legends 19 lacks
+    paladin_commander = legends19 ? {} : {Plains = 0.05, Farmland = 0.03, Badlands = 0.01, Tundra = 0.01}
+    // LegendHorserider, Legends 19's isn't found by ::XBE.legendsModifiers()
+    lancer = legends19 ? {} : {Plains = 0.05, Swamp = 0.01, Hills = 0.01, Forest = 0.01, SnowyForest = 0.01,
+                               LeaveForest = 0.01, AutumnForest = 0.01, Mountains = 0.01, Farmland = 0.05, Snow = 0.015,
+                               Badlands = 0.015, Tundra = 0.015, Steppe = 0.05, Desert = 0.01, Oasis = 0.05}
+    // LegendLegionAuxiliary, slower in Legends 20
+    surgeon = legends19
+        ? {Plains = 0.07, Swamp = 0.03, Hills = 0.04, Forest = 0.05, SnowyForest = 0.05, LeaveForest = 0.05,
+           AutumnForest = 0.05, Farmland = 0.07, Snow = 0.04, Badlands = 0.04, Tundra = 0.04, Steppe = 0.04, Desert = 0.07,
+           Oasis = 0.07}
+        : {Plains = 0.01, Swamp = 0.01, Hills = 0.01, Forest = 0.01, SnowyForest = 0.01, LeaveForest = 0.01,
+           AutumnForest = 0.01, Farmland = 0.01, Snow = 0.01, Badlands = 0.01, Tundra = 0.01, Steppe = 0.01, Desert = 0.01,
+           Oasis = 0.01}
+    // CaravanHand
+    pirate = {Plains = 0.025, Swamp = 0.01, Hills = 0.01, Forest = 0.01, SnowyForest = 0.01, LeaveForest = 0.01,
+              AutumnForest = 0.01, Mountains = 0.01, Farmland = 0.025, Snow = 0.011, Badlands = 0.015, Tundra = 0.015,
+              Steppe = 0.025, Desert = 0.01, Oasis = 0.025}
+    // LegendMuladi
+    outlander = {Plains = 0.025, Hills = 0.025, Mountains = 0.01, Steppe = 0.01, Desert = 0.025, Oasis = 0.025}
 };
+expectedTerrain.folk_hero <- expectedTerrain.surgeon;
 
 // Bonuses as the whole Terrain Legends keeps: 19 an array by terrain type, 20 a table by its name
 local function fullTerrain(_bonuses) {

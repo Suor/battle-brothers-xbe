@@ -109,7 +109,7 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		::XBE.legendsModifiers(this, {Scout = 2, Training = 1});
+		::XBE.legendsModifiers(this, {Scout = 2, Training = 1, Terrain = "legend_nightwatch"});
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["SpearTree", "MaceTree", "CrossbowTree", "ShieldTree", "PolearmTree"],
 			Defense = ["MediumArmorTree"],
