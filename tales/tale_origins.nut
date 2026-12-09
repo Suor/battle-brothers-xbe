@@ -63,7 +63,7 @@ local function expectedHunters() {
     return [
         ["the Brain", "Once a member of a treasure hunting crew, " + n[0] + " became known as the Brain. He was sure to be able to identify any items of notable repute. He was also the resident expert for deciphering foreign runes and solving riddles. He hopes to bring these abilities and his modest combat skills to bear for the new company.", true],
         ["the Heart", "Once a member of a treasure hunting crew, " + n[1] + " became known as the Heart. Early in life he was a mapmaker, and as a member of the treasure hunters, he helped pinpoint locations of interest. Alongside the Brain, this man was vital in tracking down treasure. And since the brain needs precious blood in order to flow, " + n[1] + " became the heart. He was a major part of the old crew as well, and his defensive capability was always a cut above the rest...relative to other mapmakers, at least.", true],
-        ["the Eyes", "Once a member of a treasure hunting crew, " + n[2] + " became known as the Eyes. For a treasure hunting squad, it was always imperative to be able to avoid any unncessary encounters, as well as to be able to get a quick understanding of the landscape. The falconer hopes to bring some much appreciated ranged utility to the new company.", true]
+        ["the Eyes", "Once a member of a treasure hunting crew, " + n[2] + " became known as the Eyes. For a treasure hunting squad, it was always imperative to be able to avoid any unnecessary encounters, as well as to be able to get a quick understanding of the landscape. The falconer hopes to bring some much appreciated ranged utility to the new company.", true]
     ];
 }
 

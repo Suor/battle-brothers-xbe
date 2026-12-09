@@ -142,7 +142,7 @@ this.treasure_hunters_scenario <- this.inherit("scripts/scenarios/world/starting
 		bros[0].getBackground().buildDescription(true);
 		bros[1].getBackground().m.RawDescription = "Once a member of a treasure hunting crew, %name% became known as the Heart. Early in life he was a mapmaker, and as a member of the treasure hunters, he helped pinpoint locations of interest. Alongside the Brain, this man was vital in tracking down treasure. And since the brain needs precious blood in order to flow, %name% became the heart. He was a major part of the old crew as well, and his defensive capability was always a cut above the rest...relative to other mapmakers, at least.";
 		bros[1].getBackground().buildDescription(true);
-		bros[2].getBackground().m.RawDescription = "Once a member of a treasure hunting crew, %name% became known as the Eyes. For a treasure hunting squad, it was always imperative to be able to avoid any unncessary encounters, as well as to be able to get a quick understanding of the landscape. The falconer hopes to bring some much appreciated ranged utility to the new company.";
+		bros[2].getBackground().m.RawDescription = "Once a member of a treasure hunting crew, %name% became known as the Eyes. For a treasure hunting squad, it was always imperative to be able to avoid any unnecessary encounters, as well as to be able to get a quick understanding of the landscape. The falconer hopes to bring some much appreciated ranged utility to the new company.";
 		bros[2].getBackground().buildDescription(true);
 		this.World.Assets.m.BusinessReputation = 100;
 		this.World.Assets.getStash().add(this.new("scripts/items/supplies/dried_lamb_item"));
