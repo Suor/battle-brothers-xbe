@@ -1,8 +1,8 @@
 if (!("Rosetta" in getroottable())) return;
 
 local rosetta = {
-    version = "0.1.1"
-    mod = {id = "mod_backgrounds_and_events", version = 0.9}
+    version = "1.0.0"
+    mod = {id = ::XBE.ID, version = ::XBE.Version}
     author = "hackflow"
     lang = "ru"
 }
