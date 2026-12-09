@@ -90,7 +90,7 @@ this.barkeep_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
-		::XBE.legendsModifiers(this, {Stash = 1, Barter = 1, Training = 1});
+		::XBE.legendsModifiers(this, {Stash = 1, Barter = 1, Training = 1, Cooking = 1});
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["FistsTree", "MaceTree", "CleaverTree", "ThrowingTree"],
 			Defense = ["ClothArmorTree"],

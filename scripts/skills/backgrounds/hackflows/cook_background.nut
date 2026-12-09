@@ -65,7 +65,7 @@ this.cook_background <- this.inherit("scripts/skills/backgrounds/character_backg
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence;
-		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Gathering = 1});
+		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Gathering = 1, Cooking = 3});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["CleaverTree", "DaggerTree", "MaceTree", "ThrowingTree"],

@@ -14,7 +14,14 @@ if ("BgPerks" in getroottable()) ::BgPerks.chances.legend_druid <- ::BgPerks.cha
     local onUpdate = o.onUpdate;
     o.onUpdate = function (_properties) {
         onUpdate(_properties);
-        if ("XBE_Modifiers" in this.m) foreach (key, value in this.m.XBE_Modifiers) _properties.Modifiers[key] += value;
+        if (!("XBE_Modifiers" in this.m)) return;
+        // Ours replace what Legends adds for an id we borrow, leaving others' additions be
+        local def = ::Legends.Backgrounds.findById(this.getID());
+        if (def != null) foreach (key, value in ::Legends.BackgroundModifiers[def.Const]) {
+            if (key != "Terrain") _properties.Modifiers[key] -= value;
+            else foreach (terrain, v in value) _properties.Modifiers.Terrain[terrain] -= v;
+        }
+        foreach (key, value in this.m.XBE_Modifiers) _properties.Modifiers[key] += value;
     }
 });
 

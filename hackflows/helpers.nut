@@ -49,15 +49,15 @@
 ::XBE.legendsModifiers <- function (_bg, _levels) {
     local rm = ::Const.LegendMod.ResourceModifiers;
     if (!("BackgroundModifiers" in ::Legends)) {
-        foreach (key, level in _levels) _bg.m.Modifiers[key] = rm[key == "Gathering" ? "Gather" : key][level];
+        foreach (key, level in _levels) if (key in _bg.m.Modifiers) _bg.m.Modifiers[key] = rm[key == "Gathering" ? "Gather" : key][level];
         return;
     }
-    // Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, a level lower, as its hunter's
+    // Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, at most level 2, as its own backgrounds
     local levels = clone _levels;
     if ("Barter" in levels) levels.Haggle <- delete levels.Barter;
     if ("Hunting" in levels) {
         local level = delete levels.Hunting;
-        levels.Gathering <- ::Math.max("Gathering" in levels ? levels.Gathering : 0, level - 1);
+        levels.Gathering <- ::Math.max("Gathering" in levels ? levels.Gathering : 0, ::Math.min(level, 2));
     }
     local add = {};
     foreach (key, level in levels) {

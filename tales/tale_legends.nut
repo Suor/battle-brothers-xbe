@@ -30,7 +30,7 @@ local function legendsData(_bg) {
 local expectedTypesAndMods = {
     arbalester = [["Combat"], {Ammo = 1, Fletching = 1, Training = 1}]
     atilliator = [["Ranger"], {Ammo = 2, Barter = 1, Fletching = 2, Repair = 1, ToolConsumption = 1}]
-    barkeep = [["Lowborn"], {Barter = 1, Stash = 1, Training = 1}]
+    barkeep = [["Lowborn"], {Barter = 1, Cooking = 1, Stash = 1, Training = 1}]
     berserker = [["Combat"], {}]
     blacksmith = [[], {}]
     bodyguard = [["Combat"], {ArmorParts = 1, Training = 2}]
@@ -40,10 +40,10 @@ local expectedTypesAndMods = {
     champion = [["Combat", "Crusader"], {ArmorParts = 2, Repair = 1, Training = 3}]
     cobbler = [["Lowborn"], {ArmorParts = 1, Barter = 1, Crafting = 1, Repair = 1, ToolConsumption = 1}]
     con_artist = [["Lowborn", "Outlaw", "Performing"], {Barter = 2, Scout = 1}]
-    cook = [["OffendedByViolence"], {Gathering = 1, Hunting = 1, Stash = 1}]
+    cook = [["OffendedByViolence"], {Cooking = 3, Gathering = 1, Hunting = 1, Stash = 1}]
     dissenter = [["Lowborn", "OffendedByViolence"], {Barter = 1, Scout = 1}]
     drifter = [["Lowborn", "Outlaw"], {Gathering = 1, Scout = 1, Stash = 1}]
-    druid = [["Druid", "Ranger"], {Gathering = 3, Hunting = 2, Scout = 3, Stash = 2}]
+    druid = [["Druid", "Ranger"], {Cooking = 1, Gathering = 3, Hunting = 2, Scout = 3, Stash = 2}]
     falconer = [["ExpertHunter", "Ranger"], {Gathering = 1, Hunting = 2, Scout = 3}]
     fletcher = [["Lowborn"], {}]
     folk_hero = [["Combat", "Crusader", "Lowborn"], {Scout = 1, Stash = 1, Training = 2}]
@@ -66,13 +66,17 @@ local expectedTypesAndMods = {
     town_watchman = [["Lowborn"], {Scout = 2, Training = 1}]
 };
 
-// Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, a level lower, as its hunter's
-if (!legends19) foreach (name, data in expectedTypesAndMods) {
+// Legends 19 has no Cooking; Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, at most level 2
+foreach (name, data in expectedTypesAndMods) {
     local mods = data[1];
+    if (legends19) {
+        if ("Cooking" in mods) delete mods.Cooking;
+        continue;
+    }
     if ("Barter" in mods) mods.Haggle <- delete mods.Barter;
     if ("Hunting" in mods) {
         local level = delete mods.Hunting;
-        if (level > 1) mods.Gathering <- ::Math.max("Gathering" in mods ? mods.Gathering : 0, level - 1);
+        mods.Gathering <- ::Math.max("Gathering" in mods ? mods.Gathering : 0, ::Math.min(level, 2));
     }
 }
 
@@ -126,6 +130,17 @@ if (!legends19) test("XBE-9: an XBE carpenter repairs faster in camp", function 
         repair.push(::XBET.recruit(bg).getCurrentProperties().Modifiers.Repair);
     ::World.getTemporaryRoster().clear();
     t.eq(repair, [0.0, ::Const.LegendMod.ResourceModifiers.Repair[2]], "Repair of [cartographer, carpenter]");
+});
+
+if (!legends19) test("XBE cooks, hunters and druids gather and cook in Legends 20's camp", function (t) {
+    local got = {};
+    foreach (name in ["cook", "barkeep", "pirate", "falconer", "druid"]) {
+        local mods = ::XBET.recruit("hackflows/" + name + "_background").getCurrentProperties().Modifiers;
+        got[name] <- [mods.Gathering, mods.Cooking];
+    }
+    ::World.getTemporaryRoster().clear();
+    t.eq(got, {cook = [0.3, 1.0], barkeep = [0.0, 0.5], pirate = [0.3, 0.0], falconer = [0.5, 0.0], druid = [1.0, 0.5]},
+        "{background = [Gathering, Cooking]}");
 });
 
 if (legends19) test("XBE-9: an XBE carpenter repairs faster in camp", function (t) {
