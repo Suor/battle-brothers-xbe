@@ -5,9 +5,11 @@ local rosetta = {
     mod = {id = ::XBE.ID, version = ::XBE.Version}
     author = "hackflow"
     lang = "ru"
+    min_rosetta = "0.6.0"
 }
-if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.6.0")) {
-    ::logError(rosetta.mod.id + " " + rosetta.lang + " pairs need Rosetta 0.6.0 or newer, " + ::Rosetta.Version + " is installed");
+if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) {
+    ::logError(rosetta.mod.id + " " + rosetta.lang + " pairs need Rosetta " + rosetta.min_rosetta + " or newer, "
+        + ::Rosetta.Version + " is installed");
     return;
 }
 local pairs = [
