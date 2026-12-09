@@ -123,7 +123,7 @@ this.falconer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Ranger | ::Const.BackgroundType.ExpertHunter;
-		::XBE.legendsModifiers(this, {Hunting = 2, Scout = 3, Gathering = 1});
+		::XBE.legendsModifiers(this, {Hunting = 2, Scout = 3, Gathering = 1, Terrain = "hunter"});
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["BowTree", "DaggerTree", "ThrowingTree", "SlingTree"],
 			Defense = ["ClothArmorTree", "LightArmorTree"],

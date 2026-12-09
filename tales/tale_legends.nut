@@ -80,6 +80,33 @@ foreach (name, data in expectedTypesAndMods) {
     }
 }
 
+// Test data: world map speed bonuses by terrain of the XBE backgrounds that copy a Legends background's, Legends 20 names.
+local expectedTerrain = {
+    // LegendDruid
+    druid = {Swamp = 0.05, Hills = 0.05, Forest = 0.1, SnowyForest = 0.1, LeaveForest = 0.1, Mountains = 0.05, Snow = 0.05,
+             Badlands = 0.05, Tundra = 0.05, Steppe = 0.05}
+    // Hunter
+    falconer = {Forest = 0.05, SnowyForest = 0.05, LeaveForest = 0.05, AutumnForest = 0.05, Snow = 0.01, Badlands = 0.01,
+                Tundra = 0.01}
+    // LegendBountyHunter
+    bounty_hunter = {Plains = 0.01, Swamp = 0.02, Hills = 0.01, Forest = 0.02, SnowyForest = 0.02, LeaveForest = 0.02,
+                     AutumnForest = 0.02, Badlands = 0.02, Tundra = 0.02, Steppe = 0.05, Desert = 0.05, Oasis = 0.05}
+    // Messenger
+    cartographer = {Plains = 0.1, Swamp = 0.03, Hills = 0.05, Forest = 0.05, SnowyForest = 0.05, LeaveForest = 0.05,
+                    AutumnForest = 0.05, Mountains = 0.03, Farmland = 0.1, Snow = 0.03, Badlands = 0.03, Tundra = 0.07,
+                    Steppe = 0.1, Desert = 0.03, Oasis = 0.1}
+    // Farmhand
+    gardener = {Farmland = 0.025}
+};
+
+// Bonuses as the whole Terrain Legends keeps: 19 an array by terrain type, 20 a table by its name
+local function fullTerrain(_bonuses) {
+    local full = clone (legends19 ? ::new("scripts/skills/backgrounds/character_background").m.Modifiers.Terrain
+                                  : ::Const.CharacterProperties.Modifiers.Terrain);
+    foreach (name, v in _bonuses) full[legends19 ? ::Const.World.TerrainType[name] : name] = v;
+    return full;
+}
+
 test("XBE-9: XBE backgrounds' Legends types and camp modifiers", function (t) {
     local farmhandMods = legendsData(::XBET.recruit("farmhand_background").getBackground())[1];
     local got = {};
@@ -104,6 +131,7 @@ if (legends19) test("guard: XBE backgrounds' Legends BackgroundType and Modifier
         foreach (n in expectedTypesAndMods[name][0]) type = type | ::Const.BackgroundType[n];
         foreach (mod, level in expectedTypesAndMods[name][1])
             mods[mod] = ::Const.LegendMod.ResourceModifiers[mod == "Gathering" ? "Gather" : mod][level];
+        if (name in expectedTerrain) mods.Terrain = fullTerrain(expectedTerrain[name]);
         expected[name] <- [type, mods];
     }
     t.eq(got, expected, "{background = [BackgroundType, Modifiers]}");
@@ -141,6 +169,18 @@ if (!legends19) test("XBE cooks, hunters and druids gather and cook in Legends 2
     ::World.getTemporaryRoster().clear();
     t.eq(got, {cook = [0.3, 1.0], barkeep = [0.0, 0.5], pirate = [0.3, 0.0], falconer = [0.5, 0.0], druid = [1.0, 0.5]},
         "{background = [Gathering, Cooking]}");
+});
+
+// Legends 19 sums backgrounds' m.Modifiers.Terrain, Legends 20 bros' properties'
+test("XBE backgrounds copy Legends ones' world map speed by terrain", function (t) {
+    local got = {}, expected = {};
+    foreach (name, bonuses in expectedTerrain) {
+        local bro = ::XBET.recruit("hackflows/" + name + "_background");
+        got[name] <- legends19 ? bro.getBackground().getModifiers().Terrain : bro.getCurrentProperties().Modifiers.Terrain;
+        expected[name] <- fullTerrain(bonuses);
+    }
+    ::World.getTemporaryRoster().clear();
+    t.eq(got, expected, "{background = Terrain}");
 });
 
 if (legends19) test("XBE-9: an XBE carpenter repairs faster in camp", function (t) {

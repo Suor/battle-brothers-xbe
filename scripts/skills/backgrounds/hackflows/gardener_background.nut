@@ -66,7 +66,7 @@ this.gardener_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn;
-		::XBE.legendsModifiers(this, {Stash = 1, Gathering = 2});
+		::XBE.legendsModifiers(this, {Stash = 1, Gathering = 2, Terrain = "farmhand"});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Traits = 8;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({

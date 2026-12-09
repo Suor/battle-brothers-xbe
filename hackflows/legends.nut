@@ -10,6 +10,12 @@
 if ("BgPerks" in getroottable()) ::BgPerks.chances.legend_druid <- ::BgPerks.chances.hackflows_druid;
 
 // See ::XBE.legendsModifiers()
+local function addModifiers(_properties, _mods, _sign) {
+    foreach (key, value in _mods) {
+        if (key != "Terrain") _properties.Modifiers[key] += _sign * value;
+        else foreach (terrain, v in value) _properties.Modifiers.Terrain[terrain] += _sign * v;
+    }
+}
 ::mods_hookExactClass("skills/backgrounds/character_background", function (o) {
     local onUpdate = o.onUpdate;
     o.onUpdate = function (_properties) {
@@ -17,11 +23,8 @@ if ("BgPerks" in getroottable()) ::BgPerks.chances.legend_druid <- ::BgPerks.cha
         if (!("XBE_Modifiers" in this.m)) return;
         // Ours replace what Legends adds for an id we borrow, leaving others' additions be
         local def = ::Legends.Backgrounds.findById(this.getID());
-        if (def != null) foreach (key, value in ::Legends.BackgroundModifiers[def.Const]) {
-            if (key != "Terrain") _properties.Modifiers[key] -= value;
-            else foreach (terrain, v in value) _properties.Modifiers.Terrain[terrain] -= v;
-        }
-        foreach (key, value in this.m.XBE_Modifiers) _properties.Modifiers[key] += value;
+        if (def != null) addModifiers(_properties, ::Legends.BackgroundModifiers[def.Const], -1);
+        addModifiers(_properties, this.m.XBE_Modifiers, 1);
     }
 });
 

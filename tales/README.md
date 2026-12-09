@@ -6,8 +6,8 @@ working tree. Tests named `XBE-<n>: ...` describe correct behaviour and fail whi
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 6 ../xbe/tales                                    # en: 468 tests
-./bbtales.py -j 6 --lang en,ru ../xbe/tales                       # both languages: 934 runs
+./bbtales.py -j 6 ../xbe/tales                                    # en: 470 tests
+./bbtales.py -j 6 --lang en,ru ../xbe/tales                       # both languages: 938 runs
 ./bbtales.py -r mod_backgrounds_and_events==0.8 ../xbe/tales/tale_core.nut   # the 0.8 release: its bugs fail
 ```
 
@@ -32,8 +32,8 @@ Seed `bbtest-xbe`, `fresh=1`, vanilla + mod_hooks unless a tale names more:
   armor, the druid's id, origins' roster and stash, against `lib/golden.nut`. XBE-7, XBE-8, XBE-17, XBE-24, XBE-27.
 - `tale_origins.nut` (same matrix) — the four origins started through the menu: limits, spawn, hunters' gear, random
   bros, the famed weapon, falls and game over. XBE-19, XBE-28.
-- `tale_legends.nut` (Legends 19.4.23 and 20.0.0) — XBE backgrounds' Legends types and camp modifiers, layered
-  armor, queued functions after Legends, perk trees through save and load. XBE-9, XBE-10, XBE-20.
+- `tale_legends.nut` (Legends 19.4.23 and 20.0.0) — XBE backgrounds' Legends types, camp modifiers and terrain speed,
+  layered armor, queued functions after Legends, perk trees through save and load. XBE-9, XBE-10, XBE-20.
 - `tale_saves.nut` (`stages: old -> dev`; vanilla, Reforged, Legends 19.4.23) — campaigns saved under XBE 0.9 load
   under this one as they were: bros, perk trees, company sizes.
 - `lib/helpers.nut` — `::XBET`: XBE's background list, a temporary-roster recruit, an active attached location,

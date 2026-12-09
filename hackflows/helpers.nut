@@ -46,10 +46,14 @@
 
 // A background's Legends camp modifiers as Legends 19's levels of ::Const.LegendMod.ResourceModifiers.
 // Legends 20 dropped m.Modifiers: they go to m.XBE_Modifiers, which onUpdate adds as Legends adds its own.
+// Terrain names the Legends background, as "legend_druid", whose world map speed bonuses to copy.
 ::XBE.legendsModifiers <- function (_bg, _levels) {
     local rm = ::Const.LegendMod.ResourceModifiers;
     if (!("BackgroundModifiers" in ::Legends)) {
-        foreach (key, level in _levels) if (key in _bg.m.Modifiers) _bg.m.Modifiers[key] = rm[key == "Gathering" ? "Gather" : key][level];
+        foreach (key, level in _levels) {
+            if (key == "Terrain") _bg.m.Modifiers.Terrain = ::new("scripts/skills/backgrounds/" + level + "_background").m.Modifiers.Terrain;
+            else if (key in _bg.m.Modifiers) _bg.m.Modifiers[key] = rm[key == "Gathering" ? "Gather" : key][level];
+        }
         return;
     }
     // Legends 20 renamed Barter to Haggle and folded Hunting into Gathering, at most level 2, as its own backgrounds
@@ -64,6 +68,8 @@
         local source = key == "Gathering" ? "Gather" : key;
         if (source in rm && key in ::Const.CharacterProperties.Modifiers) add[key] <- rm[source][level];
     }
+    if ("Terrain" in levels)
+        add.Terrain <- ::Legends.BackgroundModifiers[::Legends.Backgrounds.findById("background." + levels.Terrain).Const].Terrain;
     _bg.m.XBE_Modifiers <- add;
 }
 

@@ -7,6 +7,8 @@ local rosetta = {
     lang = "ru"
 }
 local pairs = [
+    // FILE: hackflows/helpers.nut
+    // en = "<::Legends.BackgroundModifiers[::Legends.Backgrounds.findById(background. + levels.Terrain).Const].Terrain>"
     // FILE: scripts/events/events/hackflows/_add_item3_event.nut
     // en = "A"
     // en = "[img]gfx/ui/events/event_128.png[/img][M] Test Event for adding new items to your stash"
@@ -1786,6 +1788,7 @@ local pairs = [
         en = "{Plagued by a chronic illness since birth, %name% was never able to grow to the health and constitution of even an average man. Unable to help his hometown defend itself by joining the militia, %name% was scorned by his peers. Aghast at the shame he felt he was bringing upon his family, he one day risked life and limb by charting the local area and discovering locations of bandit hideouts. This information proved critical in repelling the next raid, and jeers turned quickly to praise for %name%'s ability. Now he seeks to map places uncharted by man. He would be better suited to hire a mercenary band than join one; but nevertheless you muse that it would be nice to have another man with brains in the outfit.}"
         ru = "{С самого рождения %name% страдал от хронической болезни и никогда не мог достичь здоровья и силы даже обычного человека. Не в силах помочь родному городу, вступив в ополчение, %name% стал объектом насмешек. Измученный стыдом, который он, как ему казалось, навлёк на свою семью, однажды он рискнул жизнью, составив карту окрестностей и обнаружив места бандитских логовищ. Эти сведения оказались решающими при отражении следующего набега, и насмешки быстро сменились похвалой способностям %name%. Теперь он стремится наносить на карты неизведанные земли. Ему больше подошло бы нанять отряд наёмников, чем присоединиться к нему, но всё же вы думаете, что ещё один умный человек в отряде не помешает.}"
     }
+    // en = "messenger"
     // FILE: scripts/skills/backgrounds/hackflows/champion_background.nut
     {
         en = "Champion"
@@ -2217,6 +2220,7 @@ local pairs = [
         en = "{A somewhat meek individual by nature, %name% spent much of his life tending to the gardens in the lavish castles of higher nobility. When the lord's wife became pregnant while he was out on campaign, the household required a scapegoat. Poor %name% drew the short straw, and lacking the courage to prove his innocence, fled the estate. He does seem a bit more timid to you than normal, but nonetheless carries himself like an outdoorsman.}"
         ru = "{%name%, будучи от природы довольно кротким человеком, большую часть жизни провёл ухаживая за садами в роскошных замках высшей знати. Когда жена лорда забеременела, пока тот был в походе, дому потребовался козёл отпущения. Бедняге %name% не повезло, и, не найдя в себе смелости доказать невиновность, он сбежал из поместья. Он кажется вам немного более пугливым, чем обычные люди, но всё же держится как настоящий человек природы.}"
     }
+    // en = "farmhand"
     // FILE: scripts/skills/backgrounds/hackflows/hangman_background.nut
     {
         en = "Hangman"

@@ -127,7 +127,7 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Druid | ::Const.BackgroundType.Ranger;
-		::XBE.legendsModifiers(this, {Stash = 2, Hunting = 2, Scout = 3, Gathering = 3, Cooking = 1});
+		::XBE.legendsModifiers(this, {Stash = 2, Hunting = 2, Scout = 3, Gathering = 3, Cooking = 1, Terrain = "legend_druid"});
 		this.m.PerkTreeDynamicMins.Traits = 8;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["PolearmTree", "FistsTree", "SlingTree", "ThrowingTree"],

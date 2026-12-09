@@ -117,7 +117,7 @@ this.bounty_hunter_background <- this.inherit("scripts/skills/backgrounds/charac
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.ExpertHunter;
-		::XBE.legendsModifiers(this, {Barter = 1, Stash = 1, Injury = 1, Training = 1});
+		::XBE.legendsModifiers(this, {Barter = 1, Stash = 1, Injury = 1, Training = 1, Terrain = "legend_bounty_hunter"});
 		this.m.PerkTreeDynamicMins.Weapon = 10;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["CrossbowTree", "AxeTree", "CleaverTree", "DaggerTree", "ThrowingTree"],

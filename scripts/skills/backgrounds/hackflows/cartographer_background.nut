@@ -72,7 +72,7 @@ this.cartographer_background <- this.inherit("scripts/skills/backgrounds/charact
 	function setupLegends()
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Educated;
-		::XBE.legendsModifiers(this, {Stash = 1, Scout = 3, Gathering = 1});
+		::XBE.legendsModifiers(this, {Stash = 1, Scout = 3, Gathering = 1, Terrain = "messenger"});
 		this.m.PerkTreeDynamicMins.Weapon = 7;
 		this.m.PerkTreeDynamicMins.Defense = 1;
 		this.m.PerkTreeDynamicMins.Traits = 8;
