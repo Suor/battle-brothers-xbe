@@ -126,9 +126,11 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 	{
 		this.m.BackgroundType = ::Const.BackgroundType.Combat;
 		local levels = {ArmorParts = 1, Stash = 1, Training = 2};
-		// Legends 19's horserider script lacks the _background suffix ::XBE.legendsModifiers() looks for
 		if ("BackgroundModifiers" in ::Legends) levels.Terrain <- "legend_horserider";
 		::XBE.legendsModifiers(this, levels);
+		// Legends 19's horserider script lacks the _background suffix ::XBE.legendsModifiers() looks for
+		if (!("BackgroundModifiers" in ::Legends))
+			this.m.Modifiers.Terrain = ::new("scripts/skills/backgrounds/legend_horserider").m.Modifiers.Terrain;
 		this.m.PerkTreeDynamicMins.Weapon = 10;
 		this.m.PerkTreeDynamic = ::XBE.perkTrees({
 			Weapon = ["PolearmTree", "SpearTree", "ShieldTree", "MaceTree"],
