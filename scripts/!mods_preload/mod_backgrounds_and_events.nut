@@ -1,12 +1,13 @@
 local mod = ::XBE <- {
     ID = "mod_backgrounds_and_events"
     Name = "More Backgrounds and Events"
-    Version = 0.9
+    Version = 1.0
     Data = {}
 };
 ::mods_registerMod(mod.ID, mod.Version, mod.Name);
 // The Reforged patch for our backgrounds is built in now
-if ("Hooks" in getroottable()) ::Hooks.getMod(mod.ID).conflictWith("mod_backgrounds_and_events_reforged_patch");
+if ("Hooks" in getroottable())
+    ::Hooks.getMod(mod.ID).conflictWith("mod_backgrounds_and_events_reforged_patch");
 
 foreach (file in ::IO.enumerateFiles("hackflows/const/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("hackflows/hooks/")) ::include(file);

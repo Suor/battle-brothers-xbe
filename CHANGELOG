@@ -1,6 +1,38 @@
-unreleased
-- historian and cartographer famed item event: score 15 a bro instead of growing with levels, cooldown 10 days, 5 more each time it fires, up to 40
-- fixed famed item event giving vanilla named helmets and armor under Legends instead of layered ones, or no helmet at all
+1.0
+- Reforged compat patch is built in, REMOVE the standalone mod_backgrounds_and_events_reforged_patch
+- surgeon is now a War Surgeon, not to be mistaken for Legends' Surgeon
+- the same campaign seed makes the same map
+- every background retires to its own good and bad ending
+- russian translation for items, scenarios, skills, endings and the rest, needs Rosetta 0.6.0
+- fixed Folk Hero's Battle Fervor link in Reforged tooltip
+- fixed typos in many event and background texts
+
+Legends 19 and 20 compat (big thanks to Duerther for play-testing):
+- our backgrounds get Legends' background types, camp modifiers, perk trees, terrain mods
+- our backgrounds for hire in Legends' own settlement types too
+- dup backgrounds are skipped, events are applied to Legends' ones
+- our druid counts as Legends' druid for its events, camp and skills
+- origins size the roster and the stash by Legends' tiers
+- scenario, event and starting armors/helmets are layered
+- fixed some Legends specific event and origin bugs
+
+Events:
+- new con artist event: a shell game in a nearby town
+- masterwork armor is better balanced
+- many events: rebalanced scores and timeouts
+- huge quivers are named Fletcher's Quiver of Arrows and Fletcher's Quiver of Bolts
+- fixed fletcher's quiver events, the quivers broke saves
+- fixed town watchman's scouting event breaking the world map
+- fixed herbalist's sickness cure event throwing on every score update
+- fixed famed item event throwing when a lair faction has no lairs
+- fixed cartographer's event throwing once every lair of its kind is known
+- fixed carpenter's cart event never firing with Blazing Deserts
+- fixed tailor's masterwork armor event never firing with Beasts & Exploration
+- fixed fletcher's arrows event almost never firing
+- fixed locksmith's vault event never firing
+- fixed blacksmith's masterwork losing its description on a load
+- fixed Treasure Hunters' descriptions repeating each hunter's title
+- fixed masterwork events crashing without stdlib
 
 0.9
 - russian translation for events and Treasure Hunters titles
