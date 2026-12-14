@@ -39,12 +39,12 @@ To read in detail about this mod's contents and its justification you may follow
 
 Safe to add midgame, can't remove. Should be highly compatible with other mods.
 
-- **Reforged** - works, new backgrounds get random perk trees unless you add [Compatibility Mod for Reforged][xbe-reforged], which tailors them to each background.
-- **Legends** - starts and plays a campaign, not tested in depth.
+- **Reforged** - new backgrounds get perk trees tailored to each. The former [Compatibility Mod for Reforged][xbe-reforged] is built in, remove it.
+- **Legends** 19 and 20 - new backgrounds get Legends' background types, perk trees, camp and terrain modifiers, armor is layered, backgrounds Legends has itself are not doubled.
 - **MSU** - optional, gives update notifications.
-- **Rosetta** - Russian translation of backgrounds, events and titles, needs the Russian translation of the game itself.
 - [Accessory Companions][ac] - druids from here tame beasts twice as easily.
-- [Proper Druid][druid] - turns the Druid from here into its beast-summoning one, no second Druid background.
+- [Proper Druid][druid] - turns the Druid from here into its beast-summoning one, no dup background.
+- (optional) **Rosetta** 0.6.0 or newer - Russian translation of the whole mod, needs the Russian translation of the game itself.
 
 
 ## Install
