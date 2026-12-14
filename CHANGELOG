@@ -1,7 +1,7 @@
 1.0
 - Reforged compat patch is built in, REMOVE the standalone mod_backgrounds_and_events_reforged_patch
 - surgeon is now a War Surgeon, not to be mistaken for Legends' Surgeon
-- the same campaign seed makes the same map
+- the same campaign seed makes the same map (Okrane)
 - every background retires to its own good and bad ending
 - russian translation for items, scenarios, skills, endings and the rest, needs Rosetta 0.6.0
 - fixed Folk Hero's Battle Fervor link in Reforged tooltip
