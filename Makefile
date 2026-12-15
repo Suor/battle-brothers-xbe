@@ -25,8 +25,7 @@ clean:
 install: check-compile
 	@set -e;
 	FILENAME=$(DATA_DIR)mod_$(MOD_NAME)_TMP.zip;
-	zip --filesync -r "$${FILENAME}" $(SOURCES);
-	../mods/_scripts/stamp_build.sh "$${FILENAME}" $(SOURCES);
+	printf '%s\n' $(SOURCES) | ../mods/_scripts/stamp_build.sh "$${FILENAME}" $(SOURCES);
 
 check-compile:
 	@set -e
