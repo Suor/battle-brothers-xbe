@@ -15,12 +15,13 @@ foreach (file in ::IO.enumerateFiles("hackflows/world/")) ::include(file);
 ::include("hackflows/outfit");
 ::include("hackflows/helpers");
 
-::mods_queue(mod.ID, ">mod_background_perks, >mod_legends", function () {
+::mods_queue(mod.ID, ">mod_background_perks, >mod_legends, >mod_sellswords", function () {
     ::include("hackflows/background_perks");
     ::logInfo("xbe: LOADED");
 
     ::include("hackflows/rosetta_ru");
     if ("Legends" in getroottable()) ::include("hackflows/legends");
+    if ("Mod_Sellswords" in getroottable() && "setupBackground" in ::Mod_Sellswords) ::include("hackflows/ssu");
 
     // // Debug draft lists
     // ::mods_hookChildren("scenarios/world/starting_scenario", function (cls) {
