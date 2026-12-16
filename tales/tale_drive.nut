@@ -177,7 +177,7 @@ local function added(_before, _after) {
 }
 
 // _spec: bros = [[background, level, [skill ids]], ...], items = [script tails], day = true/false/null,
-// alone = the roster only these bros, pad = roster size to fill with farmhands, battle = fight thugs first, storm = the weakest lair of that faction type stormed
+// alone = the roster only these bros, pad = roster size to fill with farmhands, battle = fight thugs first (2, or that many), storm = the weakest lair of that faction type stormed
 // first, money and reputation added,
 // grumpy = bros made unhappy, cart = the cart bought at the campfire, nearTown = the company moved into the nearest friendly northern village,
 // or the nearest town a function takes, terrain = [TerrainType names] the company moved onto the nearest tile of one, ammo = [min, max] ammunition the event gives, counted from none,
@@ -192,7 +192,7 @@ local function event(_name, _spec) {
         if ("day" in spec) while (::World.getTime().IsDaytime != spec.day) yield t.days(0.1, {quiet = true});
         if ("battle" in spec) {
             ::Tales.toughen();
-            yield t.battle({entities = ::Tales.thugs(2)});
+            yield t.battle({entities = ::Tales.thugs(spec.battle == true ? 2 : spec.battle)});
         }
         if ("storm" in spec) {
             ::Tales.toughen(null, true);
@@ -681,8 +681,9 @@ foreach (name, spec in {
     fletcher_upgrades_large_quiver_of_bolts = {bros = [["bowyer_background", 4, [], 1]], items = ["ammo/large_quiver_of_bolts"]}
     fletcher_recovers_arrows = {battle = true, bros = [["bowyer_background", 1, [], 1]], ammo = [10, 20]}
 }) test("XBE-13: event by a female bowyer: " + name, {needs = ["worldgen"]}, event(name, spec));
+// Two thugs on this seed deadlock the AI with SSU on Legends 20: a knife thrown twice and a wait while travelling.
 test("XBE-13: event by a male bowyer: fletcher_recovers_arrows", {needs = ["worldgen"]},
-    event("fletcher_recovers_arrows", {battle = true, bros = [["bowyer_background", 1, [], 0]], ammo = [10, 20]}));
+    event("fletcher_recovers_arrows", {battle = 3, bros = [["bowyer_background", 1, [], 0]], ammo = [10, 20]}));
 
 local function quiverScore() {
     local ev = ::World.Events.getEvent("event.hackflows_fletcher_upgrades_large_quiver_of_arrows");
