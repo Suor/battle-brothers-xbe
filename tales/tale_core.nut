@@ -2,6 +2,10 @@
 // mods: mod_backgrounds_and_events@dev mod_hooks mod_msu
 // include: lib/helpers.nut
 
+// A test named XBE-<n> fails while that bug of FOUND_BUGS.md is open. Under
+// -r mod_backgrounds_and_events==0.8 the 0.8 bugs fail: no druids at the huts or groves, wage 14,
+// the hangman event throws on candidates_town_watchman, HackMSU fails at load (queued before MSU).
+
 test("druids and herbalists are drafted at gatherer's huts and herbalist's groves", {needs = ["worldgen"]}, function (t) {
     local drafts = {};
     foreach (name in ["gatherers_hut_location", "herbalists_grove_location"]) {

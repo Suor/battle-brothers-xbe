@@ -2,6 +2,8 @@
 // mods: mod_backgrounds_and_events@dev mod_hooks
 // include: lib/helpers.nut
 
+// probe_seed_vanilla.nut prints the map the seed makes without XBE.
+
 local function mapPrint() {
     local out = [];
     foreach (s in ::World.EntityManager.getSettlements()) {
