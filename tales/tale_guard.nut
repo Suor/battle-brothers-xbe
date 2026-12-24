@@ -1,9 +1,9 @@
 // mode: campaign seed=bbtest-xbe fresh=1
 // matrix: vanilla, reforged, legends-19, legends-20
 // mods: mod_backgrounds_and_events@dev mod_hooks
-//       reforged: mod_reforged==0.9.3
-//       19: mod_legends==19.4.23
-//       20: mod_legends==20.0.0
+//       reforged: mod_reforged
+//       19: mod_legends~=19.4
+//       20: mod_legends
 // include: lib/helpers.nut lib/golden.nut
 
 // What XBE's backgrounds and origins give, kept through Legends compat changes.

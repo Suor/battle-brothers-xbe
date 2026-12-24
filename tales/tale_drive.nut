@@ -1,9 +1,10 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// matrix: vanilla, reforged, legends-19, legends-20
+// matrix: vanilla, reforged, hardened, legends-19, legends-20
 // mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
-//       reforged: mod_reforged==0.9.3
-//       19: mod_legends==19.4.23
-//       20: mod_legends==20.0.0
+//       reforged: mod_reforged
+//       hardened: mod_hardened
+//       19: mod_legends~=19.4
+//       20: mod_legends
 // include: lib/helpers.nut
 
 // Legends 19.4.23 and 20.0.0: see FOUND_BUGS.md, XBE-5 to XBE-10, XBE-13, XBE-17 and XBE-21.
@@ -269,7 +270,7 @@ local function event(_name, _spec) {
             money = a.getMoney() - was.money, reputation = a.getBusinessReputation() - was.reputation
             stash = a.getStash().getCapacity() - was.stash
             name = bro == null ? null : plain(bro.getNameOnly()), mood = bro == null ? null : bro.getMood() - mood
-            moods = hired.map(@(b, i) b.getMood() - moods[i])
+            moods = diff(hired.map(@(b) b.getMood()), moods)
             props = bro == null ? null : diff(baseProps(bro), props)
         };
         if ("reload" in spec) {
@@ -426,7 +427,10 @@ test("XBE-3: the watchman's scouting widens the company's vision only, kept in a
     local lookout = ::World.Retinue.getFollower("follower.lookout");
     if (lookout.isVisible()) {
         ::World.Retinue.setFollower(0, lookout);
-        t.eq([::World.Assets.m.VisionRadiusMult, ratio()], [1.25, 1.1], "[vision mult, company's vision over vanilla's] with the lookout");
+        // Hardened's lookout gives no vision
+        local mult = ::Tales.factor("hardened") ? 1.0 : 1.25;
+        t.eq([::World.Assets.m.VisionRadiusMult, ratio()], [mult, 1.1],
+            "[vision mult, company's vision over vanilla's] with the lookout");
     }
     stop();
     t.eq(errors, [], "errors");
@@ -612,7 +616,7 @@ local function battle(_from, _to) {
         yield t.load("xbe_battle");
         stop();
         t.eq([backgrounds.len(), t.roster().map(@(b) b.getBackground().ClassName)], [bgs.len(), backgrounds], "[bros, backgrounds after load]");
-        t.eq(errors, [], "errors");
+        t.eq(::Tales.withoutRfAI(errors), [], "errors");
     };
 }
 

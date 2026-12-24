@@ -1,15 +1,17 @@
 // mode: campaign seed=bbtest-xbe fresh=1
 // stages: old -> dev
-// matrix: vanilla, reforged, legends
+// matrix: vanilla, reforged, hardened, legends
 // mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
 //       old: mod_backgrounds_and_events==0.9
-//       reforged: mod_reforged==0.9.3
+//       reforged: mod_reforged
+//       hardened: mod_hardened
 //       old-reforged: mod_backgrounds_and_events_reforged_patch==0.7.2
-//       legends: mod_legends==19.4.23
+//       legends: mod_legends~=19.4
 
 // Campaigns saved under XBE 0.9 load under this one as they were.
 
 local legends = ::Tales.factor("legends");
+local hardened = ::Tales.factor("hardened");
 local Origins = ["paladin_commander", "treasure_hunters", "fearsome_foursome", "random_four"];
 
 ::SC <- {};
@@ -27,7 +29,11 @@ local Origins = ["paladin_commander", "treasure_hunters", "fearsome_foursome", "
 }
 
 ::SC.tree <- function (_bro) {
-    return ::SC.treeRows(_bro).map(@(row) ::Tales.join(",", row.map(@(p) p.ID)));
+    return ::SC.treeRows(_bro).map(function (row) {
+        local ids = row.map(@(p) p.ID);
+        if (hardened) ids.sort();  // it reorders the perks of a row on a load
+        return ::Tales.join(",", ids);
+    });
 }
 
 ::SC.ids <- function (_list) {

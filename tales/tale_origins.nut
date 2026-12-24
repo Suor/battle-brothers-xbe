@@ -1,9 +1,10 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// matrix: vanilla, reforged, legends-19, legends-20
+// matrix: vanilla, reforged, hardened, legends-19, legends-20
 // mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
-//       reforged: mod_reforged==0.9.3
-//       19: mod_legends==19.4.23
-//       20: mod_legends==20.0.0
+//       reforged: mod_reforged
+//       hardened: mod_hardened
+//       19: mod_legends~=19.4
+//       20: mod_legends
 // include: lib/helpers.nut
 // needs: worldgen
 
@@ -14,8 +15,9 @@ local function bg(_path) { return split(_path, "/").top(); }
 // The roster and stash limits ::XBE.setRosterSize and ::XBE.shrinkStash set: Legends' origin tiers, vanilla's fields.
 local function limits() {
     local a = ::World.Assets, origin = a.getOrigin();
-    if (!legends()) return {size = a.getBrothersMax(), combat = a.getBrothersMaxInCombat(), scale = a.m.BrothersScaleMax,
-        stash = a.getStash().getCapacity()};
+    // The fields, not the getters: Hardened's take 2 off
+    if (!legends()) return {size = a.m.BrothersMax, combat = a.m.BrothersMaxInCombat,
+        scale = a.m.BrothersScaleMax, stash = a.getStash().getCapacity()};
     return {size = ::Const.Roster.getSizeForTier(origin.getRosterTierMax()),
         combat = ::Const.Roster.getInCombatSizeForTier(origin.m.RosterTierMaxCombat), stash = a.getStash().getCapacity()};
 }

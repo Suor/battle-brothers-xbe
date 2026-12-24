@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-xbe fresh=1
 // matrix: legends-19, legends-20
 // mods: mod_backgrounds_and_events@dev mod_hooks
-//       19: mod_legends==19.4.23
-//       20: mod_legends==20.0.0
+//       19: mod_legends~=19.4
+//       20: mod_legends
 // include: lib/helpers.nut
 
 // Legends 19.4.23 and 20.0.0: what XBE backgrounds give its camp and background types, FOUND_BUGS.md XBE-9, and their perk
@@ -246,7 +246,8 @@ test("XBE-10: XBE bros start in Legends layered armor", function (t) {
 // XBE's Legends part builds on what Legends sets up in its queue.
 test("XBE's queued functions load after Legends", function (t) {
     local afters = ::Hooks.getMod(::XBE.ID).getQueuedFunctions().map(@(f) f.getLoadAfter());
-    t.eq(afters, [["mod_hooks"], ["mod_hooks"], ["mod_hooks"], ["mod_background_perks", "mod_legends"], ["mod_msu"]],
+    t.eq(afters, [["mod_hooks"], ["mod_hooks"], ["mod_hooks"],
+        ["mod_background_perks", "mod_legends", "mod_sellswords"], ["mod_msu"]],
         "load after, per queued function");
 });
 
