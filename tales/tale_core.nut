@@ -75,9 +75,9 @@ test("with MSU: XBE is set up for the MSU update check", function (t) {
     t.eq(urls.mod_backgrounds_and_events, "https://api.github.com/repos/Suor/battle-brothers-xbe/git/matching-refs/tags/?per_page=100", "update URL");
     // What the page gets back for GitHub's answer listing a newer tag
     local res = ::MSU.System.Registry.checkIfModVersionsAreNew({
-        mod_backgrounds_and_events = [{ref = "refs/tags/0.7"}, {ref = "refs/tags/1.0"}, {ref = "refs/tags/1.1"}]});
+        mod_backgrounds_and_events = [{ref = "refs/tags/0.7"}, {ref = "refs/tags/1.0"}, {ref = "refs/tags/1.99"}]});
     local info = res.mod_backgrounds_and_events.UpdateInfo;
-    t.eq([info.availableVersion, info.currentVersion, info.updateType], ["1.1", ::XBE.Version.tostring(), "MINOR"], "update info");
+    t.eq([info.availableVersion, info.currentVersion, info.updateType], ["1.99", ::XBE.Version.tostring(), "MINOR"], "update info");
 });
 
 // XBE-1: a speech opened while one is open shows the narration after it as the speaker's words.
