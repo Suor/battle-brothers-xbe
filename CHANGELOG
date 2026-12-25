@@ -1,3 +1,8 @@
+1.1
+- give free perks under SSU for our backgrounds
+- fixed new campaign not starting with World Parameters or some Reforged origins
+- fixed Fletcher's large quiver upgrade with Hardened
+
 1.0
 - Reforged compat patch by Okrane is built in, 
   REMOVE the standalone mod_backgrounds_and_events_reforged_patch

@@ -1,7 +1,7 @@
 local mod = ::XBE <- {
     ID = "mod_backgrounds_and_events"
     Name = "More Backgrounds and Events"
-    Version = 1.0
+    Version = 1.1
     Data = {}
 };
 ::mods_registerMod(mod.ID, mod.Version, mod.Name);
