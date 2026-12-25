@@ -68,6 +68,37 @@ if (!::Tales.factor("19")) test("settlements of every kind draft ours once", fun
     t.eq([seen, wrong], [data.filter(@(_, l) l.len() > 0).len(), []], "[kinds, [kind, ours, expected]]");
 });
 
+local farthestSeen = function (_from) {
+    local size = ::Tactical.getMapSize(), far = 0;
+    for (local x = 0; x < size.X; x++) for (local y = 0; y < size.Y; y++) {
+        local tile = ::Tactical.getTileSquare(x, y);
+        if (tile.IsVisibleForPlayer) far = ::Math.max(far, _from.getDistanceTo(tile));
+    }
+    return far;
+}
+
+test("our falconer releases a falcon for free and sees 16 tiles, others pay", function (t) {
+    local bros = t.state.bros <- [
+        ::Tales.hire("hackflows/falconer_background"), ::Tales.hire("farmhand_background")];
+    foreach (bro in bros) ::Tales.equip(bro, ::new("scripts/items/accessory/falcon_item"));
+    t.state.spent <- [];
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([
+        function (t) {
+            foreach (bro in t.state.bros) {
+                local skill = bro.getSkills().getSkillByID("actives.release_falcon");
+                local cost = skill.getActionPointCost();
+                bro.setActionPoints(9);
+                skill.use(::Tales.freeNear(bro));  // Hardened aims it
+                t.state.spent.push([(9 - bro.getActionPoints()) / cost, skill.m.Item.isReleased()]);
+                if (t.state.spent.len() == 1) t.state.seen <- farthestSeen(bro.getTile());
+            }
+        },
+        @(t) ::Tales.killAll(t.roster()[0])
+    ])});
+    t.eq(t.state.spent, [[0, true], [1, true]], "[share of the cost paid, released]");
+    t.eq(t.state.seen, 16, "how far the falconer's falcon sees");
+});
+
 test("an item's description of ours survives a save", function (t) {
     local bro = t.roster()[0], id = bro.getID();
     local item = ::new("scripts/items/weapons/named/named_axe");

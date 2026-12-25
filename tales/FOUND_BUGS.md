@@ -320,6 +320,13 @@ Checked 2026-11-29 on the working tree (HEAD b903664, after 0.8).
   session: each new campaign of it from the main menu lost 9 more slots.
 - Fix: it sets the modifier to -9.
 
+## XBE-29. With Hardened our falconer pays for releasing a falcon — low, fixed
+
+- Test: `hooks::our falconer releases a falcon for free and sees 16 tiles, others pay` (Hardened).
+- Hardened replaces `release_falcon_skill.onUse` with its own and loads after us, so both our refund
+  and the 16 tiles were gone, while the falconer's tooltip promises them.
+- Fix: wrap `onUse` after Hardened instead of replacing it.
+
 ## Fixed since 0.8 (fail on the 0.8 zip)
 
 - The hangman vs criminal event threw `the index 'candidates_town_watchman' does not exist` whenever a hangman was in
