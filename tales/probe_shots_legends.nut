@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// mods: mod_legends==20.0.0 mod_backgrounds_and_events@dev mod_hooks
+// mods: mod_legends==20.0.0 mod_backgrounds_and_events@dev
 // needs: ui
 
 // A screenshot for the Legends announcement: an XBE background's Legends perk tree. Run by name, with

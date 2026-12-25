@@ -1,7 +1,6 @@
-::mods_hookExactClass("skills/actives/release_falcon_skill", function (cls) {
+::XBE.mh.hook("scripts/skills/actives/release_falcon_skill", function (q) {
     // TODO: fix tooltip and make true 0 AP
-    local onUse = cls.onUse;
-    cls.onUse = function (_user, _targetTile) {
+    q.onUse = @() function (_user, _targetTile) {
         m.Item.setReleased(true);
 
         if (getContainer().hasSkill("background.hackflows_falconer")) {
@@ -18,4 +17,3 @@
         return true;
     }
 })
-

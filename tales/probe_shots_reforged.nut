@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// mods: mod_reforged==0.9.3 mod_backgrounds_and_events@dev mod_hooks
+// mods: mod_reforged==0.9.3 mod_backgrounds_and_events@dev
 // needs: ui
 
 // A screenshot for the mod page: an XBE background's tailored Reforged perk tree. Run by name, with

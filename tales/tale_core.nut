@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// mods: mod_backgrounds_and_events@dev mod_hooks mod_msu
+// mods: mod_backgrounds_and_events@dev mod_msu
 // include: lib/helpers.nut
 
 // A test named XBE-<n> fails while that bug of FOUND_BUGS.md is open. Under
@@ -70,14 +70,13 @@ test("hangman vs criminal: no hangman, no event", function (t) {
 });
 
 test("with MSU: XBE is set up for the MSU update check", function (t) {
-    t.eq(::HackMSU.mods.mod_backgrounds_and_events.version, ::XBE.Version, "registered in HackMSU");
     local urls = ::MSU.System.Registry.getModsForUpdateCheck();
     t.eq(urls.mod_backgrounds_and_events, "https://api.github.com/repos/Suor/battle-brothers-xbe/git/matching-refs/tags/?per_page=100", "update URL");
-    // What the page gets back for GitHub's answer listing a newer tag
+    // What the page gets back for GitHub's answer listing a newer tag, old ones aren't semantic
     local res = ::MSU.System.Registry.checkIfModVersionsAreNew({
-        mod_backgrounds_and_events = [{ref = "refs/tags/0.7"}, {ref = "refs/tags/1.0"}, {ref = "refs/tags/1.99"}]});
+        mod_backgrounds_and_events = [{ref = "refs/tags/0.7"}, {ref = "refs/tags/1.0"}, {ref = "refs/tags/1.99.0"}]});
     local info = res.mod_backgrounds_and_events.UpdateInfo;
-    t.eq([info.availableVersion, info.currentVersion, info.updateType], ["1.99", ::XBE.Version.tostring(), "MINOR"], "update info");
+    t.eq([info.availableVersion, info.currentVersion, info.updateType], ["1.99.0", ::XBE.Version, "MINOR"], "update info");
 });
 
 // XBE-1: a speech opened while one is open shows the narration after it as the speaker's words.

@@ -1,6 +1,6 @@
 // mode: campaign seed=bbtest-xbe fresh=1
 // matrix: legends-19, legends-20
-// mods: mod_backgrounds_and_events@dev mod_hooks
+// mods: mod_backgrounds_and_events@dev
 //       19: mod_legends~=19.4
 //       20: mod_legends
 // include: lib/helpers.nut
@@ -246,7 +246,7 @@ test("XBE-10: XBE bros start in Legends layered armor", function (t) {
 // XBE's Legends part builds on what Legends sets up in its queue.
 test("XBE's queued functions load after Legends", function (t) {
     local afters = ::Hooks.getMod(::XBE.ID).getQueuedFunctions().map(@(f) f.getLoadAfter());
-    t.eq(afters, [["mod_hooks"], ["mod_hooks"], ["mod_hooks"],
+    t.eq(afters, [[], [], [],
         ["mod_background_perks", "mod_legends", "mod_sellswords"], ["mod_msu"]],
         "load after, per queued function");
 });

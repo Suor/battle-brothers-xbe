@@ -69,24 +69,16 @@ local buildings = ::XBE.Data.BuildingDrafts <- {
 }
 // std.Debug.log("buildings", buildings);
 
-::mods_queue(::XBE.ID, "mod_hooks(>=20)", function() {
-    ::mods_hookDescendants("entity/world/settlements/buildings/building", function (cls) {
-        // .ClassName is not yet set here on cls, so we set a flag and parse script name in inherit
-        cls.hackflows_isBuilding <- true;
-    })
-    ::mods_addHook("inherit", function (baseScript, script, cls) {
-        if (!("hackflows_isBuilding" in cls)) return;
-
-        local name = split(script, "/").top();
-        local backgrounds = name in buildings ? buildings[name] : [];
-        if (backgrounds.len() == 0) return;
-        // this.logInfo("hx: hook building " + name + " dl=" + ("onUpdateDraftList" in cls));
-
-        local original = "onUpdateDraftList" in cls ? cls.onUpdateDraftList : null;
-        cls.onUpdateDraftList <- function (_list) {
-            if (original) original(_list);
-            _list.extend(backgrounds)
-            // if (cls.ClassName == "arena_building") ::std.Debug.log("drafts", _list);
-        }
-    })
+::XBE.mh.queue(function () {
+    foreach (name, list in buildings) {
+        if (list.len() == 0) continue;
+        local backgrounds = list;
+        // By name, not hookTree: it comes to a parent after a child has copied its method
+        ::XBE.mh.hook("scripts/entity/world/settlements/buildings/" + name, function (q) {
+            q.onUpdateDraftList = @(__original) function (_list) {
+                __original(_list);
+                _list.extend(backgrounds);
+            }
+        })
+    }
 })

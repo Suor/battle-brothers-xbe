@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-xbe snapshot=0
-// mods: mod_backgrounds_and_events@dev mod_hooks mod_world_parameters
+// mods: mod_backgrounds_and_events@dev mod_world_parameters
 // needs: worldgen
 
 // World Parameters creates and drops settlements while the world is generated, to learn their size.

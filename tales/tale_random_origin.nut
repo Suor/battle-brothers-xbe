@@ -1,6 +1,6 @@
 // mode: campaign seed=bbtest-xbe origin=scenario.rf_random_trio snapshot=0
 // matrix: reforged, hardened
-// mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
+// mods: mod_backgrounds_and_events@dev stdlib@dev
 //       reforged: mod_reforged==0.9.3
 //       hardened: mod_reforged==0.9.3 mod_hardened==1.27.2
 // include: lib/helpers.nut

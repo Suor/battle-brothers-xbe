@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// mods: mod_backgrounds_and_events@dev mod_hooks mod_msu stdlib@dev
+// mods: mod_backgrounds_and_events@dev mod_msu stdlib@dev
 // include: lib/helpers.nut
 // langs: ru
 

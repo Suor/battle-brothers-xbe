@@ -1,7 +1,6 @@
-::mods_hookExactClass("items/item", function (cls) {
-    local onDeserialize = cls.onDeserialize;
-    cls.onDeserialize = function (_in) {
-        onDeserialize(_in);
+::XBE.mh.hook("scripts/items/item", function (q) {
+    q.onDeserialize = @(__original) function (_in) {
+        __original(_in);
         if (m.Flags.has("XBE_Description")) ::XBE.describe(this, m.Flags.get("XBE_Description"));
     }
 })

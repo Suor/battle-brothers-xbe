@@ -1,8 +1,7 @@
 // Legends' events, camp and skills tell a druid by its id: ours takes it
-::mods_hookExactClass("skills/backgrounds/hackflows/druid_background", function (o) {
-    local create = o.create;
-    o.create = function () {
-        create();
+::XBE.mh.hook("scripts/skills/backgrounds/hackflows/druid_background", function (q) {
+    q.create = @(__original) function () {
+        __original();
         this.m.ID = "background.legend_druid";
     }
 });
@@ -16,10 +15,9 @@ local function addModifiers(_properties, _mods, _sign) {
         else foreach (terrain, v in value) _properties.Modifiers.Terrain[terrain] += _sign * v;
     }
 }
-::mods_hookExactClass("skills/backgrounds/character_background", function (o) {
-    local onUpdate = o.onUpdate;
-    o.onUpdate = function (_properties) {
-        onUpdate(_properties);
+::XBE.mh.hook("scripts/skills/backgrounds/character_background", function (q) {
+    q.onUpdate = @(__original) function (_properties) {
+        __original(_properties);
         if (!("XBE_Modifiers" in this.m)) return;
         // Ours replace what Legends adds for an id we borrow, leaving others' additions be
         local def = ::Legends.Backgrounds.findById(this.getID());
@@ -60,14 +58,13 @@ local function femaleBros() {
     if (settings.hasSetting("GenderEquality")) return settings.getSetting("GenderEquality").getValue() != "Disabled";
     return settings.getSetting("FemaleGenderPercent").getValue() > 0;
 }
-::mods_hookExactClass("entity/tactical/player", function (o) {
-    local setStartValuesEx = o.setStartValuesEx;
-    o.setStartValuesEx = function (_backgrounds, _addTraits = true, _gender = -1, _addEquipment = true) {
+::XBE.mh.hook("scripts/entity/tactical/player", function (q) {
+    q.setStartValuesEx = @(__original) function (_backgrounds, _addTraits = true, _gender = -1, _addEquipment = true) {
         if (femaleBros()) {
             local list = _backgrounds.filter(@(_, bg) bg != "hackflows/fletcher_background");
             if (list.len() > 0) _backgrounds = list;
         }
-        return setStartValuesEx(_backgrounds, _addTraits, _gender, _addEquipment);
+        return __original(_backgrounds, _addTraits, _gender, _addEquipment);
     }
 });
 
@@ -150,7 +147,7 @@ local function femaleBros() {
 }
 
 // Legends passes its layers an armor's events but the end of a move, which the paladin's chestplate needs
-::mods_hookExactClass("items/legend_armor/legend_armor", function (o) {
-    if (o.rawin("onMovementFinished")) return;
-    o.onMovementFinished <- function () { this.doOnFunction("onMovementFinished"); }
+::XBE.mh.rawHook("scripts/items/legend_armor/legend_armor", function (p) {
+    if (p.rawin("onMovementFinished")) return;
+    p.onMovementFinished <- function () { this.doOnFunction("onMovementFinished"); }
 });

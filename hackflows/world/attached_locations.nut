@@ -88,23 +88,16 @@ local locations = ::XBE.Data.AttachedLocationDrafts <- {
 }
 
 // We defined data on include so that any other mod might change/update this before we patch
-::mods_queue(::XBE.ID, "mod_hooks(>=20)", function() {
-    ::mods_hookDescendants("entity/world/attached_location", function (cls) {
-        // .ClassName is not yet set here on cls, so we set a flag and parse script name in inherit
-        cls.hackflows_isAttachedLocation <- true;
-    })
-    ::mods_addHook("inherit", function (baseScript, script, cls) {
-        if (!("hackflows_isAttachedLocation" in cls)) return;
-
-        local name = split(script, "/").top();
-        local backgrounds = name in locations ? locations[name] : [];
-        if (backgrounds.len() == 0) return;
-        // this.logInfo("hx: hook location " + name + " dl=" + ("onUpdateDraftList" in cls));
-
-        local original = "onUpdateDraftList" in cls ? cls.onUpdateDraftList : null;
-        cls.onUpdateDraftList <- function (_list) {
-            if (original) original(_list);
-            if (this.isActive()) _list.extend(backgrounds)
-        }
-    })
+::XBE.mh.queue(function () {
+    foreach (name, list in locations) {
+        if (list.len() == 0) continue;
+        local backgrounds = list;
+        // By name, not hookTree: it comes to a parent after a child has copied its method
+        ::XBE.mh.hook("scripts/entity/world/attached_location/" + name, function (q) {
+            q.onUpdateDraftList = @(__original) function (_list) {
+                __original(_list);
+                if (this.isActive()) _list.extend(backgrounds);
+            }
+        })
+    }
 })

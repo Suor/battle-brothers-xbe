@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-xbe fresh=1
 // stages: old -> dev
 // matrix: vanilla, reforged, hardened, legends
-// mods: mod_backgrounds_and_events@dev mod_hooks stdlib@dev
+// mods: mod_backgrounds_and_events@dev stdlib@dev
 //       old: mod_backgrounds_and_events==0.9
 //       reforged: mod_reforged
 //       hardened: mod_hardened

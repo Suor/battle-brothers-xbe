@@ -49,7 +49,7 @@ Safe to add midgame, can't remove. Should be highly compatible with other mods.
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][].
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][].
 
 
 [original]: https://www.nexusmods.com/battlebrothers/mods/304
@@ -62,4 +62,4 @@ Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks
 [druid]: https://www.nexusmods.com/battlebrothers/mods/1061
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/769
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[Modern Hooks]: https://www.nexusmods.com/battlebrothers/mods/685

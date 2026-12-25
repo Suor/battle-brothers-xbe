@@ -1,6 +1,6 @@
 // mode: menu
 // matrix: vanilla, legends
-// mods: mod_backgrounds_and_events@dev mod_hooks
+// mods: mod_backgrounds_and_events@dev
 //       legends: mod_legends==20.0.0
 // needs: ui
 

@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-xbe fresh=1
-// mods: mod_reforged mod_backgrounds_and_events@dev mod_hooks
+// mods: mod_reforged mod_backgrounds_and_events@dev
 // include: lib/helpers.nut
 
 local function hasGroup(_background, _group) {

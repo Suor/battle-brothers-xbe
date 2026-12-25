@@ -59,7 +59,7 @@ this.gae_dearg_thrust <- this.inherit("scripts/skills/skill", {
 
 	function onAfterUpdate( _properties )
 	{
-		if (::mods_getRegisteredMod("mod_msu")) {
+		if (::Hooks.hasMod("mod_msu")) {
 			if (_properties.IsSpecializedInSpears) {
 				this.m.FatigueCostMult *= ::Const.Combat.WeaponSpecFatigueMult;
 			}

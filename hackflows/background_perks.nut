@@ -1,4 +1,4 @@
-if (!::mods_getRegisteredMod("mod_background_perks")) return;
+if (!::Hooks.hasMod("mod_background_perks")) return;
 
 local chances = {
     arbalester = {

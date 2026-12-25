@@ -559,34 +559,25 @@ local function legendsLists(_name) {
 }
 
 // We defined data on include so that any other mod might change/update this before we patch
-::mods_queue(::XBE.ID, "mod_hooks(>=20)", function() {
+::XBE.mh.queue(function () {
     // A random call while a campaign is generated changes the map its seed makes, so changes wait till after
     local pending = [];
-    ::mods_hookExactClass("states/world_state", function (cls) {
-        local startNewCampaign = cls.startNewCampaign;
-        cls.startNewCampaign = function () {
-            startNewCampaign();
+    ::XBE.mh.hook("scripts/states/world_state", function (q) {
+        q.startNewCampaign = @(__original) function () {
+            __original();
             foreach (change in pending) change();
             pending.clear();
         }
     })
 
-    ::mods_hookDescendants("entity/world/settlement", function (cls) {
-        // .ClassName is not yet set here on cls, so we set a flag and parse script name in inherit
-        cls.hackflows_isSettlement <- true;
-    })
-    ::mods_addHook("inherit", function (baseScript, script, cls) {
-        if (!("hackflows_isSettlement" in cls)) return;
-
-        local name = split(script, "/").top();
+    ::XBE.mh.hookTree("scripts/entity/world/settlement", function (q) {
+        local name = q.ClassName;
         local backgrounds = name in towns ? towns[name] : [];
         local legends = name.find("legends_") == 0 ? legendsLists(name) : null;
         if (backgrounds.len() == 0 && legends == null) return;
-        // this.logInfo("hx: hook town " + name + " dl=" + ("onUpdateDraftList" in cls));
 
-        local create = cls.create;
-        cls.create = function () {
-            create();
+        q.create = @(__original) function () {
+            __original();
             local lists = legends == null ? [this.m.DraftList] : this.m.DraftLists;
             foreach (i, list in lists) list.extend(legends == null ? backgrounds : legends[i]);
             local change = function () {
