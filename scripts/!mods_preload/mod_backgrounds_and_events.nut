@@ -20,16 +20,8 @@ mh.queue(">mod_background_perks", ">mod_legends", ">mod_sellswords", function ()
 
     ::include("hackflows/rosetta_ru");
     if ("Legends" in getroottable()) ::include("hackflows/legends");
-    if ("Mod_Sellswords" in getroottable() && "setupBackground" in ::Mod_Sellswords) ::include("hackflows/ssu");
-
-    // // Debug draft lists
-    // mh.hookTree("scripts/scenarios/world/starting_scenario", function (q) {
-    //     q.onUpdateDraftList = @(__original) function (_list) {
-    //         __original(_list);
-    //         _list.sort(@(a, b) a <=> b);
-    //         ::std.Debug.log("drafts", _list);
-    //     }
-    // })
+    if ("Mod_Sellswords" in getroottable() && "setupBackground" in ::Mod_Sellswords)
+        ::include("hackflows/ssu");
 
     // Show enemies immediately after game load.
     // Contributed by Darxo, refined by Enduriel.
