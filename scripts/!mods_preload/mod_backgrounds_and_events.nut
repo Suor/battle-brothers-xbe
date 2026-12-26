@@ -22,16 +22,6 @@ mh.queue(">mod_background_perks", ">mod_legends", ">mod_sellswords", function ()
     if ("Legends" in getroottable()) ::include("hackflows/legends");
     if ("Mod_Sellswords" in getroottable() && "setupBackground" in ::Mod_Sellswords)
         ::include("hackflows/ssu");
-
-    // Show enemies immediately after game load.
-    // Contributed by Darxo, refined by Enduriel.
-    mh.hook("scripts/states/world_state", function (q) {
-        q.onShow = @(__original) function () {
-            __original();
-            ::World.setPlayerPos(this.getPlayer().getPos())
-            ::World.setPlayerVisionRadius(this.getPlayer().getVisionRadius())
-        }
-    })
 })
 
 mh.queue(">mod_msu", function () {

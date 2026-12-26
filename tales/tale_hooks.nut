@@ -109,17 +109,3 @@ test("an item's description of ours survives a save", function (t) {
     bro = t.roster().filter(@(_, b) b.getID() == id)[0];
     t.eq(bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).m.Description, "Made for this tale.", "description");
 });
-
-// Vanilla shows them only once the company moves or time goes
-test("enemies nearby are seen right after a load", function (t) {
-    local at = ::World.State.getPlayer().getTile().SquareCoords, tile = ::World.getTileSquare(at.X + 1, at.Y);
-    local party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits)
-        .spawnEntity(tile, "Tale Brigands", false, ::Const.World.Spawn.BanditRaiders, 100);
-    party.setVisibleInFogOfWar(false);
-    t.save("xbe_seen");
-    yield t.load("xbe_seen");
-    local found = null;
-    foreach (e in ::World.getAllEntitiesAtPos(::World.State.getPlayer().getPos(), 400.0))
-        if (e.getName() == "Tale Brigands") found = e;
-    t.eq([found != null, found != null && found.isHiddenToPlayer()], [true, false], "[there, hidden]");
-});
