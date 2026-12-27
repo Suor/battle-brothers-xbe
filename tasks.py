@@ -10,7 +10,7 @@ def genfiles():
 
 
 def test():
-    """syntax, then tests/run.nut"""
+    """check syntax and run tests/run.nut"""
     genfiles()
     base.check_compile()
     base.run("squirrel", "tests/run.nut")
