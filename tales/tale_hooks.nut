@@ -56,7 +56,8 @@ test("attached locations of every kind draft ours once", function (t) {
 
 // Folk Hero comes to 35% of the towns, once. Legends 19 never makes these towns, only its own.
 if (!::Tales.factor("19")) test("settlements of every kind draft ours once", function (t) {
-    local wrong = [], seen = 0, data = ::XBE.Data.SettlementDrafts, folk = "hackflows/folk_hero_background";
+    local wrong = [], seen = 0, kinds = 0;
+    local data = ::XBE.Data.SettlementDrafts, folk = "hackflows/folk_hero_background";
     foreach (script in classes("settlements/")) {
         local name = split(script, "/").top();
         if (!(name in data) || data[name].len() == 0) continue;
@@ -65,7 +66,8 @@ if (!::Tales.factor("19")) test("settlements of every kind draft ours once", fun
         if (got.len() == want.len() + 1 && got.top() == folk) got.pop();
         if (!::Tales.equal(got, want)) wrong.push([name, got, want]);
     }
-    t.eq([seen, wrong], [data.filter(@(_, l) l.len() > 0).len(), []], "[kinds, [kind, ours, expected]]");
+    foreach (l in data) if (l.len() > 0) kinds++;
+    t.eq([seen, wrong], [kinds, []], "[kinds, [kind, ours, expected]]");
 });
 
 local farthestSeen = function (_from) {
