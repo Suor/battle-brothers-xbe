@@ -10,7 +10,7 @@ local function mapPrint() {
     }
     out.sort();
     local h = 0;
-    foreach (line in out) foreach (ch in line) h = (h * 31 + ch) % 1000000007;
+    foreach (line in out) foreach (ch in line) h = (h * 31 + ch) % 1000003;
     return out.len() + ":" + h;
 }
 

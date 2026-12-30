@@ -12,12 +12,12 @@ local function mapPrint() {
     }
     out.sort();
     local h = 0;
-    foreach (line in out) foreach (ch in line) h = (h * 31 + ch) % 1000000007;
+    foreach (line in out) foreach (ch in line) h = (h * 31 + ch) % 1000003;
     return out.len() + ":" + h;
 }
 
 if (::Tales.Lang == "en") test("the campaign seed makes the same map as without XBE", function (t) {
-    t.eq(mapPrint(), "21:79740827", "settlements and their tiles, as probe_seed_vanilla.nut prints them");
+    t.eq(mapPrint(), "21:930054", "settlements and their tiles, as probe_seed_vanilla.nut prints them");
 });
 
 test("towns made with the campaign get XBE's backgrounds", function (t) {
